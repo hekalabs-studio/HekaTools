@@ -1,0 +1,43 @@
+# hekatools.service : Jalankan HekaTools Web Portal sebagai systemd service (Linux VPS/Server)
+#
+# CARA PASANG:
+#   1. Edit 2 baris di bawah ini sesuai server kamu:
+#        - User=            -> ganti dengan username Linux kamu (cek: whoami)
+#        - WorkingDirectory= -> ganti dengan path folder HekaTools yang sebenarnya
+#      (cek path lengkap dengan: pwd, dijalankan di dalam folder HekaTools)
+#
+#   2. Copy file ini ke systemd:
+#        sudo cp scripts/hekatools.service /etc/systemd/system/hekatools.service
+#
+#   3. Reload systemd & aktifkan:
+#        sudo systemctl daemon-reload
+#        sudo systemctl enable hekatools      # auto-start saat boot
+#        sudo systemctl start hekatools       # jalankan sekarang
+#
+#   PERINTAH BERGUNA:
+#     sudo systemctl status hekatools      # cek status jalan/tidak
+#     sudo systemctl restart hekatools     # restart manual
+#     sudo systemctl stop hekatools        # matikan
+#     sudo journalctl -u hekatools -f      # pantau log realtime
+# ==============================================================================
+
+[Unit]
+Description=HekaTools - Web Application & Multi-Tools Engine
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ganti-username-kamu
+WorkingDirectory=/home/ganti-username-kamu/HekaTools
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=5
+# Batasi memory VPS jika diperlukan
+MemoryMax=1500M
+StandardOutput=journal
+StandardError=journal
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

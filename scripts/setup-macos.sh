@@ -3,7 +3,7 @@
 # setup-macos.sh : Setup HekaTools di macOS (pakai Homebrew)
 #
 # Cara pakai:
-#   cd hekabot
+#   cd HekaTools
 #   chmod +x scripts/setup-macos.sh
 #   ./scripts/setup-macos.sh
 # ==============================================================================
@@ -68,13 +68,14 @@ echo "  realesrgan : $([ -f "$BIN_DIR/realesrgan-ncnn-vulkan" ] && echo 'OK di b
 cat <<'EOF'
 
 ==================================================================
- Setup selesai. Jalankan bot dengan:
+ Setup selesai. Jalankan HekaTools dengan:
    npm start
+ Lalu buka di browser: http://localhost:3000
 
- Supaya bot jalan terus-menerus di background, pakai pm2:
+ Supaya HekaTools jalan terus-menerus di background, pakai pm2:
    npm install -g pm2
-   pm2 start index.js --name hekabot
+   pm2 start server.js --name hekatools
    pm2 save
-   pm2 logs hekabot
+   pm2 logs hekatools
 ==================================================================
 EOF

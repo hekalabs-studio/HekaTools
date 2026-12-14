@@ -29,6 +29,7 @@ const { convertPdfWithPython } = require("../lib/pdfConvert");
 const { PDFDocument } = require("pdf-lib");
 const sharp = require("sharp");
 const ytdlp = require("../lib/ytdlp");
+const ytClipper = require("../lib/ytClipper");
 const { getMode, getFreeRamMB, totalRamGB } = require("../lib/systemSpecs");
 const queryCache = require("../lib/queryCache");
 const { getWeather } = require("../lib/weather");
@@ -40,6 +41,11 @@ const { getVerse } = require("../lib/alkitab");
 const { searchKodepos } = require("../lib/kodepos");
 const { searchPinterest } = require("../lib/pinterestSearch");
 const axios = require("axios");
+
+// Modul Tambahan HekaTools v1.1: Rate Limiting, Streaming Media, dan AI Streaming
+const { guardRateLimit, getClientIp } = require("./rateLimiter");
+const { storeMediaBuffer, serveMediaStream } = require("./mediaStore");
+const { sendSseEvent, streamTextSmoothly, streamGeminiNative } = require("./aiStream");
 
 // Helper: AI Image Generator (FLUX Pollinations AI & NaraRouter)
 async function generateAiImage(prompt, options = {}) {
@@ -87,12 +93,17 @@ const MIME_TYPES = {
   ".css": "text/css; charset=utf-8",
   ".js": "application/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".webmanifest": "application/manifest+json; charset=utf-8",
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
+  ".mp4": "video/mp4",
+  ".mp3": "audio/mp3",
+  ".woff2": "font/woff2",
+  ".txt": "text/plain; charset=utf-8",
 };
 
 /** Helper parsing request body JSON atau form data */
@@ -123,7 +134,7 @@ function sendJson(res, statusCode, data) {
   res.writeHead(statusCode, {
     "Content-Type": "application/json; charset=utf-8",
     "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, X-Session-Id",
   });
   res.end(JSON.stringify(data));
 }
@@ -151,12 +162,21 @@ function serveStaticFile(req, res, pathname) {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || "application/octet-stream";
 
+    // Matikan cache agar setiap perubahan skrip dan HTML langsung aktif seketika di browser pengguna
+    const cacheControl = "no-store, no-cache, must-revalidate, proxy-revalidate";
+
     fs.readFile(filePath, (readErr, content) => {
       if (readErr) {
         res.writeHead(500);
         return res.end("Internal Server Error");
       }
-      res.writeHead(200, { "Content-Type": contentType });
+      res.writeHead(200, {
+        "Content-Type": contentType,
+        "Cache-Control": cacheControl,
+        "Pragma": "no-cache",
+        "Expires": "0",
+        "Access-Control-Allow-Origin": "*",
+      });
       res.end(content);
     });
   });
@@ -177,11 +197,21 @@ const server = http.createServer(async (req, res) => {
   const pathname = parsedUrl.pathname;
 
   // =========================================================================
+  // STREAMING & DIRECT FILE DOWNLOAD ENDPOINT
+  // =========================================================================
+  if (pathname.startsWith("/api/download/file/")) {
+    const fileId = pathname.slice("/api/download/file/".length);
+    const isPreview = parsedUrl.query.preview === "1";
+    return serveMediaStream(req, res, fileId, isPreview);
+  }
+
+  // =========================================================================
   // API ENDPOINTS
   // =========================================================================
 
   // 1. Status Server & Bot
   if (pathname === "/api/status" && req.method === "GET") {
+    if (!guardRateLimit(req, res, "general")) return;
     const totalMem = (os.totalmem() / 1024 ** 3).toFixed(1);
     const freeMem = (os.freemem() / 1024 ** 3).toFixed(1);
     return sendJson(res, 200, {
@@ -202,6 +232,7 @@ const server = http.createServer(async (req, res) => {
 
   // 2. Daftar Alat & Warna Brat
   if (pathname === "/api/tools/info" && req.method === "GET") {
+    if (!guardRateLimit(req, res, "general")) return;
     return sendJson(res, 200, {
       success: true,
       bratColors: BRAT_COLORS,
@@ -210,6 +241,7 @@ const server = http.createServer(async (req, res) => {
 
   // 3. API Brat Generator
   if (pathname === "/api/tools/brat" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "general")) return;
     try {
       const data = await parseRequestBody(req);
       const text = (data.text || "").trim();
@@ -229,26 +261,38 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // 4. API Downloader (TikTok, YouTube, dll)
+  // 4. API Downloader (TikTok, YouTube, CapCut, Pinterest, dll)
   if (pathname === "/api/tools/download" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "download")) return;
     try {
       const data = await parseRequestBody(req);
       const link = (data.url || "").trim();
       const type = data.type || "video"; // video atau audio
+      const resolution = data.resolution || "1080";
 
       if (!link) return sendError(res, 400, "URL tautan video tidak boleh kosong");
+
+      // Validasi SSRF: Mencegah serangan ke jaringan lokal/privat
+      if (/^https?:\/\/(localhost|127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.|0\.0\.0\.0)/i.test(link)) {
+        return sendError(res, 400, "Akses ke URL jaringan internal/privat tidak diizinkan.");
+      }
 
       // 1. Khusus CapCut Template
       if (/capcut\.com/i.test(link)) {
         try {
           const result = await downloadCapcutTemplate(link);
+          const filename = `${result.title || "capcut_template"}.mp4`;
+          const stored = storeMediaBuffer(result.buffer, filename, "video/mp4");
           return sendJson(res, 200, {
             success: true,
             source: "capcut",
             title: result.title || "CapCut Template",
-            mediaBase64: `data:video/mp4;base64,${result.buffer.toString("base64")}`,
-            filename: `${result.title || "capcut_template"}.mp4`,
+            downloadUrl: stored.downloadUrl,
+            previewUrl: stored.previewUrl,
+            filename: stored.filename,
             mediaType: "video",
+            size: stored.size,
+            mediaBase64: stored.size < 2 * 1024 * 1024 ? `data:video/mp4;base64,${result.buffer.toString("base64")}` : null,
           });
         } catch (capcutErr) {
           console.warn("[web-download] CapCut gagal:", capcutErr.message);
@@ -262,13 +306,18 @@ const server = http.createServer(async (req, res) => {
           const isVideo = result.type === "video";
           const mime = isVideo ? "video/mp4" : "image/jpeg";
           const ext = isVideo ? "mp4" : "jpg";
+          const filename = `${result.title || "pinterest"}.${ext}`;
+          const stored = storeMediaBuffer(result.buffer, filename, mime);
           return sendJson(res, 200, {
             success: true,
             source: "pinterest",
             title: result.title || "Pinterest Media",
-            mediaBase64: `data:${mime};base64,${result.buffer.toString("base64")}`,
-            filename: `${result.title || "pinterest"}.${ext}`,
+            downloadUrl: stored.downloadUrl,
+            previewUrl: stored.previewUrl,
+            filename: stored.filename,
             mediaType: isVideo ? "video" : "image",
+            size: stored.size,
+            mediaBase64: stored.size < 2 * 1024 * 1024 ? `data:${mime};base64,${result.buffer.toString("base64")}` : null,
           });
         } catch (pinErr) {
           console.warn("[web-download] Pinterest gagal:", pinErr.message);
@@ -280,23 +329,33 @@ const server = http.createServer(async (req, res) => {
         try {
           if (type === "audio") {
             const result = await downloadAudioViaTikwm(link);
+            const filename = `${result.title || "tiktok_audio"}.mp3`;
+            const stored = storeMediaBuffer(result.buffer, filename, "audio/mp3");
             return sendJson(res, 200, {
               success: true,
               source: "tiktok",
               title: result.title || "TikTok Audio",
-              mediaBase64: `data:audio/mp3;base64,${result.buffer.toString("base64")}`,
-              filename: `${result.title || "tiktok_audio"}.mp3`,
+              downloadUrl: stored.downloadUrl,
+              previewUrl: stored.previewUrl,
+              filename: stored.filename,
               mediaType: "audio",
+              size: stored.size,
+              mediaBase64: stored.size < 2 * 1024 * 1024 ? `data:audio/mp3;base64,${result.buffer.toString("base64")}` : null,
             });
           } else {
             const result = await downloadVideoViaTikwm(link);
+            const filename = `${result.title || "tiktok_video"}.mp4`;
+            const stored = storeMediaBuffer(result.buffer, filename, "video/mp4");
             return sendJson(res, 200, {
               success: true,
               source: "tiktok",
               title: result.title || "TikTok Video",
-              mediaBase64: `data:video/mp4;base64,${result.buffer.toString("base64")}`,
-              filename: `${result.title || "tiktok_video"}.mp4`,
+              downloadUrl: stored.downloadUrl,
+              previewUrl: stored.previewUrl,
+              filename: stored.filename,
               mediaType: "video",
+              size: stored.size,
+              mediaBase64: stored.size < 2 * 1024 * 1024 ? `data:video/mp4;base64,${result.buffer.toString("base64")}` : null,
             });
           }
         } catch (tikwmErr) {
@@ -307,23 +366,34 @@ const server = http.createServer(async (req, res) => {
       // 4. Fallback umum: yt-dlp lokal (YouTube, Instagram, Facebook, dll)
       if (type === "audio") {
         const result = await ytdlp.downloadAudio(link);
+        const filename = `${result.title || "audio"}.mp3`;
+        const stored = storeMediaBuffer(result.buffer, filename, "audio/mp3");
         return sendJson(res, 200, {
           success: true,
           source: "ytdlp",
           title: result.title || "Audio Download",
-          mediaBase64: `data:audio/mp3;base64,${result.buffer.toString("base64")}`,
-          filename: `${result.title || "audio"}.mp3`,
+          downloadUrl: stored.downloadUrl,
+          previewUrl: stored.previewUrl,
+          filename: stored.filename,
           mediaType: "audio",
+          size: stored.size,
+          mediaBase64: stored.size < 2 * 1024 * 1024 ? `data:audio/mp3;base64,${result.buffer.toString("base64")}` : null,
         });
       } else {
-        const result = await ytdlp.downloadVideo(link);
+        const result = await ytdlp.downloadVideo(link, { resolution });
+        const filename = `${result.title || "video"}.mp4`;
+        const stored = storeMediaBuffer(result.buffer, filename, "video/mp4");
         return sendJson(res, 200, {
           success: true,
           source: "ytdlp",
           title: result.title || "Video Download",
-          mediaBase64: `data:video/mp4;base64,${result.buffer.toString("base64")}`,
-          filename: `${result.title || "video"}.mp4`,
+          resolution: `${resolution}p`,
+          downloadUrl: stored.downloadUrl,
+          previewUrl: stored.previewUrl,
+          filename: stored.filename,
           mediaType: "video",
+          size: stored.size,
+          mediaBase64: stored.size < 2 * 1024 * 1024 ? `data:video/mp4;base64,${result.buffer.toString("base64")}` : null,
         });
       }
     } catch (err) {
@@ -331,30 +401,95 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // 5. API AI Chat & Vision Solver (Gemini / Groq)
+  // 4b. API YouTube Clipper Metadata (Ambil durasi & rincian video sebelum dipotong)
+  if (pathname === "/api/tools/clipper/info" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "general")) return;
+    try {
+      const data = await parseRequestBody(req);
+      const url = (data.url || "").trim();
+      if (!url) return sendError(res, 400, "URL YouTube tidak boleh kosong");
+      if (!ytClipper.isValidYoutubeUrl(url)) {
+        return sendError(res, 400, "URL tidak valid. Masukkan tautan video YouTube (youtube.com atau youtu.be)");
+      }
+      const meta = await ytClipper.getVideoMetadata(url);
+      return sendJson(res, 200, {
+        success: true,
+        data: meta,
+      });
+    } catch (err) {
+      return sendError(res, 500, `Gagal memeriksa durasi video: ${err.message}`);
+    }
+  }
+
+  // 4c. API YouTube Clipper (Potong segmen video/audio tanpa download keseluruhan)
+  if (pathname === "/api/tools/clipper" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "download")) return;
+    try {
+      const data = await parseRequestBody(req);
+      const url = (data.url || "").trim();
+      const startTime = data.startTime || data.start || "00:00:00";
+      const endTime = data.endTime || data.end || "";
+      const format = data.format || "video"; // "video" (MP4) atau "audio" (MP3)
+      const resolution = data.resolution || "1080";
+
+      if (!url) return sendError(res, 400, "URL tautan video YouTube tidak boleh kosong");
+      if (!ytClipper.isValidYoutubeUrl(url)) {
+        return sendError(res, 400, "URL tidak valid. Masukkan tautan video YouTube (youtube.com atau youtu.be)");
+      }
+      if (!endTime) {
+        return sendError(res, 400, "Waktu selesai klip tidak boleh kosong (contoh: 00:02:30)");
+      }
+
+      const result = await ytClipper.cutYoutubeClip(url, {
+        startTime,
+        endTime,
+        format,
+        resolution,
+      });
+
+      return sendJson(res, 200, result);
+    } catch (err) {
+      return sendError(res, 500, `Gagal memotong segmen video: ${err.message}`);
+    }
+  }
+
+  // 5. API AI Chat & Vision Solver (Gemini / Groq / DeepSeek / Mistral)
   if (pathname === "/api/tools/ai" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "heavy")) return;
     try {
       const data = await parseRequestBody(req);
       const prompt = (data.prompt || "").trim();
-      // Format provider: bisa "provider" saja atau "provider:model"
-      // Contoh: "gemini:gemini-3.1-flash-lite", "groq:llama-3.3-70b-versatile", "deepseek:deepseek-reasoner", "mistral:codestral-latest"
       const rawProvider = (data.provider || "gemini").trim();
       const colonIdx = rawProvider.indexOf(":");
       const provider = colonIdx !== -1 ? rawProvider.slice(0, colonIdx) : rawProvider;
       const model = colonIdx !== -1 ? rawProvider.slice(colonIdx + 1) : null;
       const media = data.media; // { base64, mimeType, name, ext }
+      const isStream = data.stream === true || parsedUrl.query.stream === "true";
 
       if (!prompt && (!media || !media.base64)) {
         return sendError(res, 400, "Pesan pertanyaan atau lampiran media tidak boleh kosong");
       }
 
-      const sessionKey = `web:${req.socket.remoteAddress || "user"}`;
+      // Isolasi UUID Session Client: Setiap user/tab memiliki riwayat privat sendiri
+      const rawSessionId = (data.sessionId || req.headers["x-session-id"] || "").trim();
+      const cleanSessionId = rawSessionId ? rawSessionId.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64) : "";
+      const sessionKey = cleanSessionId ? `web:${cleanSessionId}` : `web:${getClientIp(req)}`;
+
       let answer;
 
-      // Cek Query Cache (Deduplikasi untuk menghemat token API & respons instan <10ms)
+      // Cek Query Cache jika teks biasa tanpa lampiran
       if (!media || !media.base64) {
         const cached = queryCache.get(rawProvider, prompt);
         if (cached) {
+          if (isStream) {
+            res.writeHead(200, {
+              "Content-Type": "text/event-stream; charset=utf-8",
+              "Cache-Control": "no-cache, no-transform",
+              "Connection": "keep-alive",
+              "Access-Control-Allow-Origin": "*",
+            });
+            return await streamTextSmoothly(res, cached, rawProvider);
+          }
           return sendJson(res, 200, {
             success: true,
             answer: cached,
@@ -375,6 +510,28 @@ const server = http.createServer(async (req, res) => {
         "   - Pangkat, Akar, dan Simbol: Gunakan `x^2`, `x_i`, `\\sqrt{x}`, `\\times`, `\\pm`, `\\approx`, `\\sum`, `\\int`.\n" +
         "3. FORMAT TEKS: Gunakan **Teks Tebal** untuk bagian penting, dan daftar poin (-) atau penomoran untuk langkah-langkah penjelasan.\n" +
         "4. Berikan jawaban dalam Bahasa Indonesia yang ramah, jelas, terstruktur, dan to-the-point.";
+
+      // Mode Streaming Langsung untuk Gemini (jika tanpa lampiran media)
+      if (isStream && (!media || !media.base64) && provider === "gemini") {
+        const WEB_AI_SYSTEM_PROMPT =
+          "Kamu adalah Asisten AI cerdas, solutif, dan ahli pemrograman pada portal web HekaTools.\n" +
+          "Jawab menggunakan Bahasa Indonesia yang ramah, jelas, terstruktur rapi, dan mudah dipahami." +
+          WEB_AI_FORMAT_RULES;
+
+        res.writeHead(200, {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "Cache-Control": "no-cache, no-transform",
+          "Connection": "keep-alive",
+          "Access-Control-Allow-Origin": "*",
+        });
+
+        try {
+          return await streamGeminiNative(res, sessionKey, prompt, WEB_AI_SYSTEM_PROMPT, model);
+        } catch (streamErr) {
+          console.warn("[aiStream] Native stream gagal, mencoba fallback standar:", streamErr.message);
+          // Jika native stream gagal, lanjutkan ke fallback di bawah
+        }
+      }
 
       // Jika ada media (gambar atau dokumen yang diupload user untuk di-solve oleh AI)
       if (media && media.base64) {
@@ -440,6 +597,17 @@ const server = http.createServer(async (req, res) => {
         }
       }
 
+      // Jika client meminta streaming response (SSE)
+      if (isStream) {
+        res.writeHead(200, {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "Cache-Control": "no-cache, no-transform",
+          "Connection": "keep-alive",
+          "Access-Control-Allow-Origin": "*",
+        });
+        return await streamTextSmoothly(res, answer, rawProvider);
+      }
+
       return sendJson(res, 200, {
         success: true,
         answer,
@@ -452,6 +620,7 @@ const server = http.createServer(async (req, res) => {
 
   // 6. API OCR (Ekstrak Teks dari Gambar Base64)
   if (pathname === "/api/tools/ocr" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "heavy")) return;
     try {
       const data = await parseRequestBody(req);
       const base64Data = (data.image || "").replace(/^data:image\/\w+;base64,/, "");
@@ -472,6 +641,7 @@ const server = http.createServer(async (req, res) => {
 
   // 7. API Cek Tagihan Listrik PLN
   if (pathname === "/api/tools/pln" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "general")) return;
     try {
       const data = await parseRequestBody(req);
       const nopel = (data.nopel || "").trim();
@@ -489,6 +659,7 @@ const server = http.createServer(async (req, res) => {
 
   // 8. API Hapus Latar Belakang (Remove BG AI)
   if (pathname === "/api/tools/removebg" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "heavy")) return;
     try {
       const data = await parseRequestBody(req);
       const base64Data = (data.image || "").replace(/^data:image\/\w+;base64,/, "");
@@ -508,6 +679,7 @@ const server = http.createServer(async (req, res) => {
 
   // 9. API Converter Video/Audio ke MP3 atau Voice Note
   if (pathname === "/api/tools/convert" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "heavy")) return;
     try {
       const data = await parseRequestBody(req);
       const base64Data = (data.file || "").replace(/^data:[^;]+;base64,/, "");
@@ -529,11 +701,16 @@ const server = http.createServer(async (req, res) => {
         outBuffer = await toMp3(inputBuffer, inputExt);
       }
 
+      const stored = storeMediaBuffer(outBuffer, filename, mimeType);
+
       return sendJson(res, 200, {
         success: true,
-        mediaBase64: `data:${mimeType};base64,${outBuffer.toString("base64")}`,
+        downloadUrl: stored.downloadUrl,
+        previewUrl: stored.previewUrl,
+        mediaBase64: stored.size < 2 * 1024 * 1024 ? `data:${mimeType};base64,${outBuffer.toString("base64")}` : null,
         filename,
         format,
+        size: stored.size,
       });
     } catch (err) {
       return sendError(res, 500, `Konversi Gagal: ${err.message}`);
@@ -542,6 +719,7 @@ const server = http.createServer(async (req, res) => {
 
   // 10. API Brat Video Generator (Animasi MP4)
   if (pathname === "/api/tools/bratvid" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "heavy")) return;
     try {
       const data = await parseRequestBody(req);
       const text = (data.text || "").trim();
@@ -549,12 +727,16 @@ const server = http.createServer(async (req, res) => {
       if (!text) return sendError(res, 400, "Teks tidak boleh kosong");
 
       const buffer = await makeBratVideo(text, { bgColor });
-      const b64 = `data:video/mp4;base64,${buffer.toString("base64")}`;
+      const filename = `bratvid_${Date.now()}.mp4`;
+      const stored = storeMediaBuffer(buffer, filename, "video/mp4");
+
       return sendJson(res, 200, {
         success: true,
-        mediaBase64: b64,
-        videoBase64: b64,
-        filename: `bratvid_${Date.now()}.mp4`,
+        downloadUrl: stored.downloadUrl,
+        previewUrl: stored.previewUrl,
+        mediaBase64: `data:video/mp4;base64,${buffer.toString("base64")}`,
+        videoBase64: `data:video/mp4;base64,${buffer.toString("base64")}`,
+        filename,
       });
     } catch (err) {
       return sendError(res, 500, `Gagal membuat video Brat: ${err.message}`);
@@ -563,6 +745,7 @@ const server = http.createServer(async (req, res) => {
 
   // 11. API Quote Chat Maker (QC)
   if (pathname === "/api/tools/qc" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "general")) return;
     try {
       const data = await parseRequestBody(req);
       const name = (data.name || "Seseorang").trim();
@@ -590,6 +773,7 @@ const server = http.createServer(async (req, res) => {
 
   // 12. API HDR / Image Upscaler
   if (pathname === "/api/tools/hdr" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "heavy")) return;
     try {
       const data = await parseRequestBody(req);
       const rawImage = data.image || data.imageBase64 || "";
@@ -613,6 +797,7 @@ const server = http.createServer(async (req, res) => {
 
   // 13. API Recolor / Colorize Foto
   if (pathname === "/api/tools/recolor" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "heavy")) return;
     try {
       const data = await parseRequestBody(req);
       const rawImage = data.image || data.imageBase64 || "";
@@ -635,6 +820,7 @@ const server = http.createServer(async (req, res) => {
 
   // 14. API WhatsApp Sticker Maker (SWM)
   if (pathname === "/api/tools/sticker" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "general")) return;
     try {
       const data = await parseRequestBody(req);
       const rawImage = data.image || data.imageBase64 || "";
@@ -660,6 +846,7 @@ const server = http.createServer(async (req, res) => {
 
   // 15. API Converter File (Universal Converter: PDF, Word, Excel, PPTX, Gambar)
   if (pathname === "/api/tools/docconvert" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "heavy")) return;
     try {
       const data = await parseRequestBody(req);
       const rawFile = data.file || data.fileBase64 || "";
@@ -768,9 +955,13 @@ const server = http.createServer(async (req, res) => {
       }
 
       const outFilename = `${baseName}_converted.${outExt}`;
+      const stored = storeMediaBuffer(outBuffer, outFilename, outMime);
+
       return sendJson(res, 200, {
         success: true,
-        fileBase64: `data:${outMime};base64,${outBuffer.toString("base64")}`,
+        downloadUrl: stored.downloadUrl,
+        previewUrl: stored.previewUrl,
+        fileBase64: stored.size < 2 * 1024 * 1024 ? `data:${outMime};base64,${outBuffer.toString("base64")}` : null,
         filename: outFilename,
         format: outExt,
         size: outBuffer.length,
@@ -783,6 +974,7 @@ const server = http.createServer(async (req, res) => {
 
   // 16. API Cek Cuaca (BMKG / Open-Meteo)
   if (pathname === "/api/tools/weather" && req.method === "GET") {
+    if (!guardRateLimit(req, res, "general")) return;
     try {
       const q = parsedUrl.query.q || "Jakarta";
       const weatherData = await getWeather(q);
@@ -795,6 +987,7 @@ const server = http.createServer(async (req, res) => {
 
   // 17. API Wikipedia Ringkasan Ensiklopedia
   if (pathname === "/api/tools/wikipedia" && req.method === "GET") {
+    if (!guardRateLimit(req, res, "general")) return;
     try {
       const q = parsedUrl.query.q;
       if (!q) return sendError(res, 400, "Parameter pencarian q tidak boleh kosong");
@@ -808,6 +1001,7 @@ const server = http.createServer(async (req, res) => {
 
   // 18. API KBBI (Kamus Besar Bahasa Indonesia)
   if (pathname === "/api/tools/kbbi" && req.method === "GET") {
+    if (!guardRateLimit(req, res, "general")) return;
     try {
       const q = parsedUrl.query.q;
       if (!q) return sendError(res, 400, "Parameter kata q tidak boleh kosong");
@@ -821,6 +1015,7 @@ const server = http.createServer(async (req, res) => {
 
   // 19. API AI Image Generator (Text-to-Image via FLUX / Nara)
   if (pathname === "/api/tools/imagegen" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "heavy")) return;
     try {
       const data = await parseRequestBody(req);
       const prompt = (data.prompt || "").trim();
@@ -832,8 +1027,13 @@ const server = http.createServer(async (req, res) => {
       const model = data.model || "flux";
 
       const result = await generateAiImage(prompt, { width, height, style, model });
+      const filename = `imagegen_${Date.now()}.jpg`;
+      const stored = storeMediaBuffer(result.buffer, filename, result.mimeType);
+
       return sendJson(res, 200, {
         success: true,
+        downloadUrl: stored.downloadUrl,
+        previewUrl: stored.previewUrl,
         imageBase64: `data:${result.mimeType};base64,${result.buffer.toString("base64")}`,
         provider: result.provider,
         prompt,
@@ -845,6 +1045,7 @@ const server = http.createServer(async (req, res) => {
 
   // 20. API Text-to-Speech (TTS Audio MP3)
   if (pathname === "/api/tools/tts" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "general")) return;
     try {
       const data = await parseRequestBody(req);
       const text = (data.text || "").trim();
@@ -861,10 +1062,15 @@ const server = http.createServer(async (req, res) => {
         timeout: 15000,
       });
 
-      const audioBase64 = Buffer.from(audioRes.data).toString("base64");
+      const audioBuffer = Buffer.from(audioRes.data);
+      const filename = `tts_${Date.now()}.mp3`;
+      const stored = storeMediaBuffer(audioBuffer, filename, "audio/mp3");
+
       return sendJson(res, 200, {
         success: true,
-        audioBase64: `data:audio/mp3;base64,${audioBase64}`,
+        downloadUrl: stored.downloadUrl,
+        previewUrl: stored.previewUrl,
+        audioBase64: `data:audio/mp3;base64,${audioBuffer.toString("base64")}`,
         lang,
       });
     } catch (err) {
@@ -874,12 +1080,18 @@ const server = http.createServer(async (req, res) => {
 
   // 21. API Shortlink Generator
   if (pathname === "/api/tools/shortlink" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "general")) return;
     try {
       const data = await parseRequestBody(req);
       const longUrl = (data.url || "").trim();
       if (!longUrl) return sendError(res, 400, "URL tidak boleh kosong");
       if (!/^https?:\/\//i.test(longUrl)) {
         return sendError(res, 400, "URL harus diawali dengan http:// atau https://");
+      }
+
+      // Validasi SSRF
+      if (/^https?:\/\/(localhost|127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.|0\.0\.0\.0)/i.test(longUrl)) {
+        return sendError(res, 400, "URL internal/privat tidak diizinkan.");
       }
 
       let shortUrl = "";
@@ -916,6 +1128,7 @@ const server = http.createServer(async (req, res) => {
 
   // 22. API QR Code Generator
   if (pathname === "/api/tools/qr" && req.method === "POST") {
+    if (!guardRateLimit(req, res, "general")) return;
     try {
       const data = await parseRequestBody(req);
       const text = (data.text || "").trim();
@@ -932,10 +1145,15 @@ const server = http.createServer(async (req, res) => {
         timeout: 15000,
       });
 
-      const base64Data = Buffer.from(qrRes.data).toString("base64");
+      const qrBuffer = Buffer.from(qrRes.data);
+      const filename = `qr_${Date.now()}.png`;
+      const stored = storeMediaBuffer(qrBuffer, filename, "image/png");
+
       return sendJson(res, 200, {
         success: true,
-        imageBase64: `data:image/png;base64,${base64Data}`,
+        downloadUrl: stored.downloadUrl,
+        previewUrl: stored.previewUrl,
+        imageBase64: `data:image/png;base64,${qrBuffer.toString("base64")}`,
         qrUrl,
       });
     } catch (err) {
@@ -945,6 +1163,7 @@ const server = http.createServer(async (req, res) => {
 
   // 23. API Al-Qur'an (Daftar 114 Surat)
   if (pathname === "/api/tools/quran/surahs" && req.method === "GET") {
+    if (!guardRateLimit(req, res, "general")) return;
     try {
       const list = await getSurahList();
       return sendJson(res, 200, { success: true, data: list });
@@ -955,6 +1174,7 @@ const server = http.createServer(async (req, res) => {
 
   // 24. API Al-Qur'an (Detail Surat & Ayat)
   if (pathname === "/api/tools/quran/detail" && req.method === "GET") {
+    if (!guardRateLimit(req, res, "general")) return;
     try {
       const surahParam = parsedUrl.query.surah;
       if (!surahParam) return sendError(res, 400, "Parameter surah tidak boleh kosong");
@@ -977,6 +1197,7 @@ const server = http.createServer(async (req, res) => {
 
   // 25. API Jadwal Sholat & Waktu Imsakiyah
   if (pathname === "/api/tools/prayer" && req.method === "GET") {
+    if (!guardRateLimit(req, res, "general")) return;
     try {
       const city = parsedUrl.query.city || "Jakarta";
       const timings = await getPrayerTimes(city);
@@ -990,6 +1211,7 @@ const server = http.createServer(async (req, res) => {
 
   // 26. API Alkitab Digital (Pencarian Ayat)
   if (pathname === "/api/tools/alkitab" && req.method === "GET") {
+    if (!guardRateLimit(req, res, "general")) return;
     try {
       const passage = parsedUrl.query.passage;
       if (!passage) return sendError(res, 400, "Parameter passage referensi ayat tidak boleh kosong");
@@ -1007,6 +1229,7 @@ const server = http.createServer(async (req, res) => {
 
   // 27. API Pencarian Kode Pos Indonesia
   if (pathname === "/api/tools/kodepos" && req.method === "GET") {
+    if (!guardRateLimit(req, res, "general")) return;
     try {
       const q = parsedUrl.query.q;
       if (!q) return sendError(res, 400, "Parameter pencarian q tidak boleh kosong");
@@ -1020,6 +1243,7 @@ const server = http.createServer(async (req, res) => {
 
   // 28. API Pencarian Lirik Lagu
   if (pathname === "/api/tools/lyrics" && req.method === "GET") {
+    if (!guardRateLimit(req, res, "general")) return;
     try {
       const artist = parsedUrl.query.artist || "";
       const title = parsedUrl.query.title || "";
@@ -1061,6 +1285,7 @@ const server = http.createServer(async (req, res) => {
 
   // 29. API Pencarian Foto Pinterest HD
   if (pathname === "/api/tools/pinterest/search" && req.method === "GET") {
+    if (!guardRateLimit(req, res, "general")) return;
     try {
       const q = parsedUrl.query.q;
       if (!q) return sendError(res, 400, "Kata kunci pencarian foto q tidak boleh kosong");
@@ -1076,12 +1301,32 @@ const server = http.createServer(async (req, res) => {
   return serveStaticFile(req, res, pathname);
 });
 
+function getLocalIp() {
+  const interfaces = os.networkInterfaces();
+  const addresses = [];
+
+  for (const [name, netList] of Object.entries(interfaces)) {
+    for (const net of netList || []) {
+      const family = typeof net.family === "string" ? net.family : `IPv${net.family}`;
+      if (family === "IPv4" && !net.internal) {
+        // Prioritaskan adapter fisik jaringan (bukan virtual adapter)
+        const isVirtual = /virtual|vmnet|vbox|wsl/i.test(name);
+        addresses.push({ address: net.address, isVirtual });
+      }
+    }
+  }
+
+  addresses.sort((a, b) => (a.isVirtual ? 1 : 0) - (b.isVirtual ? 1 : 0));
+  return addresses.length > 0 ? addresses[0].address : "127.0.0.1";
+}
+
 function startServer(port = PORT) {
   return new Promise((resolve) => {
     server.listen(port, "0.0.0.0", () => {
+      const localIp = getLocalIp();
       console.log(`\n🚀 [HekaTools Web] Server aktif dan berjalan di:`);
       console.log(`   👉 Lokal: http://localhost:${port}`);
-      console.log(`   👉 Jaringan/WiFi: http://[IP-Lokal-Anda]:${port}\n`);
+      console.log(`   👉 Jaringan/WiFi: http://${localIp}:${port}\n`);
       resolve(server);
     });
   });
@@ -1094,4 +1339,5 @@ if (require.main === module) {
   });
 }
 
-module.exports = { startServer, server };
+module.exports = { startServer, server, getLocalIp };
+

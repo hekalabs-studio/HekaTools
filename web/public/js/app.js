@@ -3,246 +3,287 @@
  * Menangani interaksi UI, pencarian, filter kategori, dark mode, dan API calls untuk semua 13 studio.
  */
 
+// Global Icon SVG untuk Tombol dan Aksi UI
+const BTN_SVGS = {
+  bolt: `<svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+  download: `<svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>`,
+  scissors: `<svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>`,
+  search: `<svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>`,
+  clipboard: `<svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>`,
+  sparkle: `<svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>`,
+  send: `<svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>`,
+  refresh: `<svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>`
+};
+
 // Data Katalog Alat Serbaguna - Setiap alat memiliki Studio Modal tersendiri
 const TOOLS_CATALOG = [
-  // Downloader Video & Media Studio (All-in-One Social Media Downloader)
+  // Media Suite (5 Alat)
+  {
+    id: "youtube-clipper",
+    name: "YouTube Clipper",
+    desc: "Potong menit tertentu dari video YouTube panjang tanpa unduh berkas penuh.",
+    category: "downloader",
+    icon: "",
+    iconClass: "icon-rose",
+    badge: "CLIPPER",
+    badgeClass: "badge-mint",
+    subtag: "MP4 • MP3",
+    action: "openClipperModal",
+  },
   {
     id: "media-downloader",
-    name: "Downloader Video & Media",
-    desc: "Unduh video & audio tanpa watermark dari TikTok, YouTube, Instagram, Facebook, CapCut, dan Pinterest dalam satu tempat.",
+    name: "Video Downloader",
+    desc: "Unduh video TikTok, IG, dan YouTube tanpa watermark.",
     category: "downloader",
-    icon: "📥",
+    icon: "",
     iconClass: "icon-rose",
-    badge: "All-in-One",
-    badgeClass: "badge-mint",
-    action: "openDownloaderModal",
-  },
-
-  // Stiker & Media Studio
-  {
-    id: "brat-maker",
-    name: "Brat Sticker Studio",
-    desc: "Buat gambar & stiker WhatsApp ala album Brat dengan 10 varian warna solid cerah.",
-    category: "sticker",
-    icon: "🟢",
-    iconClass: "icon-mint",
-    badge: "Viral",
-    badgeClass: "badge-amber",
-    action: "openBratModal",
-  },
-  {
-    id: "remove-bg",
-    name: "Hapus Latar Belakang (AI)",
-    desc: "Hapus background gambar secara otomatis menggunakan kecerdasan buatan dalam sekejap.",
-    category: "sticker",
-    icon: "✂️",
-    iconClass: "icon-rose",
-    badge: "AI Tool",
-    badgeClass: "badge-violet",
-    action: "openRemoveBgModal",
-  },
-  {
-    id: "brat-video",
-    name: "Brat Video Animasi MP4",
-    desc: "Buat video animasi Brat estetik berkedip kata-demi-kata berformat MP4 secara instan.",
-    category: "sticker",
-    icon: "🎬",
-    iconClass: "icon-mint",
-    badge: "Animasi MP4",
-    badgeClass: "badge-mint",
-    action: "openBratVideoModal",
-  },
-  {
-    id: "quote-chat",
-    name: "Quote Chat Maker (QC)",
-    desc: "Ubah teks kutipan menjadi gelembung pesan chat WhatsApp estetik dengan foto profil.",
-    category: "sticker",
-    icon: "💬",
-    iconClass: "icon-blue",
-    badge: "Gelembung Chat",
+    badge: "MEDSOS",
     badgeClass: "badge-blue",
-    action: "openQuoteChatModal",
-  },
-  {
-    id: "hdr-upscale",
-    name: "Penjernih Foto HD (HDR)",
-    desc: "Jernihkan foto buram/pecah menjadi resolusi tinggi super tajam menggunakan Real-ESRGAN AI.",
-    category: "sticker",
-    icon: "✨",
-    iconClass: "icon-violet",
-    badge: "Real-ESRGAN",
-    badgeClass: "badge-violet",
-    action: "openHdrModal",
-  },
-  {
-    id: "recolor-photo",
-    name: "Pewarna Foto Jadul (Recolor)",
-    desc: "Beri warna realistis pada foto hitam-putih lawas secara otomatis dengan AI Colorization.",
-    category: "sticker",
-    icon: "🎨",
-    iconClass: "icon-amber",
-    badge: "Colorize AI",
-    badgeClass: "badge-amber",
-    action: "openRecolorModal",
+    subtag: "MP4 • MP3",
+    action: "openDownloaderModal",
   },
   {
     id: "sticker-maker",
-    name: "WhatsApp Sticker Maker (SWM)",
-    desc: "Ubah foto apa saja menjadi stiker WhatsApp WebP resmi lengkap dengan nama pack dan author EXIF.",
+    name: "Stiker WhatsApp",
+    desc: "Ubah foto jadi stiker WebP transparan instan.",
     category: "sticker",
-    icon: "🏷️",
+    icon: "",
     iconClass: "icon-mint",
-    badge: "WebP + EXIF",
+    badge: "WEBP",
     badgeClass: "badge-mint",
+    subtag: "Bot Ready",
     action: "openStickerMakerModal",
   },
-
-  // AI Workspace
-  {
-    id: "ai-chat",
-    name: "Mode AI Google (Serba Tahu)",
-    desc: "Obrolan cerdas serba tahu dengan bubble chat responsif ditenagai Google Gemini & Groq Llama 3.3.",
-    category: "ai",
-    icon: "✨",
-    iconClass: "icon-blue",
-    badge: "Serba Tahu",
-    badgeClass: "badge-amber",
-    action: "openAiModal",
-  },
-
-  // Converter Studio
   {
     id: "converter-file",
-    name: "Converter File",
-    desc: "Konversi file serbaguna antar format: PDF, Word (DOCX), Excel (XLSX), PPTX, dan Gambar (JPG/PNG).",
+    name: "Konverter Dokumen",
+    desc: "Konversi berkas PDF, Word, Excel, dan gambar.",
     category: "converter",
-    icon: "📑",
+    icon: "",
     iconClass: "icon-violet",
-    badge: "All-in-One",
-    badgeClass: "badge-mint",
+    badge: "DOKUMEN",
+    badgeClass: "badge-violet",
+    subtag: "Multi-Format",
     action: "openConverterFileModal",
   },
   {
     id: "video-audio-converter",
-    name: "Video to Voice Note (VN)",
-    desc: "Ubah sembarang video atau audio menjadi voice note WhatsApp asli dengan codec Opus.",
+    name: "Voice Note (VN)",
+    desc: "Ubah audio dan video jadi voice note resmi WhatsApp.",
     category: "converter",
-    icon: "🎙️",
-    iconClass: "icon-mint",
-    badge: "Opus Codec",
-    badgeClass: "badge-mint",
+    icon: "",
+    iconClass: "icon-blue",
+    badge: "AUDIO",
+    badgeClass: "badge-blue",
+    subtag: "Opus 64k",
     action: "openConverterModal",
   },
 
-  // Utilitas
+  // AI & Creative Studio (8 Alat)
+  {
+    id: "brat-maker",
+    name: "Brat Sticker Studio",
+    desc: "Bikin stiker teks gaya album Brat estetik.",
+    category: "sticker",
+    icon: "",
+    iconClass: "icon-mint",
+    badge: "VIRAL",
+    badgeClass: "badge-mint",
+    subtag: "Custom Text",
+    action: "openBratModal",
+  },
+  {
+    id: "remove-bg",
+    name: "Hapus Background",
+    desc: "Hapus latar belakang foto otomatis dengan AI.",
+    category: "sticker",
+    icon: "",
+    iconClass: "icon-rose",
+    badge: "AI MODEL",
+    badgeClass: "badge-violet",
+    subtag: "Auto-Cut",
+    action: "openRemoveBgModal",
+  },
+  {
+    id: "brat-video",
+    name: "Brat Video MP4",
+    desc: "Video animasi teks bertahap gaya Brat MP4.",
+    category: "sticker",
+    icon: "",
+    iconClass: "icon-blue",
+    badge: "ANIMASI",
+    badgeClass: "badge-blue",
+    subtag: "Looping MP4",
+    action: "openBratVideoModal",
+  },
+  {
+    id: "quote-chat",
+    name: "Quote Chat Maker",
+    desc: "Bikin gambar kutipan chat WhatsApp estetik.",
+    category: "sticker",
+    icon: "",
+    iconClass: "icon-blue",
+    badge: "KUTIPAN",
+    badgeClass: "badge-blue",
+    subtag: "PNG HD",
+    action: "openQuoteChatModal",
+  },
+  {
+    id: "hdr-upscale",
+    name: "Penjernih Foto HDR",
+    desc: "Perjelas dan tingkatkan resolusi foto buram.",
+    category: "sticker",
+    icon: "",
+    iconClass: "icon-amber",
+    badge: "HDR AI",
+    badgeClass: "badge-blue",
+    subtag: "2x • 4x Upscale",
+    action: "openHdrModal",
+  },
+  {
+    id: "recolor-photo",
+    name: "Pewarna Foto Lawas",
+    desc: "Beri warna foto hitam putih secara otomatis.",
+    category: "sticker",
+    icon: "",
+    iconClass: "icon-amber",
+    badge: "RECOLOR",
+    badgeClass: "badge-amber",
+    subtag: "Vintage Restore",
+    action: "openRecolorModal",
+  },
+  {
+    id: "ai-chat",
+    name: "Google AI Smart Chat",
+    desc: "Tanya jawab cerdas sains, coding, dan tugas kuliah.",
+    category: "ai",
+    icon: "",
+    iconClass: "icon-blue",
+    badge: "CERDAS",
+    badgeClass: "badge-blue",
+    subtag: "Groq • Gemini",
+    action: "openAiModal",
+  },
+  {
+    id: "ai-image-gen",
+    name: "AI Image Generator",
+    desc: "Buat gambar AI fotorealistis dan 3D dari teks.",
+    category: "ai",
+    icon: "",
+    iconClass: "icon-blue",
+    badge: "FLUX AI",
+    badgeClass: "badge-violet",
+    subtag: "Text-to-Image",
+    action: "openImageGenModal",
+  },
+
+  // Utilitas & Harian (9 Alat)
   {
     id: "ocr-scanner",
-    name: "OCR Scanner Teks",
-    desc: "Ekstrak teks bahasa Indonesia dan Inggris langsung dari gambar atau tangkapan layar.",
+    name: "Scan Teks (OCR)",
+    desc: "Salin teks langsung dari foto atau tangkapan layar.",
     category: "utilities",
-    icon: "🔍",
+    icon: "",
     iconClass: "icon-blue",
-    badge: "Tesseract",
-    badgeClass: "badge-amber",
+    badge: "OCR",
+    badgeClass: "badge-blue",
+    subtag: "Tesseract Engine",
     action: "openOcrModal",
   },
   {
     id: "cek-pln",
-    name: "Cek Tagihan Listrik PLN",
-    desc: "Periksa informasi rincian tagihan listrik pascabayar PLN resmi secara langsung.",
+    name: "Tagihan Listrik PLN",
+    desc: "Cek rincian dan total tagihan listrik pascabayar.",
     category: "utilities",
-    icon: "⚡",
+    icon: "",
     iconClass: "icon-amber",
-    badge: "Live Data",
-    badgeClass: "badge-mint",
+    badge: "PLN",
+    badgeClass: "badge-blue",
+    subtag: "Resmi Online",
     action: "openPlnModal",
   },
   {
-    id: "ai-image-gen",
-    name: "AI Image Generator (Text-to-Image)",
-    desc: "Buat karya gambar, seni digital, dan ilustrasi fotorealistis dari teks deskripsi prompt ditenagai AI FLUX.",
-    category: "ai",
-    icon: "🎨",
-    iconClass: "icon-violet",
-    badge: "FLUX AI",
-    badgeClass: "badge-violet",
-    action: "openImageGenModal",
-  },
-  {
     id: "qr-studio",
-    name: "QR Code Studio & Scanner",
-    desc: "Buat QR Code kustom untuk URL, teks, akses WiFi, atau WhatsApp, serta scan QR Code dari foto.",
+    name: "QR Code Studio",
+    desc: "Bikin dan scan kode QR link, teks, atau WiFi.",
     category: "utilities",
-    icon: "📱",
+    icon: "",
     iconClass: "icon-mint",
-    badge: "Generator + Scan",
+    badge: "QR CODE",
     badgeClass: "badge-mint",
+    subtag: "Gen & Scan",
     action: "openQrStudioModal",
   },
   {
     id: "tts-studio",
-    name: "Text-to-Speech Studio (Voice MP3)",
-    desc: "Ubah teks tulisan menjadi suara ucapan alami berformat MP3 dalam berbagai bahasa dunia.",
+    name: "Teks ke Suara (TTS)",
+    desc: "Ubah teks tulisan jadi suara ucapan MP3 alami.",
     category: "utilities",
-    icon: "🗣️",
-    iconClass: "icon-rose",
-    badge: "Voice MP3",
-    badgeClass: "badge-rose",
+    icon: "",
+    iconClass: "icon-violet",
+    badge: "VOICE MP3",
+    badgeClass: "badge-violet",
+    subtag: "6 Bahasa",
     action: "openTtsModal",
   },
   {
     id: "shortlink-studio",
-    name: "Shortlink URL Generator",
-    desc: "Perpendek tautan URL panjang menjadi ringkas dan mudah dibagikan lengkap dengan QR code otomatis.",
+    name: "Pemendek Link",
+    desc: "Perpendek URL panjang jadi ringkas dan aman.",
     category: "utilities",
-    icon: "🔗",
+    icon: "",
     iconClass: "icon-blue",
-    badge: "Instant Shortener",
+    badge: "SHORTLINK",
     badgeClass: "badge-blue",
+    subtag: "Instant Copy",
     action: "openShortlinkModal",
   },
   {
     id: "religi-hub",
     name: "Portal Religi & Ibadah",
-    desc: "Bacaan Al-Qur'an 114 Surah lengkap terjemahan Kemenag, Jadwal Waktu Sholat kota se-Indonesia, dan Alkitab Digital.",
+    desc: "Al-Qur'an digital, jadwal sholat, dan Alkitab.",
     category: "religi",
-    icon: "🕌",
+    icon: "",
     iconClass: "icon-mint",
-    badge: "Al-Qur'an & Doa",
+    badge: "IBADAH",
     badgeClass: "badge-mint",
+    subtag: "114 Surat • Jadwal",
     action: "openReligiModal",
   },
   {
     id: "encyclopedia-hub",
-    name: "Kamus KBBI & Ensiklopedia",
-    desc: "Definisi resmi kosakata baku bahasa Indonesia dari KBBI serta ringkasan artikel ensiklopedia Wikipedia.",
+    name: "KBBI & Ensiklopedia",
+    desc: "Kamus resmi KBBI dan ensiklopedia Wikipedia.",
     category: "informasi",
-    icon: "📚",
+    icon: "",
     iconClass: "icon-blue",
-    badge: "KBBI & Wiki",
+    badge: "EDUKASI",
     badgeClass: "badge-blue",
+    subtag: "Kamus Resmi",
     action: "openEncyclopediaModal",
   },
   {
     id: "geo-info",
-    name: "Cuaca & Kode Pos Indonesia",
-    desc: "Informasi prakiraan cuaca kota real-time serta database pencarian kode pos kelurahan se-Indonesia.",
+    name: "Cuaca & Kode Pos",
+    desc: "Prakiraan cuaca BMKG dan pencarian kode pos.",
     category: "informasi",
-    icon: "⛅",
+    icon: "",
     iconClass: "icon-amber",
-    badge: "BMKG & Pos",
-    badgeClass: "badge-amber",
+    badge: "INFO KOTA",
+    badgeClass: "badge-blue",
+    subtag: "BMKG • Pos ID",
     action: "openGeoInfoModal",
   },
   {
     id: "lyrics-finder",
     name: "Pencari Lirik Lagu",
-    desc: "Temukan lirik lagu lokal dan mancanegara secara lengkap dan instan berdasarkan judul lagu atau musisi.",
+    desc: "Cari lirik lagu Indonesia dan mancanegara.",
     category: "utilities",
-    icon: "🎵",
+    icon: "",
     iconClass: "icon-rose",
-    badge: "Full Lyrics",
+    badge: "LIRIK",
     badgeClass: "badge-rose",
+    subtag: "Artis • Judul",
     action: "openLyricsModal",
   },
 ];
@@ -262,27 +303,30 @@ function escapeHtml(str) {
 const SUITES = [
   {
     id: "media-suite",
-    title: "Media & Downloader Studio",
-    tag: "📥 Media Suite",
+    title: "Media & Downloader",
+    tag: "MEDIA • 5 ALAT",
     tagClass: "suite-tag-rose",
-    desc: "Unduh video sosmed tanpa watermark, konversi berkas universal, dan olah audio voice note.",
-    toolIds: ["media-downloader", "converter-file", "video-audio-converter", "sticker-maker"]
+    desc: "Unduh video sosmed, potong klip YouTube, konversi dokumen, dan olah audio WhatsApp.",
+    meta: "Engine v2.4 • <span class=\"meta-dot green\">●</span> Multi-Stream Ready",
+    toolIds: ["youtube-clipper", "media-downloader", "sticker-maker", "converter-file", "video-audio-converter"]
   },
   {
     id: "ai-suite",
     title: "AI & Creative Studio",
-    tag: "✨ AI & Visual",
+    tag: "AI KREATIF • 8 ALAT",
     tagClass: "suite-tag-violet",
-    desc: "Asisten AI serba tahu, generator lukisan AI FLUX, penjernih foto HDR, dan visual estetik.",
-    toolIds: ["ai-chat", "ai-image-gen", "hdr-upscale", "recolor-photo", "remove-bg", "brat-maker", "brat-video", "quote-chat"]
+    desc: "Asisten cerdas Gemini, generator lukisan, dan olah visual foto AI.",
+    meta: "Gemini 2.5 • Groq Llama 3.3",
+    toolIds: ["brat-maker", "remove-bg", "brat-video", "quote-chat", "hdr-upscale", "recolor-photo", "ai-chat", "ai-image-gen"]
   },
   {
     id: "utilities-suite",
-    title: "Utilitas, Edukasi & Religi",
-    tag: "🛠️ Utilitas & Edukasi",
+    title: "Utilitas & Harian",
+    tag: "UTILITAS • 9 ALAT",
     tagClass: "suite-tag-mint",
-    desc: "Peralatan praktis harian, ensiklopedia bahasa & pengetahuan, serta portal ibadah digital.",
-    toolIds: ["qr-studio", "tts-studio", "shortlink-studio", "ocr-scanner", "cek-pln", "religi-hub", "geo-info", "encyclopedia-hub", "lyrics-finder"]
+    desc: "Alat praktis harian, informasi kota, ensiklopedia, dan ibadah digital.",
+    meta: "Koneksi Aman • <span class=\"meta-dot green\">●</span> Tersinkronisasi",
+    toolIds: ["ocr-scanner", "cek-pln", "qr-studio", "tts-studio", "shortlink-studio", "religi-hub", "encyclopedia-hub", "geo-info", "lyrics-finder"]
   }
 ];
 
@@ -307,6 +351,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   renderSuitesView();
   initCategoryPills();
+  initNavPills();
   initSearch();
   initQuickBar();
   initModalCloseEvents();
@@ -315,28 +360,39 @@ document.addEventListener("DOMContentLoaded", () => {
   initModeSwitcher();
   initGoogleAiMode();
 
-  // Inisialisasi setiap studio workspace
-  initBratStudio();
-  initDownloaderStudio();
-  initRemoveBgStudio();
-  initAiStudio();
-  initConverterStudio();
-  initOcrStudio();
-  initPlnStudio();
-  initPdfStudio();
-  initBratVideoStudio();
-  initQuoteChatStudio();
-  initHdrStudio();
-  initRecolorStudio();
-  initStickerMakerStudio();
-  initImageGenStudio();
-  initQrStudio();
-  initTtsStudio();
-  initShortlinkStudio();
-  initReligiStudio();
-  initEncyclopediaStudio();
-  initGeoInfoStudio();
-  initLyricsStudio();
+  // Inisialisasi setiap studio workspace dengan proteksi isolasi (Error Boundary)
+  const studios = [
+    { name: "Brat", fn: initBratStudio },
+    { name: "Downloader", fn: initDownloaderStudio },
+    { name: "Clipper", fn: initClipperStudio },
+    { name: "RemoveBg", fn: initRemoveBgStudio },
+    { name: "AI", fn: initAiStudio },
+    { name: "Converter", fn: initConverterStudio },
+    { name: "OCR", fn: initOcrStudio },
+    { name: "PLN", fn: initPlnStudio },
+    { name: "PDF", fn: initPdfStudio },
+    { name: "BratVideo", fn: initBratVideoStudio },
+    { name: "QuoteChat", fn: initQuoteChatStudio },
+    { name: "HDR", fn: initHdrStudio },
+    { name: "Recolor", fn: initRecolorStudio },
+    { name: "StickerMaker", fn: initStickerMakerStudio },
+    { name: "ImageGen", fn: initImageGenStudio },
+    { name: "QR", fn: initQrStudio },
+    { name: "TTS", fn: initTtsStudio },
+    { name: "Shortlink", fn: initShortlinkStudio },
+    { name: "Religi", fn: initReligiStudio },
+    { name: "Encyclopedia", fn: initEncyclopediaStudio },
+    { name: "GeoInfo", fn: initGeoInfoStudio },
+    { name: "Lyrics", fn: initLyricsStudio }
+  ];
+
+  studios.forEach(({ name, fn }) => {
+    try {
+      if (typeof fn === "function") fn();
+    } catch (err) {
+      console.error(`[Studio Init] Kendala saat menginisialisasi studio ${name}:`, err);
+    }
+  });
 });
 
 // ==========================================================================
@@ -350,9 +406,11 @@ function initTheme() {
   const savedTheme = localStorage.getItem("hekatools-theme") || "light";
 
   const updateIcons = (isDark) => {
-    const icon = isDark ? "☀️" : "🌙";
-    if (themeIcon) themeIcon.textContent = icon;
-    if (themeIconAi) themeIconAi.textContent = icon;
+    const moonSvg = `<svg class="theme-svg theme-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+    const sunSvg = `<svg class="theme-svg theme-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+    const iconHtml = isDark ? sunSvg : moonSvg;
+    if (themeIcon) themeIcon.innerHTML = iconHtml;
+    if (themeIconAi) themeIconAi.innerHTML = iconHtml;
   };
 
   if (savedTheme === "dark") {
@@ -452,28 +510,71 @@ function initModeSwitcher() {
 }
 
 // ==========================================================================
-// 2. Render Katalog Alat & 3 Seksi Suite Bertingkat
+// 2. Render Katalog Alat & Filter Kategori Bergaya Toolifix
 // ==========================================================================
+const TOOL_SVG_ICONS = {
+  "youtube-clipper": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="18" rx="4" fill="#fee2e2"/><path d="M10 8L15 11.5L10 15V8Z" fill="#ef4444"/><circle cx="7" cy="18" r="2.5" stroke="#dc2626" stroke-width="1.6"/><circle cx="17" cy="18" r="2.5" stroke="#dc2626" stroke-width="1.6"/><path d="M8.8 16.2L15.2 9.8M15.2 16.2L8.8 9.8" stroke="#b91c1c" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  "media-downloader": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#eff6ff"/><path d="M12 4V14M12 14L8 10M12 14L16 10" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17V18.5C5 19.3 5.7 20 6.5 20H17.5C18.3 20 19 19.3 19 18.5V17" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  "sticker-maker": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#ecfdf5"/><path d="M5 3H14L20 9V19C20 20.1 19.1 21 18 21H5C3.9 21 3 20.1 3 19V5C3 3.9 3.9 3 5 3Z" fill="#10b981"/><path d="M14 3V8C14 8.6 14.4 9 15 9H20" fill="#059669"/><circle cx="10" cy="14" r="2" fill="#ffffff"/></svg>`,
+  "converter-file": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#f5f3ff"/><path d="M6 3H14L18 7V19C18 20.1 17.1 21 16 21H6C4.9 21 4 20.1 4 19V5C4 3.9 4.9 3 6 3Z" stroke="#7c3aed" stroke-width="1.8"/><path d="M9 12H15M15 12L12.5 9.5M15 12L12.5 14.5" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  "video-audio-converter": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#f0f9ff"/><rect x="9" y="4" width="6" height="10" rx="3" fill="#0284c7"/><path d="M6 11C6 14.3 8.7 17 12 17C15.3 17 18 14.3 18 11" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/><path d="M12 17V20M9 20H15" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/></svg>`,
+  "brat-maker": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#8ace00"/><text x="12" y="16" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="11" fill="#000000" text-anchor="middle" letter-spacing="-0.5">brat</text></svg>`,
+  "remove-bg": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#fff1f2"/><path d="M14.5 4.5L19.5 9.5L7.5 21.5H2.5V16.5L14.5 4.5Z" fill="#f43f5e"/><circle cx="17.5" cy="4.5" r="1" fill="#be123c"/><circle cx="21" cy="7.5" r="0.8" fill="#be123c"/><circle cx="12" cy="2.5" r="0.8" fill="#be123c"/></svg>`,
+  "brat-video": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="3" fill="#0f172a"/><rect x="4" y="6" width="16" height="5" fill="#8ace00"/><polygon points="10,13 15,16 10,19" fill="#ffffff"/></svg>`,
+  "quote-chat": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#ecfdf5"/><path d="M4 6C4 4.9 4.9 4 6 4H18C19.1 4 20 4.9 20 6V14C20 15.1 19.1 16 18 16H8L4 20V6Z" fill="#10b981"/><text x="12" y="13" font-family="Georgia, serif" font-weight="bold" font-size="14" fill="#ffffff" text-anchor="middle">“ ”</text></svg>`,
+  "hdr-upscale": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#eff6ff"/><circle cx="12" cy="12" r="7" stroke="#2563eb" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#3b82f6"/><path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/></svg>`,
+  "recolor-photo": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#fef3c7"/><path d="M12 3C7 3 3 7 3 12C3 16.5 6.5 20 11 20C12 20 12.8 19.2 12.8 18.2C12.8 17.7 12.6 17.3 12.3 17C12 16.7 11.8 16.3 11.8 15.8C11.8 14.8 12.6 14 13.6 14H15C18.3 14 21 11.3 21 8C21 5.2 17 3 12 3Z" fill="#f59e0b"/><circle cx="7" cy="9" r="1.5" fill="#ef4444"/><circle cx="11" cy="7" r="1.5" fill="#3b82f6"/><circle cx="16" cy="8" r="1.5" fill="#10b981"/></svg>`,
+  "ai-chat": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#f0f9ff"/><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#aiChatGrad)"/><defs><linearGradient id="aiChatGrad" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#38bdf8"/><stop offset="0.5" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs></svg>`,
+  "ai-image-gen": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#faf5ff"/><rect x="4" y="4" width="16" height="12" rx="2" stroke="#9333ea" stroke-width="1.8"/><circle cx="8" cy="8" r="1.5" fill="#a855f7"/><path d="M4 14L8 10L14 16M12 13L15 10L20 14" stroke="#7e22ce" stroke-width="1.8" stroke-linecap="round"/><path d="M7 19L5 22M17 19L19 22M12 16V22" stroke="#6b21a8" stroke-width="2" stroke-linecap="round"/></svg>`,
+  "ocr-scanner": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#ecfeff"/><path d="M4 8V5C4 4.4 4.4 4 5 4H8M16 4H19C19.6 4 20 4.4 20 5V8M20 16V19C20 19.6 19.6 20 19 20H16M8 20H5C4.4 20 4 19.6 4 19V16" stroke="#0891b2" stroke-width="2" stroke-linecap="round"/><line x1="4" y1="12" x2="20" y2="12" stroke="#06b6d4" stroke-width="2"/><text x="12" y="16" font-family="monospace" font-weight="bold" font-size="6" fill="#0e7490" text-anchor="middle">OCR</text></svg>`,
+  "cek-pln": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#fef9c3"/><rect x="5" y="4" width="14" height="16" rx="2" stroke="#0284c7" stroke-width="2"/><path d="M13 7L8 14H13L11 18L16 11H11L13 7Z" fill="#eab308" stroke="#ca8a04" stroke-width="1"/></svg>`,
+  "qr-studio": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#f8fafc"/><rect x="4" y="4" width="6" height="6" fill="#0f172a"/><rect x="5" y="5" width="4" height="4" fill="#ffffff"/><rect x="6" y="6" width="2" height="2" fill="#0f172a"/><rect x="14" y="4" width="6" height="6" fill="#0f172a"/><rect x="15" y="5" width="4" height="4" fill="#ffffff"/><rect x="16" y="6" width="2" height="2" fill="#0f172a"/><rect x="4" y="14" width="6" height="6" fill="#0f172a"/><rect x="5" y="15" width="4" height="4" fill="#ffffff"/><rect x="6" y="16" width="2" height="2" fill="#0f172a"/><rect x="14" y="14" width="2" height="2" fill="#0f172a"/><rect x="18" y="14" width="2" height="2" fill="#0f172a"/><rect x="14" y="18" width="2" height="2" fill="#0f172a"/><rect x="18" y="18" width="2" height="2" fill="#0f172a"/><rect x="16" y="16" width="2" height="2" fill="#0f172a"/></svg>`,
+  "tts-studio": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#f0fdf4"/><polygon points="4,9 8,9 13,5 13,19 8,15 4,15" fill="#16a34a"/><path d="M16 9C17 10 17.5 11 17.5 12C17.5 13 17 14 16 15M18.5 7C20.5 8.5 21.5 10.2 21.5 12C21.5 13.8 20.5 15.5 18.5 17" stroke="#15803d" stroke-width="2" stroke-linecap="round"/></svg>`,
+  "shortlink-studio": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#eff6ff"/><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  "religi-hub": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#ecfdf5"/><path d="M12 3C8 6 6 9 6 12V20H18V12C18 9 16 6 12 3Z" fill="#10b981"/><path d="M10 20V15C10 13.9 10.9 13 12 13C13.1 13 14 13.9 14 15V20" fill="#047857"/><circle cx="12" cy="2" r="1.2" fill="#eab308"/></svg>`,
+  "encyclopedia-hub": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#eff6ff"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="#2563eb" stroke-width="2"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" fill="#3b82f6"/><line x1="8" y1="6" x2="16" y2="6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/><line x1="8" y1="10" x2="16" y2="10" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  "geo-info": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#fef3c7"/><circle cx="16" cy="8" r="4" fill="#f59e0b"/><path d="M6 16C4.3 16 3 14.7 3 13C3 11.4 4.2 10.1 5.8 10C6.3 8.3 7.9 7 9.8 7C11.8 7 13.4 8.2 14 9.9C14.3 9.9 14.7 9.9 15 10C16.7 10.4 18 11.9 18 13.7C18 15.6 16.5 17.1 14.6 17.1H6" fill="#94a3b8"/><line x1="7" y1="18" x2="6" y2="21" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round"/><line x1="11" y1="18" x2="10" y2="21" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  "lyrics-finder": `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#fff1f2"/><path d="M9 18V5L20 3V16" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="#f43f5e"/><circle cx="17" cy="16" r="3" fill="#f43f5e"/></svg>`
+};
+
+function getToolSvgIcon(toolId) {
+  return TOOL_SVG_ICONS[toolId] || `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/></svg>`;
+}
+
 function createToolCardElement(tool) {
   const card = document.createElement("div");
   card.className = "tool-card";
+  card.setAttribute("tabindex", "0");
+  card.setAttribute("role", "button");
+  card.setAttribute("aria-label", `Buka ${tool.name}`);
   card.onclick = () => handleToolAction(tool.action, tool);
+  card.onkeydown = (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      handleToolAction(tool.action, tool);
+    }
+  };
+
+  const subtagLabel = (tool.badge || tool.category || "ALAT").toUpperCase();
 
   card.innerHTML = `
-    <div>
+    <div class="tool-card-body">
       <div class="tool-card-header">
         <div class="tool-icon-box ${tool.iconClass}">
-          ${tool.icon}
-        </div>
-        <div>
-          <h3 class="tool-card-title">${escapeHtml(tool.name)}</h3>
+          ${getToolSvgIcon(tool.id)}
         </div>
       </div>
+      <h3 class="tool-card-title">${escapeHtml(tool.name)}</h3>
       <p class="tool-card-desc">${escapeHtml(tool.desc)}</p>
     </div>
     <div class="tool-card-footer">
-      <span class="tool-badge ${tool.badgeClass}">${escapeHtml(tool.badge)}</span>
-      <button class="btn-run" type="button" onclick="event.stopPropagation(); handleToolAction('${tool.action}', ${JSON.stringify(tool).replace(/"/g, '&quot;')});">Buka Studio</button>
+      <span class="tool-subtag">${escapeHtml(subtagLabel)} TOOL</span>
+      <button class="btn-run" type="button" aria-label="Buka ${escapeHtml(tool.name)}" onclick="event.stopPropagation(); handleToolAction('${tool.action}', ${JSON.stringify(tool).replace(/"/g, '&quot;')});">
+        <span>Buka</span>
+        <span class="btn-arrow">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span>
+      </button>
     </div>
   `;
   return card;
@@ -481,6 +582,27 @@ function createToolCardElement(tool) {
 
 let activeFilterCategory = "all";
 let currentSearchQuery = "";
+
+function setFilterCategory(categoryKey, shouldScroll = false) {
+  activeFilterCategory = categoryKey || "all";
+
+  // Perbarui status aktif pada filter tab pills
+  const tabPills = document.querySelectorAll(".popular-tab-pill");
+  tabPills.forEach((p) => {
+    const isMatch = (p.getAttribute("data-category") || "all") === activeFilterCategory;
+    p.classList.toggle("active", isMatch);
+    p.setAttribute("aria-selected", isMatch ? "true" : "false");
+  });
+
+  renderSuitesView();
+
+  if (shouldScroll) {
+    const popularSection = document.getElementById("popularToolsSection");
+    if (popularSection) {
+      popularSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+}
 
 function renderSuitesView() {
   const container = document.getElementById("toolsContainer") || document.getElementById("toolsGrid");
@@ -495,17 +617,18 @@ function renderSuitesView() {
       (tool) =>
         tool.name.toLowerCase().includes(query) ||
         tool.desc.toLowerCase().includes(query) ||
-        tool.category.toLowerCase().includes(query)
+        tool.category.toLowerCase().includes(query) ||
+        (tool.badge && tool.badge.toLowerCase().includes(query))
     );
 
     if (matchedTools.length === 0) {
       container.innerHTML = `
-        <div style="text-align: center; padding: 50px 20px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin-top: 10px;">
-          <div style="font-size: 2.2rem; margin-bottom: 10px;">🔍</div>
+        <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: var(--text-muted); background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius);">
+          <div style="margin-bottom: 12px;"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity: 0.6;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
           <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px;">Tidak ada alat yang cocok dengan "${escapeHtml(query)}"</h3>
-          <p style="font-size: 0.9rem; max-width: 480px; margin: 0 auto 16px auto;">Coba kata kunci lain seperti 'tiktok', 'brat', 'pdf', 'quran', atau 'cuaca'.</p>
-          <button class="btn-outline" id="btnResetSearchPrompt" style="display: inline-flex; align-items: center; gap: 6px;">
-            ✕ Reset Pencarian
+          <p style="font-size: 0.88rem; max-width: 480px; margin: 0 auto 16px auto; color: var(--text-muted);">Coba kata kunci lain seperti 'clipper', 'tiktok', 'brat', 'pdf', 'quran', atau 'cuaca'.</p>
+          <button class="btn-outline" id="btnResetSearchPrompt" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer;">
+            Reset Pencarian
           </button>
         </div>
       `;
@@ -521,162 +644,148 @@ function renderSuitesView() {
       return;
     }
 
-    // Tampilkan hasil pencarian yang dikelompokkan berdasarkan suite
-    let renderedAny = false;
-    SUITES.forEach((suite) => {
-      const suiteMatches = matchedTools.filter((t) => suite.toolIds.includes(t.id));
-      if (suiteMatches.length > 0) {
-        renderedAny = true;
-        const suiteEl = document.createElement("div");
-        suiteEl.className = "suite-section";
-        suiteEl.innerHTML = `
-          <div class="suite-header">
-            <div class="suite-header-left">
-              <div class="suite-badge-wrapper">
-                <span class="suite-tag ${suite.tagClass}">${suite.tag}</span>
-                <span class="suite-count-chip">${suiteMatches.length} Ditemukan</span>
-              </div>
-              <h2 class="suite-title">${suite.title}</h2>
-            </div>
-          </div>
-          <div class="tools-grid"></div>
-        `;
-        const grid = suiteEl.querySelector(".tools-grid");
-        suiteMatches.forEach((tool) => grid.appendChild(createToolCardElement(tool)));
-        container.appendChild(suiteEl);
-      }
+    matchedTools.forEach((tool) => {
+      container.appendChild(createToolCardElement(tool));
     });
-
-    if (!renderedAny) {
-      const genericSection = document.createElement("div");
-      genericSection.className = "suite-section";
-      genericSection.innerHTML = `
-        <div class="suite-header">
-          <div class="suite-header-left">
-            <span class="suite-tag suite-tag-blue">🔍 Hasil Pencarian</span>
-            <h2 class="suite-title">Ditemukan ${matchedTools.length} Alat</h2>
-          </div>
-        </div>
-        <div class="tools-grid"></div>
-      `;
-      const grid = genericSection.querySelector(".tools-grid");
-      matchedTools.forEach((tool) => grid.appendChild(createToolCardElement(tool)));
-      container.appendChild(genericSection);
-    }
     return;
   }
 
-  // Mode 2: Filter Seksi Suite atau Kategori Spesifik (Bukan "all")
-  if (activeFilterCategory !== "all") {
-    const targetSuite = SUITES.find((s) => s.id === activeFilterCategory);
-    let suiteTools = [];
-    let sectionTag = "📂 Seksi Terpilih";
-    let sectionTagClass = "suite-tag-blue";
-    let sectionTitle = "Kategori Terpilih";
-    let sectionDesc = "Menampilkan alat-alat pilihan yang berada di bawah seksi ini.";
-
-    if (targetSuite) {
-      suiteTools = TOOLS_CATALOG.filter((t) => targetSuite.toolIds.includes(t.id));
-      sectionTag = targetSuite.tag;
-      sectionTagClass = targetSuite.tagClass;
-      sectionTitle = targetSuite.title;
-      sectionDesc = targetSuite.desc;
-    } else {
-      suiteTools = TOOLS_CATALOG.filter((t) => t.category === activeFilterCategory);
-      sectionTitle = activeFilterCategory.toUpperCase();
-    }
-
-    const filterSection = document.createElement("div");
-    filterSection.className = "suite-section";
-    filterSection.innerHTML = `
-      <div class="suite-header">
-        <div class="suite-header-left">
-          <div class="suite-badge-wrapper">
-            <span class="suite-tag ${sectionTagClass}">${sectionTag}</span>
-            <span class="suite-count-chip">${suiteTools.length} Alat</span>
-          </div>
-          <h2 class="suite-title">${sectionTitle}</h2>
-          <p class="suite-desc">${sectionDesc}</p>
-        </div>
-        <div>
-          <button class="btn-outline" id="btnResetToAllSuites" style="font-size: 0.85rem; padding: 6px 14px; display: inline-flex; align-items: center; gap: 6px;">
-            <span>←</span> Tampilkan Semua 3 Seksi
-          </button>
-        </div>
-      </div>
-      <div class="tools-grid"></div>
-    `;
-
-    const grid = filterSection.querySelector(".tools-grid");
-    suiteTools.forEach((tool) => grid.appendChild(createToolCardElement(tool)));
-    container.appendChild(filterSection);
-
-    const resetBtn = filterSection.querySelector("#btnResetToAllSuites");
-    if (resetBtn) {
-      resetBtn.addEventListener("click", () => {
-        document.querySelectorAll(".pill-btn").forEach((p) => {
-          p.classList.remove("active");
-          p.setAttribute("aria-selected", "false");
-        });
-        const allPill = document.querySelector('.pill-btn[data-category="all"]');
-        if (allPill) {
-          allPill.classList.add("active");
-          allPill.setAttribute("aria-selected", "true");
-        }
-        activeFilterCategory = "all";
-        renderSuitesView();
-      });
-    }
-    return;
+  // Mode 2: Filter Berdasarkan Kategori / Suite Terpilih
+  let filteredTools = [];
+  if (activeFilterCategory === "all") {
+    filteredTools = TOOLS_CATALOG;
+  } else if (activeFilterCategory === "media-suite") {
+    const suite = SUITES.find((s) => s.id === "media-suite");
+    filteredTools = suite ? TOOLS_CATALOG.filter((t) => suite.toolIds.includes(t.id)) : TOOLS_CATALOG;
+  } else if (activeFilterCategory === "ai-suite") {
+    const suite = SUITES.find((s) => s.id === "ai-suite");
+    filteredTools = suite ? TOOLS_CATALOG.filter((t) => suite.toolIds.includes(t.id)) : TOOLS_CATALOG;
+  } else if (activeFilterCategory === "utilities-suite") {
+    const suite = SUITES.find((s) => s.id === "utilities-suite");
+    filteredTools = suite ? TOOLS_CATALOG.filter((t) => suite.toolIds.includes(t.id)) : TOOLS_CATALOG;
+  } else if (activeFilterCategory === "converter") {
+    filteredTools = TOOLS_CATALOG.filter((t) => t.category === "converter");
+  } else if (activeFilterCategory === "sticker") {
+    filteredTools = TOOLS_CATALOG.filter((t) => t.category === "sticker");
+  } else {
+    filteredTools = TOOLS_CATALOG.filter((t) => t.category === activeFilterCategory);
   }
 
-  // Mode 3: Default Beranda (3 Seksi Besar Bertingkat)
-  SUITES.forEach((suite) => {
-    const suiteTools = TOOLS_CATALOG.filter((t) => suite.toolIds.includes(t.id));
-    if (suiteTools.length === 0) return;
-
-    const suiteEl = document.createElement("div");
-    suiteEl.className = "suite-section";
-    suiteEl.id = suite.id;
-
-    suiteEl.innerHTML = `
-      <div class="suite-header">
-        <div class="suite-header-left">
-          <div class="suite-badge-wrapper">
-            <span class="suite-tag ${suite.tagClass}">${suite.tag}</span>
-            <span class="suite-count-chip">${suiteTools.length} Alat</span>
-          </div>
-          <h2 class="suite-title">${suite.title}</h2>
-          <p class="suite-desc">${suite.desc}</p>
-        </div>
-      </div>
-      <div class="tools-grid"></div>
-    `;
-
-    const grid = suiteEl.querySelector(".tools-grid");
-    suiteTools.forEach((tool) => {
-      grid.appendChild(createToolCardElement(tool));
-    });
-
-    container.appendChild(suiteEl);
+  filteredTools.forEach((tool) => {
+    container.appendChild(createToolCardElement(tool));
   });
 }
 
 function initCategoryPills() {
-  const pills = document.querySelectorAll(".pill-btn");
-  pills.forEach((pill) => {
+  // 1. Filter Tab Pills di Seksi Katalog Alat Populer
+  const tabPills = document.querySelectorAll(".popular-tab-pill");
+  tabPills.forEach((pill) => {
     pill.addEventListener("click", () => {
-      pills.forEach((p) => {
-        p.classList.remove("active");
-        p.setAttribute("aria-selected", "false");
-      });
-      pill.classList.add("active");
-      pill.setAttribute("aria-selected", "true");
-
-      activeFilterCategory = pill.getAttribute("data-category") || "all";
-      renderSuitesView();
+      const cat = pill.getAttribute("data-category") || "all";
+      setFilterCategory(cat, false);
+      pill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
     });
   });
+
+  // 2. Banner Kartu Kategori di Seksi Browse Tools (Section 1)
+  const bannerCards = document.querySelectorAll(".category-banner-card");
+  bannerCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      const target = card.getAttribute("data-suite") || card.getAttribute("data-category") || "all";
+      setFilterCategory(target, true);
+    });
+  });
+
+  // 3. Tombol Navigasi Carousel Kategori (Kiri/Kanan)
+  const categoryTrack = document.getElementById("categoryCardsTrack");
+  const btnPrev = document.getElementById("btnPrevCategory");
+  const btnNext = document.getElementById("btnNextCategory");
+  if (categoryTrack && btnPrev) {
+    btnPrev.addEventListener("click", () => {
+      categoryTrack.scrollBy({ left: -280, behavior: "smooth" });
+    });
+  }
+  if (categoryTrack && btnNext) {
+    btnNext.addEventListener("click", () => {
+      categoryTrack.scrollBy({ left: 280, behavior: "smooth" });
+    });
+  }
+
+  // 4. Menu Tautan Kategori di Header Navbar
+  const navLinks = document.querySelectorAll(".nav-link-btn[data-category]");
+  navLinks.forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const cat = link.getAttribute("data-category") || "all";
+      if (document.body.classList.contains("mode-ai")) {
+        switchMode("tools");
+      }
+      setFilterCategory(cat, true);
+    });
+  });
+
+  const navAiBtn = document.getElementById("navBtnSwitchAi");
+  if (navAiBtn) {
+    navAiBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      switchMode("ai");
+    });
+  }
+
+  const mobileAiBtn = document.getElementById("mobileBtnSwitchAi");
+  if (mobileAiBtn) {
+    mobileAiBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      switchMode("ai");
+    });
+  }
+
+  // 5. Tombol Jelajahi / Buka Semua Alat
+  ["btnExploreTools", "btnBrowseAllTools", "btnViewAllFooter"].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn) {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        setFilterCategory("all", true);
+      });
+    }
+  });
+}
+
+function initNavPills() {
+  // Global Cmd+K / Ctrl+K search shortcut
+  window.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      const s = document.getElementById("searchInput");
+      if (s) {
+        s.focus();
+        s.select();
+      }
+    }
+  });
+}
+
+function openDownloaderWithUrl(url) {
+  openModal("downloaderModal");
+  const urlInput = document.getElementById("downloaderUrlInput");
+  const platformSelect = document.getElementById("downloaderPlatform");
+  if (urlInput) {
+    urlInput.value = url;
+    urlInput.dispatchEvent(new Event("input"));
+  }
+  if (platformSelect) {
+    if (/tiktok\.com/i.test(url)) platformSelect.value = "tiktok";
+    else if (/youtu\.be|youtube\.com/i.test(url)) platformSelect.value = "youtube";
+    else if (/instagram\.com/i.test(url)) platformSelect.value = "instagram";
+    else if (/facebook\.com|fb\.watch/i.test(url)) platformSelect.value = "facebook";
+    else if (/capcut\.com/i.test(url)) platformSelect.value = "capcut";
+    else if (/pinterest\.com|pin\.it/i.test(url)) platformSelect.value = "pinterest";
+    else platformSelect.value = "auto";
+    platformSelect.dispatchEvent(new Event("change"));
+  }
+  const processBtn = document.getElementById("btnProcessDownloader");
+  if (processBtn) processBtn.click();
 }
 
 function initSearch() {
@@ -687,65 +796,132 @@ function initSearch() {
     currentSearchQuery = e.target.value;
     renderSuitesView();
   });
+
+  searchInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") {
+      const val = searchInput.value.trim();
+      if (/https?:\/\//i.test(val)) {
+        openDownloaderWithUrl(val);
+      }
+    }
+  });
 }
 
 function initQuickBar() {
   const quickInput = document.getElementById("quickUrlInput");
   const quickBtn = document.getElementById("quickProcessBtn");
 
-  quickBtn.addEventListener("click", () => {
-    const val = quickInput.value.trim();
-    if (!val) {
-      alert("Silakan masukkan link terlebih dahulu!");
+  const handleProcess = () => {
+    if (!quickInput) return;
+    const url = quickInput.value.trim();
+    if (!url) {
+      alert("Silakan tempel atau masukkan tautan media terlebih dahulu!");
+      quickInput.focus();
       return;
     }
+    openDownloaderWithUrl(url);
+  };
 
-    openModal("downloaderModal");
-    const urlInput = document.getElementById("downloaderUrlInput");
-    const platformSelect = document.getElementById("downloaderPlatform");
-    if (urlInput) {
-      urlInput.value = val;
-      urlInput.dispatchEvent(new Event("input"));
-    }
+  if (quickBtn) {
+    quickBtn.addEventListener("click", handleProcess);
+  }
 
-    if (platformSelect) {
-      if (/tiktok\.com/i.test(val)) platformSelect.value = "tiktok";
-      else if (/youtu\.be|youtube\.com/i.test(val)) platformSelect.value = "youtube";
-      else if (/instagram\.com/i.test(val)) platformSelect.value = "instagram";
-      else if (/facebook\.com|fb\.watch/i.test(val)) platformSelect.value = "facebook";
-      else if (/capcut\.com/i.test(val)) platformSelect.value = "capcut";
-      else if (/pinterest\.com|pin\.it/i.test(val)) platformSelect.value = "pinterest";
-      else platformSelect.value = "auto";
-      platformSelect.dispatchEvent(new Event("change"));
-    }
+  if (quickInput) {
+    quickInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleProcess();
+      }
+    });
+  }
 
-    const processBtn = document.getElementById("btnProcessDownloader");
-    if (processBtn) processBtn.click();
-  });
+  // Fallback untuk tombol paste jika ada
+  const pasteBtn = document.getElementById("btnPasteSearch");
+  const searchInput = document.getElementById("searchInput");
+  if (pasteBtn && searchInput) {
+    pasteBtn.addEventListener("click", async () => {
+      try {
+        let text = "";
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          text = await navigator.clipboard.readText();
+        } else {
+          text = prompt("Tempel tautan video atau ketik nama alat:") || "";
+        }
+        text = (text || "").trim();
+        if (!text) return;
 
-  quickInput.addEventListener("keypress", (e) => {
-    if (e.key === "Enter") quickBtn.click();
-  });
+        searchInput.value = text;
+        if (/https?:\/\//i.test(text)) {
+          openDownloaderWithUrl(text);
+        } else {
+          currentSearchQuery = text;
+          renderSuitesView();
+        }
+      } catch (err) {
+        const text = prompt("Tempel tautan video atau ketik nama alat:") || "";
+        if (text && text.trim()) {
+          searchInput.value = text.trim();
+          if (/https?:\/\//i.test(text)) {
+            openDownloaderWithUrl(text.trim());
+          } else {
+            currentSearchQuery = text.trim();
+            renderSuitesView();
+          }
+        }
+      }
+    });
+  }
 }
 
 // ==========================================================================
 // 3. Modal Management & Dispatcher
 // ==========================================================================
+function stopMediaInModal(modal) {
+  if (!modal) return;
+  const mediaElements = modal.querySelectorAll("video, audio");
+  mediaElements.forEach((el) => {
+    try {
+      el.pause();
+      el.currentTime = 0;
+    } catch (e) {
+      // ignore
+    }
+  });
+
+  const iframes = modal.querySelectorAll("iframe");
+  iframes.forEach((iframe) => {
+    try {
+      const src = iframe.src;
+      iframe.src = src;
+    } catch (e) {}
+  });
+}
+
 function openModal(modalId) {
-  const modal = document.getElementById(modalId);
+  // Matikan audio/video modal lain sebelum membuka modal baru
+  document.querySelectorAll(".modal-overlay").forEach((m) => {
+    if (m.id !== modalId) stopMediaInModal(m);
+  });
+
+  const modal = typeof modalId === "string" ? document.getElementById(modalId) : modalId;
   if (modal) {
     modal.classList.add("active");
     document.body.style.overflow = "hidden"; // Kunci scroll background di Android & iOS
+    document.body.classList.add("modal-open");
   }
 }
 
 function closeModal(modalId) {
-  const modal = document.getElementById(modalId);
+  const modal = typeof modalId === "string" ? document.getElementById(modalId) : modalId;
   if (modal) {
+    // Hentikan pemutaran audio/video seketika saat modal ditutup
+    stopMediaInModal(modal);
+
     modal.classList.remove("active");
     // Pulihkan scroll jika tidak ada modal lain yang aktif
     if (document.querySelectorAll(".modal-overlay.active").length === 0) {
       document.body.style.overflow = "";
+      document.body.classList.remove("modal-open");
     }
   }
 }
@@ -761,18 +937,16 @@ function initModalCloseEvents() {
   document.querySelectorAll(".modal-overlay").forEach((overlay) => {
     overlay.addEventListener("click", (e) => {
       if (e.target === overlay) {
-        overlay.classList.remove("active");
-        if (document.querySelectorAll(".modal-overlay.active").length === 0) {
-          document.body.style.overflow = "";
-        }
+        closeModal(overlay);
       }
     });
   });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      document.querySelectorAll(".modal-overlay.active").forEach((m) => m.classList.remove("active"));
-      document.body.style.overflow = "";
+      document.querySelectorAll(".modal-overlay.active").forEach((m) => {
+        closeModal(m);
+      });
     }
   });
 }
@@ -780,6 +954,8 @@ function initModalCloseEvents() {
 function handleToolAction(action, tool) {
   if (action === "openDownloaderModal") {
     openModal("downloaderModal");
+  } else if (action === "openClipperModal") {
+    openClipperModal();
   } else if (
     action === "openTiktokModal" ||
     action === "openYoutubeModal" ||
@@ -848,6 +1024,8 @@ function handleToolAction(action, tool) {
 function initDownloaderStudio() {
   const platformSelect = document.getElementById("downloaderPlatform");
   const formatSelect = document.getElementById("downloaderFormat");
+  const resolutionSelect = document.getElementById("downloaderResolution");
+  const resolutionRow = document.getElementById("downloaderResolutionRow");
   const urlInput = document.getElementById("downloaderUrlInput");
   const pasteBtn = document.getElementById("btnPasteDownloaderUrl");
   const hintText = document.getElementById("downloaderHintText");
@@ -863,6 +1041,13 @@ function initDownloaderStudio() {
   const resetBtn = document.getElementById("btnResetDownloader");
 
   if (!processBtn) return;
+
+  // Toggle visibilitas baris resolusi jika format yang dipilih adalah Audio (MP3)
+  if (formatSelect && resolutionRow) {
+    formatSelect.addEventListener("change", () => {
+      resolutionRow.style.display = formatSelect.value === "audio" ? "none" : "flex";
+    });
+  }
 
   const platformConfigs = {
     auto: {
@@ -918,7 +1103,17 @@ function initDownloaderStudio() {
       if (/tiktok\.com/i.test(val)) {
         if (hintText) hintText.innerHTML = "Terdeteksi: <strong>TikTok</strong> (No Watermark / MP3)";
       } else if (/youtu\.be|youtube\.com/i.test(val)) {
-        if (hintText) hintText.innerHTML = "Terdeteksi: <strong>YouTube</strong> (HD Video / MP3)";
+        if (hintText) {
+          hintText.innerHTML = 'Terdeteksi: <strong>YouTube</strong> (HD Video / MP3) • <a href="#" id="linkSwitchToClipper" style="color: var(--primary); text-decoration: underline; font-weight: 600;">Butuh Potong Klip Saja?</a>';
+          const switchLink = document.getElementById("linkSwitchToClipper");
+          if (switchLink) {
+            switchLink.onclick = (e) => {
+              e.preventDefault();
+              closeModal("downloaderModal");
+              openClipperModal(val);
+            };
+          }
+        }
       } else if (/instagram\.com/i.test(val)) {
         if (hintText) hintText.innerHTML = "Terdeteksi: <strong>Instagram</strong> (Reels / Post)";
       } else if (/facebook\.com|fb\.watch/i.test(val)) {
@@ -957,7 +1152,7 @@ function initDownloaderStudio() {
     processingState.style.display = "none";
     successState.style.display = "none";
     processBtn.disabled = false;
-    processBtn.innerHTML = "⚡ Unduh Media Sekarang";
+    processBtn.innerHTML = `<svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Unduh Media Sekarang`;
     updatePlatformState();
   }
 
@@ -975,6 +1170,7 @@ function initDownloaderStudio() {
     }
 
     const type = formatSelect.value || "video";
+    const resolution = resolutionSelect ? resolutionSelect.value : "1080";
 
     idleState.style.display = "none";
     processingState.style.display = "block";
@@ -986,7 +1182,7 @@ function initDownloaderStudio() {
       const res = await fetch("/api/tools/download", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url, type }),
+        body: JSON.stringify({ url, type, resolution }),
       });
 
       const data = await res.json();
@@ -996,16 +1192,17 @@ function initDownloaderStudio() {
 
       // Render media
       mediaContainer.innerHTML = "";
+      const mediaSrc = data.previewUrl || data.downloadUrl || data.mediaBase64;
       if (data.mediaType === "audio" || type === "audio") {
         const audio = document.createElement("audio");
-        audio.src = data.mediaBase64;
+        audio.src = mediaSrc;
         audio.controls = true;
         audio.style.width = "100%";
         audio.style.margin = "10px 0";
         mediaContainer.appendChild(audio);
       } else if (data.mediaType === "image") {
         const img = document.createElement("img");
-        img.src = data.mediaBase64;
+        img.src = mediaSrc;
         img.style.maxWidth = "100%";
         img.style.maxHeight = "240px";
         img.style.borderRadius = "8px";
@@ -1013,34 +1210,43 @@ function initDownloaderStudio() {
         mediaContainer.appendChild(img);
       } else {
         const video = document.createElement("video");
-        video.src = data.mediaBase64;
+        video.src = mediaSrc;
         video.controls = true;
+        video.playsInline = true;
+        video.setAttribute("playsinline", "");
+        video.setAttribute("webkit-playsinline", "");
         video.style.maxWidth = "100%";
-        video.style.maxHeight = "240px";
+        video.style.maxHeight = "min(200px, 32vh)";
         video.style.borderRadius = "8px";
+        video.style.backgroundColor = "#000";
         mediaContainer.appendChild(video);
       }
 
       // Metadata title and platform badge
       resultTitle.textContent = data.title || "Media Siap Disimpan";
       const sourceMap = {
-        tiktok: "🎵 TikTok",
+        tiktok: "TikTok",
         youtube: "▶️ YouTube",
-        instagram: "📸 Instagram",
-        facebook: "👥 Facebook",
-        capcut: "🎬 CapCut",
-        pinterest: "📌 Pinterest",
-        ytdlp: "🌐 Web Media",
+        instagram: "Instagram",
+        facebook: "Facebook",
+        capcut: "CapCut",
+        pinterest: "Pinterest",
+        ytdlp: "Web Media",
       };
-      sourceTag.textContent = `✅ ${sourceMap[data.source] || "Media Diunduh"}`;
+      sourceTag.textContent = sourceMap[data.source] || "Media Diunduh";
 
       // Download button
       const defName = type === "audio" ? "audio_download.mp3" : "video_download.mp4";
-      downloadBtn.href = data.mediaBase64;
+      downloadBtn.href = data.downloadUrl || data.mediaBase64;
       downloadBtn.download = data.filename || defName;
 
       processingState.style.display = "none";
       successState.style.display = "block";
+
+      // Auto-scroll smooth ke tombol download agar langsung terlihat jelas dan siap ditekan di layar mobile
+      setTimeout(() => {
+        downloadBtn.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 120);
     } catch (err) {
       alert(`Gagal: ${err.message}`);
       idleState.style.display = "block";
@@ -1048,13 +1254,327 @@ function initDownloaderStudio() {
       successState.style.display = "none";
     } finally {
       processBtn.disabled = false;
-      processBtn.innerHTML = "⚡ Unduh Media Sekarang";
+      processBtn.innerHTML = `<svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Unduh Media Sekarang`;
     }
   });
 
   urlInput.addEventListener("keypress", (e) => {
     if (e.key === "Enter") processBtn.click();
   });
+}
+
+// ==========================================================================
+// 4b. YouTube Clipper & Trimmer Studio (Potong klip video tanpa unduh full)
+// ==========================================================================
+function openClipperModal(initialUrl = "") {
+  openModal("clipperModal");
+  if (initialUrl) {
+    const input = document.getElementById("clipperUrlInput");
+    if (input) {
+      input.value = initialUrl;
+      input.dispatchEvent(new Event("input"));
+      const checkBtn = document.getElementById("btnCheckClipperMeta");
+      if (checkBtn) checkBtn.click();
+    }
+  }
+}
+
+function initClipperStudio() {
+  const urlInput = document.getElementById("clipperUrlInput");
+  const pasteBtn = document.getElementById("btnPasteClipperUrl");
+  const checkBtn = document.getElementById("btnCheckClipperMeta");
+  const metaCard = document.getElementById("clipperMetaCard");
+  const metaThumb = document.getElementById("clipperMetaThumb");
+  const metaTitle = document.getElementById("clipperMetaTitle");
+  const metaAuthor = document.getElementById("clipperMetaAuthor");
+  const metaDurationBadge = document.getElementById("clipperMetaDurationBadge");
+
+  const startTimeInput = document.getElementById("clipperStartTime");
+  const endTimeInput = document.getElementById("clipperEndTime");
+  const presetBtns = document.querySelectorAll(".preset-clip-btn");
+  const durationText = document.getElementById("clipperDurationText");
+  const durationTag = document.getElementById("clipperDurationTag");
+  const formatSelect = document.getElementById("clipperFormat");
+  const resolutionSelect = document.getElementById("clipperResolution");
+  const resolutionCol = document.getElementById("clipperResolutionCol");
+  const processBtn = document.getElementById("btnProcessClipper");
+
+  const idleState = document.getElementById("clipperIdleState");
+  const processingState = document.getElementById("clipperProcessingState");
+  const successState = document.getElementById("clipperSuccessState");
+  const mediaContainer = document.getElementById("clipperMediaContainer");
+  const resultTitle = document.getElementById("clipperResultTitle");
+  const resultTag = document.getElementById("clipperResultTag");
+  const downloadBtn = document.getElementById("btnDownloadClip");
+  const resetBtn = document.getElementById("btnResetClipper");
+
+  if (!processBtn) return;
+
+  // Toggle visibilitas pilihan resolusi jika format audio dipilih
+  if (formatSelect && resolutionCol) {
+    formatSelect.addEventListener("change", () => {
+      resolutionCol.style.display = formatSelect.value === "audio" ? "none" : "block";
+    });
+  }
+
+  function parseSec(str) {
+    if (typeof str === "number") return Math.max(0, Math.floor(str));
+    if (!str || typeof str !== "string") return 0;
+    const clean = str.trim().replace(/^[\*\s]+/, "");
+    if (/^\d+(\.\d+)?$/.test(clean)) return Math.max(0, Math.floor(parseFloat(clean)));
+    const parts = clean.split(":").map((p) => parseFloat(p) || 0);
+    if (parts.length === 3) return Math.max(0, Math.floor(parts[0] * 3600 + parts[1] * 60 + parts[2]));
+    if (parts.length === 2) return Math.max(0, Math.floor(parts[0] * 60 + parts[1]));
+    return 0;
+  }
+
+  function formatSec(seconds) {
+    const s = Math.max(0, Math.floor(seconds || 0));
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const secs = s % 60;
+    const pad = (n) => String(n).padStart(2, "0");
+    if (hrs > 0) return `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+    return `${pad(mins)}:${pad(secs)}`;
+  }
+
+  function updateDurationDisplay() {
+    const start = parseSec(startTimeInput.value);
+    const end = parseSec(endTimeInput.value);
+
+    if (!endTimeInput.value.trim()) {
+      if (durationText) durationText.textContent = "Durasi klip: belum ditentukan";
+      if (durationTag) {
+        durationTag.className = "tool-badge badge-blue";
+        durationTag.textContent = "Batas Maks 15 Menit";
+      }
+      return;
+    }
+
+    if (end <= start) {
+      if (durationText) durationText.textContent = "Waktu selesai harus lebih besar dari waktu mulai";
+      if (durationTag) {
+        durationTag.className = "tool-badge badge-rose";
+        durationTag.textContent = "Perlu Diperbaiki";
+      }
+      return;
+    }
+
+    const diff = end - start;
+    if (diff > 15 * 60) {
+      if (durationText) durationText.textContent = `Durasi klip: ${formatSec(diff)} (Melebihi batas)`;
+      if (durationTag) {
+        durationTag.className = "tool-badge badge-rose";
+        durationTag.textContent = "Maksimal 15 Menit!";
+      }
+    } else {
+      if (durationText) durationText.textContent = `Durasi klip: ${formatSec(diff)} (${diff} detik)`;
+      if (durationTag) {
+        durationTag.className = "tool-badge badge-mint";
+        durationTag.textContent = "Aman & Cepat";
+      }
+    }
+  }
+
+  if (startTimeInput) startTimeInput.addEventListener("input", updateDurationDisplay);
+  if (endTimeInput) endTimeInput.addEventListener("input", updateDurationDisplay);
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const addSeconds = parseInt(btn.getAttribute("data-sec"), 10) || 60;
+      const start = parseSec(startTimeInput.value);
+      const newEnd = start + addSeconds;
+      endTimeInput.value = formatSec(newEnd);
+      updateDurationDisplay();
+    });
+  });
+
+  if (pasteBtn) {
+    pasteBtn.addEventListener("click", async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          urlInput.value = text.trim();
+          urlInput.focus();
+          checkVideoMetadata();
+        }
+      } catch (e) {
+        urlInput.focus();
+      }
+    });
+  }
+
+  async function checkVideoMetadata() {
+    const url = urlInput.value.trim();
+    if (!url) return;
+
+    if (!/(?:youtube\.com|youtu\.be)/i.test(url)) {
+      alert("Masukkan tautan YouTube yang sah (youtube.com atau youtu.be)");
+      return;
+    }
+
+    const originalBtnText = checkBtn.innerHTML;
+    checkBtn.disabled = true;
+    checkBtn.innerHTML = "⏳ Memeriksa...";
+
+    try {
+      const res = await fetch("/api/tools/clipper/info", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url }),
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error || "Gagal mengambil rincian video.");
+
+      const meta = data.data;
+      if (metaThumb) metaThumb.src = meta.thumbnail;
+      if (metaTitle) metaTitle.textContent = meta.title;
+      if (metaAuthor) metaAuthor.textContent = meta.author;
+      if (metaDurationBadge) metaDurationBadge.textContent = `Total: ${meta.durationFormatted}`;
+      if (metaCard) metaCard.style.display = "flex";
+
+      if (!endTimeInput.value.trim() && meta.duration > 0) {
+        const start = parseSec(startTimeInput.value);
+        const autoEnd = Math.min(start + 60, meta.duration);
+        endTimeInput.value = formatSec(autoEnd);
+        updateDurationDisplay();
+      }
+    } catch (err) {
+      alert(`Gagal memeriksa video: ${err.message}`);
+    } finally {
+      checkBtn.disabled = false;
+      checkBtn.innerHTML = originalBtnText;
+    }
+  }
+
+  if (checkBtn) {
+    checkBtn.addEventListener("click", checkVideoMetadata);
+  }
+
+  if (urlInput) {
+    urlInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        checkVideoMetadata();
+      }
+    });
+  }
+
+  processBtn.addEventListener("click", async () => {
+    const url = urlInput.value.trim();
+    if (!url) {
+      alert("Silakan masukkan tautan video YouTube terlebih dahulu!");
+      urlInput.focus();
+      return;
+    }
+
+    const startTime = startTimeInput.value.trim() || "00:00:00";
+    const endTime = endTimeInput.value.trim();
+    if (!endTime) {
+      alert("Silakan tentukan waktu selesai klip (contoh: 00:02:30)!");
+      endTimeInput.focus();
+      return;
+    }
+
+    const startSec = parseSec(startTime);
+    const endSec = parseSec(endTime);
+    if (endSec <= startSec) {
+      alert("Waktu selesai harus lebih besar daripada waktu mulai!");
+      endTimeInput.focus();
+      return;
+    }
+
+    if (endSec - startSec > 15 * 60) {
+      alert("Maksimal durasi klip adalah 15 menit per pemotongan agar server tetap cepat!");
+      return;
+    }
+
+    const format = formatSelect.value;
+    const resolution = resolutionSelect ? resolutionSelect.value : "1080";
+
+    idleState.style.display = "none";
+    successState.style.display = "none";
+    processingState.style.display = "block";
+    processBtn.disabled = true;
+    processBtn.innerHTML = "⏳ Sedang Memotong...";
+
+    try {
+      const res = await fetch("/api/tools/clipper", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          url,
+          startTime,
+          endTime,
+          format,
+          resolution,
+        }),
+      });
+
+      const data = await res.json();
+      if (!data.success) {
+        throw new Error(data.error || "Gagal memproses klip.");
+      }
+
+      mediaContainer.innerHTML = "";
+      if (format === "audio") {
+        const audio = document.createElement("audio");
+        audio.controls = true;
+        audio.autoplay = true;
+        audio.src = data.previewUrl;
+        audio.style.width = "100%";
+        audio.style.marginTop = "10px";
+        audio.style.marginBottom = "10px";
+        mediaContainer.appendChild(audio);
+      } else {
+        const video = document.createElement("video");
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.src = data.previewUrl;
+        video.style.width = "100%";
+        video.style.maxHeight = "280px";
+        video.style.borderRadius = "8px";
+        video.style.backgroundColor = "#000";
+        mediaContainer.appendChild(video);
+      }
+
+      if (resultTitle) resultTitle.textContent = data.title;
+      if (resultTag) {
+        const sizeMb = (data.size / (1024 * 1024)).toFixed(1);
+        resultTag.textContent = `Klip ${data.durationFormatted} (${format === "audio" ? "MP3" : "MP4"}) • ${sizeMb} MB`;
+      }
+
+      if (downloadBtn) {
+        downloadBtn.href = data.downloadUrl;
+        downloadBtn.setAttribute("download", data.filename);
+        downloadBtn.innerHTML = `${BTN_SVGS.download} Unduh Klip ${format === "audio" ? "Audio MP3" : "Video MP4"}`;
+      }
+
+      processingState.style.display = "none";
+      successState.style.display = "block";
+
+      setTimeout(() => {
+        downloadBtn.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 120);
+    } catch (err) {
+      alert(`Gagal memotong klip: ${err.message}`);
+      processingState.style.display = "none";
+      idleState.style.display = "block";
+    } finally {
+      processBtn.disabled = false;
+      processBtn.innerHTML = `${BTN_SVGS.scissors} Potong Video Klip`;
+    }
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      mediaContainer.innerHTML = "";
+      successState.style.display = "none";
+      idleState.style.display = "block";
+      startTimeInput.focus();
+    });
+  }
 }
 
 // ==========================================================================
@@ -1119,7 +1639,7 @@ function initBratStudio() {
     } catch (err) {
       alert(`Terjadi kesalahan: ${err.message}`);
     } finally {
-      generateBtn.textContent = "⚡ Buat Stiker Sekarang";
+      generateBtn.innerHTML = `${BTN_SVGS.bolt} Buat Stiker Sekarang`;
       generateBtn.disabled = false;
     }
   });
@@ -1176,7 +1696,7 @@ function initRemoveBgStudio() {
     } catch (err) {
       alert(`Gagal: ${err.message}`);
     } finally {
-      processBtn.textContent = "⚡ Hapus Background Otomatis";
+      processBtn.innerHTML = `${BTN_SVGS.bolt} Hapus Background Otomatis`;
       processBtn.disabled = false;
     }
   });
@@ -1221,7 +1741,7 @@ function initAiStudio() {
     } catch (err) {
       alert(`Error: ${err.message}`);
     } finally {
-      sendBtn.textContent = "🚀 Kirim ke AI Assistant";
+      sendBtn.innerHTML = `${BTN_SVGS.send} Kirim ke AI Assistant`;
       sendBtn.disabled = false;
     }
   });
@@ -1229,7 +1749,7 @@ function initAiStudio() {
   copyBtn.addEventListener("click", () => {
     navigator.clipboard.writeText(responseText.textContent);
     const old = copyBtn.textContent;
-    copyBtn.textContent = "✅ Jawaban Berhasil Disalin!";
+    copyBtn.textContent = "Jawaban Berhasil Disalin!";
     setTimeout(() => {
       copyBtn.textContent = old;
     }, 2000);
@@ -1281,7 +1801,7 @@ function initGoogleAiMode() {
     }
     if (attachmentThumbIcon) {
       attachmentThumbIcon.style.display = "none";
-      attachmentThumbIcon.textContent = "📄";
+      attachmentThumbIcon.textContent = "DOC";
     }
     if (fileInput) fileInput.value = "";
     if (cameraInput) cameraInput.value = "";
@@ -1322,11 +1842,8 @@ function initGoogleAiMode() {
       } else {
         if (attachmentThumbImg) attachmentThumbImg.style.display = "none";
         if (attachmentThumbIcon) {
-          let icon = "📄";
-          if (ext === "pdf") icon = "📕";
-          else if (["doc", "docx"].includes(ext)) icon = "📘";
-          else if (["xls", "xlsx"].includes(ext)) icon = "📗";
-          else if (["ppt", "pptx"].includes(ext)) icon = "📙";
+          let icon = (ext || "DOC").toUpperCase();
+          
           attachmentThumbIcon.textContent = icon;
           attachmentThumbIcon.style.display = "flex";
         }
@@ -1364,6 +1881,116 @@ function initGoogleAiMode() {
       e.stopPropagation();
       clearAiAttachment();
     });
+  }
+
+  // ========================================================================
+  // PERSISTENSI OBROLAN & MANAJEMEN UUID SESI PENGGUNA (Client Isolation)
+  // ========================================================================
+  const CHAT_STORAGE_KEY = "hekatools_ai_chat_history";
+
+  function getOrCreateSessionId() {
+    let sid = localStorage.getItem("hekatools_ai_session_id");
+    if (!sid) {
+      sid = (typeof crypto !== "undefined" && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : `sess_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+      localStorage.setItem("hekatools_ai_session_id", sid);
+    }
+    return sid;
+  }
+
+  function resetSessionId() {
+    const sid = (typeof crypto !== "undefined" && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : `sess_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+    localStorage.setItem("hekatools_ai_session_id", sid);
+    return sid;
+  }
+
+  function saveChatToStorage() {
+    try {
+      const messages = [];
+      messagesList.querySelectorAll(".chat-msg-wrapper").forEach((el) => {
+        const isUser = el.classList.contains("user-wrapper");
+        const bubble = el.querySelector(".google-chat-bubble");
+        if (!bubble) return;
+
+        if (isUser) {
+          const textEl = el.querySelector(".user-bubble-text");
+          const mediaEl = el.querySelector(".user-bubble-media img");
+          messages.push({
+            isUser: true,
+            text: textEl ? textEl.innerHTML : "",
+            imageSrc: mediaEl ? mediaEl.src : null,
+          });
+        } else {
+          const textEl = el.querySelector(".ai-bubble-text");
+          const thinkBadge = el.querySelector(".ai-think-badge");
+          const headerTag = el.querySelector(".ai-header-tag");
+          const rawAnswer = el.dataset.rawAnswer || (textEl ? textEl.textContent : "");
+          messages.push({
+            isUser: false,
+            html: textEl ? textEl.innerHTML : "",
+            rawAnswer,
+            thinkTime: thinkBadge ? thinkBadge.textContent : "",
+            engineName: headerTag ? headerTag.textContent : "Google AI",
+          });
+        }
+      });
+      localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(messages));
+    } catch (err) {
+      console.warn("[app] Gagal menyimpan riwayat chat:", err);
+    }
+  }
+
+  function loadChatFromStorage() {
+    try {
+      const saved = localStorage.getItem(CHAT_STORAGE_KEY);
+      if (!saved) return;
+      const messages = JSON.parse(saved);
+      if (!Array.isArray(messages) || messages.length === 0) return;
+
+      if (welcomeBox) welcomeBox.style.display = "none";
+      messagesList.innerHTML = "";
+
+      messages.forEach((msg) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = `chat-msg-wrapper ${msg.isUser ? "user-wrapper" : "ai-wrapper"}`;
+
+        if (msg.isUser) {
+          let mediaHtml = "";
+          if (msg.imageSrc) {
+            mediaHtml = `<div class="user-bubble-media"><img class="user-bubble-img" src="${msg.imageSrc}" alt="Lampiran"></div>`;
+          }
+          wrapper.innerHTML = `
+            <div class="google-chat-bubble user-chat-bubble">
+              ${mediaHtml}
+              ${msg.text ? `<div class="user-bubble-text">${msg.text}</div>` : ""}
+            </div>
+          `;
+        } else {
+          wrapper.dataset.rawAnswer = msg.rawAnswer || "";
+          wrapper.innerHTML = `
+            <div class="google-chat-bubble ai-chat-bubble">
+              <div class="ai-bubble-header">
+                <span class="ai-header-tag">${escapeHtml(msg.engineName || "Google AI")}</span>
+                <span class="ai-think-badge">${escapeHtml(msg.thinkTime || "Tersimpan")}</span>
+              </div>
+              <div class="ai-bubble-text">${msg.html || ""}</div>
+              <div class="ai-bubble-actions">
+                <button class="btn-ai-action btn-copy-answer" title="Salin Jawaban"><span>Salin</span></button>
+                <button class="btn-ai-action btn-speak-answer" title="Dengarkan Suara (TTS)"><span>Dengarkan</span></button>
+              </div>
+            </div>
+          `;
+          bindBubbleActionEvents(wrapper, msg.rawAnswer || "", "", null, msg.engineName);
+        }
+        messagesList.appendChild(wrapper);
+      });
+      scrollToBottom();
+    } catch (err) {
+      console.warn("[app] Gagal memulihkan riwayat chat:", err);
+    }
   }
 
   // Sync Model Select antara Navbar dan Dock Pill
@@ -1546,12 +2173,14 @@ function initGoogleAiMode() {
     });
   });
 
-  // Clear Chat Button
+  // Clear Chat Button (Bersihkan riwayat & reset UUID sesi obrolan)
   if (clearBtn) {
     clearBtn.addEventListener("click", () => {
       if (!messagesList || messagesList.children.length === 0) return;
       if (confirm("Hapus semua riwayat percakapan Mode AI Google?")) {
         messagesList.innerHTML = "";
+        localStorage.removeItem(CHAT_STORAGE_KEY);
+        resetSessionId();
         if (welcomeBox) welcomeBox.style.display = "block";
       }
     });
@@ -1610,10 +2239,10 @@ function initGoogleAiMode() {
         const aiHeader = row.querySelector(".ai-header-tag")?.textContent?.trim() || "AI Assistant";
 
         if (isUser) {
-          exportText += `### 👤 Anda:\n${userText}\n\n`;
+          exportText += `### Anda:\n${userText}\n\n`;
         } else if (aiBubble) {
           const aiRaw = aiBubble.getAttribute("data-raw-answer") || aiBubble.querySelector(".ai-bubble-text")?.innerText || "";
-          exportText += `### 🤖 ${aiHeader}:\n${aiRaw}\n\n---\n\n`;
+          exportText += `### ${aiHeader}:\n${aiRaw}\n\n---\n\n`;
         }
       });
 
@@ -1949,8 +2578,8 @@ function initGoogleAiMode() {
       </div>
       <span class="ai-code-lang">${language}</span>
     </div>
-    <button class="ai-code-copy-btn" onclick="navigator.clipboard.writeText(decodeURIComponent('${safeCode}')).then(()=>{ this.classList.add('copied'); this.innerHTML='<span>✅</span><span>Tersalin!</span>'; setTimeout(()=>{ this.classList.remove('copied'); this.innerHTML='<span>📋</span><span>Salin Kode</span>'; }, 2000); });">
-      <span>📋</span>
+    <button class="ai-code-copy-btn" onclick="navigator.clipboard.writeText(decodeURIComponent('${safeCode}')).then(()=>{ this.classList.add('copied'); this.innerHTML='<span>Tersalin!</span>'; setTimeout(()=>{ this.classList.remove('copied'); this.innerHTML='<span>Salin Kode</span>'; }, 2000); });">
+      
       <span>Salin Kode</span>
     </button>
   </div>
@@ -2132,6 +2761,98 @@ function initGoogleAiMode() {
     ];
   }
 
+  function bindBubbleActionEvents(aiWrapper, rawAnswer, prompt, mediaToSend, engineName) {
+    const copyBtn = aiWrapper.querySelector(".btn-copy-answer");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        navigator.clipboard.writeText(rawAnswer);
+        const label = copyBtn.querySelector("span");
+        if (label) label.textContent = "Tersalin!";
+        setTimeout(() => { if (label) label.textContent = "Salin"; }, 2000);
+      });
+    }
+
+    const regenBtn = aiWrapper.querySelector(".btn-regenerate");
+    if (regenBtn) {
+      regenBtn.addEventListener("click", () => {
+        if (prompt) handleSendPrompt(prompt, mediaToSend);
+      });
+    }
+
+    const likeBtn = aiWrapper.querySelector(".btn-like");
+    if (likeBtn) {
+      likeBtn.addEventListener("click", () => {
+        likeBtn.style.color = "var(--primary)";
+        likeBtn.style.borderColor = "var(--primary)";
+      });
+    }
+
+    const speakBtn = aiWrapper.querySelector(".btn-speak-answer");
+    if (speakBtn) {
+      speakBtn.addEventListener("click", () => {
+        if (window.speechSynthesis && window.speechSynthesis.speaking) {
+          window.speechSynthesis.cancel();
+          speakBtn.classList.remove("speaking");
+          const lbl = speakBtn.querySelector("span");
+          if (lbl) lbl.textContent = "Dengarkan";
+          return;
+        }
+
+        if (window.speechSynthesis) {
+          window.speechSynthesis.cancel();
+          const textToSpeak = (rawAnswer || "")
+            .replace(/```[\s\S]*?```/g, "Kode program.")
+            .replace(/\$\$[\s\S]*?\$\$/g, "Rumus matematika.")
+            .replace(/[*_#`~]/g, "")
+            .slice(0, 500);
+
+          const utter = new SpeechSynthesisUtterance(textToSpeak);
+          utter.lang = "id-ID";
+          utter.rate = 1.0;
+          speakBtn.classList.add("speaking");
+          const lbl = speakBtn.querySelector("span");
+          if (lbl) lbl.textContent = "Berhenti";
+
+          utter.onend = () => {
+            speakBtn.classList.remove("speaking");
+            if (lbl) lbl.textContent = "Dengarkan";
+          };
+          utter.onerror = () => {
+            speakBtn.classList.remove("speaking");
+            if (lbl) lbl.textContent = "Dengarkan";
+          };
+          window.speechSynthesis.speak(utter);
+        } else {
+          alert("Browser Anda tidak mendukung Web Speech API.");
+        }
+      });
+    }
+
+    const saveBtn = aiWrapper.querySelector(".btn-save-answer");
+    if (saveBtn) {
+      saveBtn.addEventListener("click", () => {
+        const content = `# Jawaban ${engineName || "AI"} - HekaTools\n\nTanggal: ${new Date().toLocaleString("id-ID")}\n\n---\n\n${rawAnswer}\n`;
+        const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `jawaban_ai_${Date.now()}.md`;
+        a.click();
+        URL.revokeObjectURL(url);
+        const lbl = saveBtn.querySelector("span");
+        if (lbl) lbl.textContent = "Tersimpan!";
+        setTimeout(() => { if (lbl) lbl.textContent = "Simpan"; }, 2000);
+      });
+    }
+
+    aiWrapper.querySelectorAll(".ai-followup-item").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const q = chip.getAttribute("data-question");
+        if (q) handleSendPrompt(q);
+      });
+    });
+  }
+
   async function handleSendPrompt(customPrompt, customMedia) {
     const prompt = (customPrompt !== undefined ? customPrompt : input.value).trim();
     const mediaToSend = customMedia || currentAiMedia;
@@ -2161,11 +2882,8 @@ function initGoogleAiMode() {
           </div>
         `;
       } else {
-        let icon = "📄";
-        if (mediaToSend.ext === "pdf") icon = "📕";
-        else if (["doc", "docx"].includes(mediaToSend.ext)) icon = "📘";
-        else if (["xls", "xlsx"].includes(mediaToSend.ext)) icon = "📗";
-        else if (["ppt", "pptx"].includes(mediaToSend.ext)) icon = "📙";
+        let icon = (mediaToSend.ext || "DOC").toUpperCase();
+        
         mediaSnippet = `
           <div class="user-bubble-doc">
             <span class="user-bubble-doc-icon">${icon}</span>
@@ -2199,7 +2917,7 @@ function initGoogleAiMode() {
 
     thinkingWrapper.innerHTML = `
       <div class="google-chat-bubble ai-thinking-bubble">
-        <span class="thinking-sparkle">✨</span>
+        
         <span>${thinkingText}</span>
         <div class="thinking-dots"><span></span><span></span><span></span></div>
       </div>
@@ -2210,7 +2928,12 @@ function initGoogleAiMode() {
     const startTime = Date.now();
     const provider = dockModelSelect ? dockModelSelect.value : (modelSelect ? modelSelect.value : "gemini");
 
-    const reqPayload = { prompt, provider };
+    const reqPayload = {
+      prompt,
+      provider,
+      sessionId: getOrCreateSessionId(),
+      stream: true,
+    };
     if (mediaToSend) {
       reqPayload.media = {
         base64: mediaToSend.base64,
@@ -2226,20 +2949,12 @@ function initGoogleAiMode() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(reqPayload),
       });
-      const data = await res.json();
-      if (!data.success) throw new Error(data.error || "Gagal mendapatkan respon dari AI Google");
 
-      const elapsedSec = ((Date.now() - startTime) / 1000).toFixed(1);
-      const answerHtml = formatAiResponse(data.answer);
-      const followUps = generateFollowUps(prompt, mediaToSend);
+      const contentType = res.headers.get("content-type") || "";
 
       // Hapus indikator berpikir
       const thinkingEl = document.getElementById("activeAiThinking");
       if (thinkingEl) thinkingEl.remove();
-
-      // 3. Tambahkan Bubble Respon AI (Murni Tanpa Foto Profil, Gaya AI Google)
-      const aiWrapper = document.createElement("div");
-      aiWrapper.className = "chat-msg-wrapper ai-wrapper";
 
       let engineName = "AI Google Gemini";
       const activeSel = dockModelSelect || modelSelect;
@@ -2253,133 +2968,105 @@ function initGoogleAiMode() {
         engineName = "Mistral AI";
       }
 
+      // 3. Tambahkan Bubble Respon AI (Murni Tanpa Foto Profil, Gaya AI Google)
+      const aiWrapper = document.createElement("div");
+      aiWrapper.className = "chat-msg-wrapper ai-wrapper";
+
       aiWrapper.innerHTML = `
         <div class="google-chat-bubble ai-chat-bubble">
           <div class="ai-bubble-header">
-            <span class="ai-header-tag">✨ ${engineName}</span>
-            <span class="ai-think-badge">Telah berpikir dalam ${elapsedSec}s</span>
+            <span class="ai-header-tag">${engineName}</span>
+            <span class="ai-think-badge">Sedang mengetik...</span>
           </div>
-          <div class="ai-bubble-text">${answerHtml}</div>
-          <div class="ai-bubble-actions">
+          <div class="ai-bubble-text"><span class="typing-cursor">▌</span></div>
+          <div class="ai-bubble-actions" style="display: none;">
             <button class="btn-ai-action btn-copy-answer" title="Salin Jawaban">
-              📋 <span>Salin</span>
+              <span>Salin</span>
             </button>
             <button class="btn-ai-action btn-regenerate" title="Buat Ulang">
-              🔄 <span>Buat Ulang</span>
+              <span>Buat Ulang</span>
             </button>
             <button class="btn-ai-action btn-like" title="Bermanfaat">
-              👍 <span>Bermanfaat</span>
+              <span>Bermanfaat</span>
             </button>
             <button class="btn-ai-action btn-speak-answer" title="Dengarkan Suara (TTS)">
-              🔊 <span>Dengarkan</span>
+              <span>Dengarkan</span>
             </button>
             <button class="btn-ai-action btn-save-answer" title="Simpan Catatan (.md)">
-              📥 <span>Simpan</span>
+              <span>Simpan</span>
             </button>
           </div>
-          <div class="ai-followup-suggestions">
-            ${followUps.map(f => `<button class="ai-followup-item" data-question="${escapeHtml(f)}">↘ ${escapeHtml(f)}</button>`).join("")}
-          </div>
+          <div class="ai-followup-suggestions" style="display: none;"></div>
         </div>
       `;
 
-      // Copy Action
-      const copyBtn = aiWrapper.querySelector(".btn-copy-answer");
-      if (copyBtn) {
-        copyBtn.addEventListener("click", () => {
-          navigator.clipboard.writeText(data.answer);
-          const label = copyBtn.querySelector("span");
-          if (label) label.textContent = "Tersalin!";
-          setTimeout(() => { if (label) label.textContent = "Salin"; }, 2000);
-        });
-      }
-
-      // Regenerate Action
-      const regenBtn = aiWrapper.querySelector(".btn-regenerate");
-      if (regenBtn) {
-        regenBtn.addEventListener("click", () => {
-          handleSendPrompt(prompt, mediaToSend);
-        });
-      }
-
-      // Like Action
-      const likeBtn = aiWrapper.querySelector(".btn-like");
-      if (likeBtn) {
-        likeBtn.addEventListener("click", () => {
-          likeBtn.style.color = "var(--primary)";
-          likeBtn.style.borderColor = "var(--primary)";
-        });
-      }
-
-      // TTS Speak Action
-      const speakBtn = aiWrapper.querySelector(".btn-speak-answer");
-      if (speakBtn) {
-        speakBtn.addEventListener("click", () => {
-          if (window.speechSynthesis && window.speechSynthesis.speaking) {
-            window.speechSynthesis.cancel();
-            speakBtn.classList.remove("speaking");
-            const lbl = speakBtn.querySelector("span");
-            if (lbl) lbl.textContent = "Dengarkan";
-            return;
-          }
-
-          if (window.speechSynthesis) {
-            window.speechSynthesis.cancel();
-            const textToSpeak = (data.answer || "")
-              .replace(/```[\s\S]*?```/g, "Kode program.")
-              .replace(/\$\$[\s\S]*?\$\$/g, "Rumus matematika.")
-              .replace(/[*_#`~]/g, "")
-              .slice(0, 500);
-
-            const utter = new SpeechSynthesisUtterance(textToSpeak);
-            utter.lang = "id-ID";
-            utter.rate = 1.0;
-            speakBtn.classList.add("speaking");
-            const lbl = speakBtn.querySelector("span");
-            if (lbl) lbl.textContent = "Berhenti";
-
-            utter.onend = () => {
-              speakBtn.classList.remove("speaking");
-              if (lbl) lbl.textContent = "Dengarkan";
-            };
-            utter.onerror = () => {
-              speakBtn.classList.remove("speaking");
-              if (lbl) lbl.textContent = "Dengarkan";
-            };
-            window.speechSynthesis.speak(utter);
-          } else {
-            alert("Browser Anda tidak mendukung Web Speech API.");
-          }
-        });
-      }
-
-      // Save Single Answer as Markdown
-      const saveBtn = aiWrapper.querySelector(".btn-save-answer");
-      if (saveBtn) {
-        saveBtn.addEventListener("click", () => {
-          const content = `# Jawaban ${engineName} - HekaTools\n\nTanggal: ${new Date().toLocaleString("id-ID")}\n\n---\n\n${data.answer}\n`;
-          const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = `jawaban_ai_${Date.now()}.md`;
-          a.click();
-          URL.revokeObjectURL(url);
-          const lbl = saveBtn.querySelector("span");
-          if (lbl) lbl.textContent = "Tersimpan!";
-          setTimeout(() => { if (lbl) lbl.textContent = "Simpan"; }, 2000);
-        });
-      }
-
-      // Follow-up Suggestion Chips Action
-      aiWrapper.querySelectorAll(".ai-followup-item").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          const q = chip.getAttribute("data-question");
-          if (q) handleSendPrompt(q);
-        });
-      });
-
       messagesList.appendChild(aiWrapper);
+      scrollToBottom();
+
+      const bubbleText = aiWrapper.querySelector(".ai-bubble-text");
+      const bubbleActions = aiWrapper.querySelector(".ai-bubble-actions");
+      const bubbleFollowups = aiWrapper.querySelector(".ai-followup-suggestions");
+      const thinkBadge = aiWrapper.querySelector(".ai-think-badge");
+
+      let finalAnswer = "";
+
+      // 1. KASUS STREAMING SSE
+      if (contentType.includes("event-stream") && res.body) {
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n");
+          buffer = lines.pop();
+
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (trimmed.startsWith("data:")) {
+              const jsonStr = trimmed.slice(5).trim();
+              if (!jsonStr) continue;
+              try {
+                const parsed = JSON.parse(jsonStr);
+                if (parsed.token) {
+                  finalAnswer += parsed.token;
+                  bubbleText.innerHTML = formatAiResponse(finalAnswer) + `<span class="typing-cursor">▌</span>`;
+                  scrollToBottom();
+                } else if (parsed.done) {
+                  if (parsed.answer) finalAnswer = parsed.answer;
+                }
+              } catch (e) {
+                // ignore
+              }
+            }
+          }
+        }
+      } else {
+        // 2. KASUS JSON RESPONSE STANDAR
+        const data = await res.json();
+        if (!data.success) throw new Error(data.error || "Gagal mendapatkan respon dari AI Google");
+        finalAnswer = data.answer || "";
+      }
+
+      const elapsedSec = ((Date.now() - startTime) / 1000).toFixed(1);
+      thinkBadge.textContent = `Telah berpikir dalam ${elapsedSec}s`;
+      bubbleText.innerHTML = formatAiResponse(finalAnswer);
+      aiWrapper.dataset.rawAnswer = finalAnswer;
+
+      const followUps = generateFollowUps(prompt, mediaToSend);
+      if (followUps && followUps.length) {
+        bubbleFollowups.innerHTML = followUps
+          .map((f) => `<button class="ai-followup-item" data-question="${escapeHtml(f)}">↘ ${escapeHtml(f)}</button>`)
+          .join("");
+        bubbleFollowups.style.display = "flex";
+      }
+
+      bubbleActions.style.display = "flex";
+      bindBubbleActionEvents(aiWrapper, finalAnswer, prompt, mediaToSend, engineName);
+      saveChatToStorage();
       scrollToBottom();
     } catch (err) {
       const thinkingEl = document.getElementById("activeAiThinking");
@@ -2390,12 +3077,12 @@ function initGoogleAiMode() {
       errorWrapper.innerHTML = `
         <div class="google-chat-bubble ai-chat-bubble" style="border-color: var(--rose);">
           <div class="ai-bubble-header">
-            <span class="ai-header-tag" style="color: var(--rose);">⚠️ Terjadi Kendala</span>
+            <span class="ai-header-tag" style="color: var(--rose);">Terjadi Kendala</span>
           </div>
           <div class="ai-bubble-text" style="color: var(--rose);">${escapeHtml(err.message)}</div>
           <div class="ai-bubble-actions">
             <button class="btn-ai-action btn-retry" style="color: var(--rose); border-color: var(--rose);">
-              🔄 Coba Lagi
+              Coba Lagi
             </button>
           </div>
         </div>
@@ -2427,6 +3114,9 @@ function initGoogleAiMode() {
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#039;");
   }
+
+  // Muat riwayat chat tersimpan saat inisialisasi
+  loadChatFromStorage();
 }
 
 
@@ -2484,7 +3174,7 @@ function initConverterStudio() {
     } catch (err) {
       alert(`Konversi Gagal: ${err.message}`);
     } finally {
-      processBtn.textContent = "⚡ Konversi Media Sekarang";
+      processBtn.innerHTML = `${BTN_SVGS.bolt} Konversi Media Sekarang`;
       processBtn.disabled = false;
     }
   });
@@ -2519,7 +3209,7 @@ function initOcrStudio() {
       return;
     }
 
-    processBtn.textContent = "🔍 Menganalisis Teks (Tesseract)...";
+    processBtn.textContent = "Menganalisis Teks (Tesseract)...";
     processBtn.disabled = true;
 
     try {
@@ -2535,7 +3225,7 @@ function initOcrStudio() {
     } catch (err) {
       alert(`OCR Gagal: ${err.message}`);
     } finally {
-      processBtn.textContent = "🔍 Ekstrak Teks Sekarang";
+      processBtn.innerHTML = `${BTN_SVGS.search} Ekstrak Teks Sekarang`;
       processBtn.disabled = false;
     }
   });
@@ -2544,7 +3234,7 @@ function initOcrStudio() {
     resultText.select();
     navigator.clipboard.writeText(resultText.value);
     const old = copyBtn.textContent;
-    copyBtn.textContent = "✅ Teks Berhasil Disalin!";
+    copyBtn.textContent = "Teks Berhasil Disalin!";
     setTimeout(() => {
       copyBtn.textContent = old;
     }, 2000);
@@ -2596,7 +3286,7 @@ function initPlnStudio() {
     } catch (err) {
       alert(`Pemeriksaan Gagal: ${err.message}`);
     } finally {
-      checkBtn.textContent = "🔍 Periksa Tagihan Sekarang";
+      checkBtn.innerHTML = `${BTN_SVGS.search} Periksa Tagihan Sekarang`;
       checkBtn.disabled = false;
     }
   });
@@ -2605,7 +3295,7 @@ function initPlnStudio() {
     const info = `Tagihan PLN:\nNama: ${document.getElementById("plnNama").textContent}\nID: ${document.getElementById("plnId").textContent}\nTarif: ${document.getElementById("plnTarif").textContent}\nTotal: ${document.getElementById("plnTotal").textContent}`;
     navigator.clipboard.writeText(info);
     const old = copyBtn.textContent;
-    copyBtn.textContent = "✅ Rincian Disalin!";
+    copyBtn.textContent = "Rincian Disalin!";
     setTimeout(() => {
       copyBtn.textContent = old;
     }, 2000);
@@ -2657,31 +3347,31 @@ function initPdfStudio() {
   const formatConfig = {
     pdf: {
       name: "PDF",
-      icon: "📕",
+      icon: "",
       accept: ".pdf,application/pdf",
       badge: "Menerima berkas: .pdf",
     },
     word: {
       name: "Word",
-      icon: "📘",
+      icon: "",
       accept: ".docx,.doc,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document",
       badge: "Menerima berkas: .docx, .doc",
     },
     excel: {
       name: "Excel",
-      icon: "📗",
+      icon: "",
       accept: ".xlsx,.xls,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       badge: "Menerima berkas: .xlsx, .xls",
     },
     pptx: {
       name: "PPTX",
-      icon: "📙",
+      icon: "",
       accept: ".pptx,.ppt,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation",
       badge: "Menerima berkas: .pptx, .ppt",
     },
     gambar: {
       name: "Gambar",
-      icon: "🖼️",
+      icon: "",
       accept: "image/*,.png,.jpg,.jpeg,.webp",
       badge: "Menerima berkas: .png, .jpg, .jpeg, .webp",
     },
@@ -2700,7 +3390,7 @@ function initPdfStudio() {
     if (fileInput) fileInput.accept = fromCfg.accept;
 
     if (processBtn && !processBtn.disabled) {
-      processBtn.textContent = `⚡ Mulai Konversi (${fromCfg.name} ➔ ${toCfg.name})`;
+      processBtn.innerHTML = `${BTN_SVGS.bolt} Mulai Konversi (${fromCfg.name} ke ${toCfg.name})`;
     }
 
     if (selectedFileIcon) selectedFileIcon.textContent = fromCfg.icon;
@@ -2844,11 +3534,7 @@ function initPdfStudio() {
         successCard.style.display = "block";
 
         const ext = (data.format || toType).toLowerCase();
-        let icon = "📄";
-        if (ext === "docx" || ext === "doc") icon = "📝";
-        else if (ext === "xlsx" || ext === "xls") icon = "📊";
-        else if (ext === "pptx" || ext === "ppt") icon = "📽️";
-        else if (ext === "png" || ext === "jpg" || ext === "jpeg") icon = "🖼️";
+        let icon = ext.toUpperCase();
 
         resultIcon.textContent = icon;
         resultName.textContent = data.filename || `hasil_konversi.${ext}`;
@@ -2933,7 +3619,7 @@ function initBratVideoStudio() {
     } catch (err) {
       alert(`Gagal: ${err.message}`);
     } finally {
-      processBtn.textContent = "⚡ Buat Video Brat (MP4)";
+      processBtn.innerHTML = `${BTN_SVGS.bolt} Buat Video Brat (MP4)`;
       processBtn.disabled = false;
     }
   });
@@ -2998,7 +3684,7 @@ function initQuoteChatStudio() {
     } catch (err) {
       alert(`Gagal: ${err.message}`);
     } finally {
-      processBtn.textContent = "⚡ Buat Quote Chat";
+      processBtn.innerHTML = `${BTN_SVGS.bolt} Buat Quote Chat`;
       processBtn.disabled = false;
     }
   });
@@ -3062,7 +3748,7 @@ function initHdrStudio() {
     } catch (err) {
       alert(`Gagal: ${err.message}`);
     } finally {
-      processBtn.textContent = "⚡ Tingkatkan Resolusi Foto";
+      processBtn.innerHTML = `${BTN_SVGS.sparkle} Tingkatkan Resolusi Foto`;
       processBtn.disabled = false;
     }
   });
@@ -3123,7 +3809,7 @@ function initRecolorStudio() {
     } catch (err) {
       alert(`Gagal: ${err.message}`);
     } finally {
-      processBtn.textContent = "⚡ Beri Warna Gambar Sekarang";
+      processBtn.innerHTML = `${BTN_SVGS.sparkle} Beri Warna Gambar Sekarang`;
       processBtn.disabled = false;
     }
   });
@@ -3189,7 +3875,7 @@ function initStickerMakerStudio() {
     } catch (err) {
       alert(`Gagal: ${err.message}`);
     } finally {
-      processBtn.textContent = "⚡ Buat Stiker WebP Sekarang";
+      processBtn.innerHTML = `${BTN_SVGS.bolt} Buat Stiker WebP Sekarang`;
       processBtn.disabled = false;
     }
   });
@@ -3221,7 +3907,7 @@ function initImageGenStudio() {
     const width = parseInt(ratioParts[0], 10) || 1024;
     const height = parseInt(ratioParts[1], 10) || 1024;
 
-    processBtn.textContent = "🎨 AI Sedang Melukis Gambar (FLUX)...";
+    processBtn.textContent = "AI Sedang Melukis Gambar (FLUX)...";
     processBtn.disabled = true;
 
     try {
@@ -3243,7 +3929,7 @@ function initImageGenStudio() {
     } catch (err) {
       alert(`Gagal: ${err.message}`);
     } finally {
-      processBtn.textContent = "⚡ Generate Gambar AI Sekarang";
+      processBtn.innerHTML = `${BTN_SVGS.sparkle} Generate Gambar AI Sekarang`;
       processBtn.disabled = false;
     }
   });
@@ -3351,7 +4037,7 @@ function initQrStudio() {
       } catch (err) {
         alert(`Gagal: ${err.message}`);
       } finally {
-        createBtn.textContent = "⚡ Buat QR Code";
+        createBtn.innerHTML = `${BTN_SVGS.bolt} Buat QR Code`;
         createBtn.disabled = false;
       }
     });
@@ -3388,7 +4074,7 @@ function initQrStudio() {
         return;
       }
 
-      scanBtn.textContent = "🔍 Memindai QR Code...";
+      scanBtn.textContent = "Memindai QR Code...";
       scanBtn.disabled = true;
 
       try {
@@ -3435,8 +4121,8 @@ function initQrStudio() {
 
           copyResultBtn.onclick = () => {
             navigator.clipboard.writeText(detectedText);
-            copyResultBtn.textContent = "✅ Tersalin!";
-            setTimeout(() => { copyResultBtn.textContent = "📋 Salin Teks"; }, 2000);
+            copyResultBtn.textContent = "Tersalin!";
+            setTimeout(() => { copyResultBtn.textContent = "Salin Teks"; }, 2000);
           };
         } else {
           scanResultText.textContent = "Tidak dapat membaca QR code dari gambar ini. Pastikan gambar jelas dan tidak terlalu buram.";
@@ -3445,7 +4131,7 @@ function initQrStudio() {
       } catch (err) {
         alert(`Gagal: ${err.message}`);
       } finally {
-        scanBtn.textContent = "🔍 Pindai & Baca Isi QR Code";
+        scanBtn.innerHTML = `${BTN_SVGS.search} Pindai & Baca Isi QR Code`;
         scanBtn.disabled = false;
       }
     });
@@ -3567,13 +4253,13 @@ function initShortlinkStudio() {
 
       copyBtn.onclick = () => {
         navigator.clipboard.writeText(data.shortUrl);
-        copyBtn.textContent = "✅ Tersalin!";
-        setTimeout(() => { copyBtn.textContent = "📋 Salin"; }, 2000);
+        copyBtn.textContent = "Tersalin!";
+        setTimeout(() => { copyBtn.textContent = "Salin"; }, 2000);
       };
     } catch (err) {
       alert(`Gagal: ${err.message}`);
     } finally {
-      processBtn.textContent = "⚡ Pendekkan URL Sekarang";
+      processBtn.innerHTML = `${BTN_SVGS.bolt} Pendekkan URL Sekarang`;
       processBtn.disabled = false;
     }
   });
@@ -3671,7 +4357,7 @@ function initReligiStudio() {
             <div id="ayat-${a.nomorAyat}" class="ayat-card" style="background: var(--surface); border: 1px solid ${isHighlighted ? 'var(--accent)' : 'var(--line)'}; border-radius: var(--radius-md); padding: 16px; margin-bottom: 12px; transition: transform 0.2s ease;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                 <span style="background: ${isHighlighted ? 'var(--accent)' : 'var(--surface-alt)'}; color: ${isHighlighted ? '#fff' : 'var(--accent)'}; font-size: 0.78rem; font-weight: 700; padding: 2px 10px; border-radius: 12px; border: 1px solid var(--accent);">Ayat ${a.nomorAyat}</span>
-                <button class="btn-copy-ayat" data-copy="${escapeHtml(a.teksArab + '\n\n' + a.teksIndonesia)}" style="background: transparent; border: 1px solid var(--line); color: var(--text-muted); cursor: pointer; border-radius: var(--radius-sm); padding: 4px 8px; font-size: 0.8rem;">📋 Salin</button>
+                <button class="btn-copy-ayat" data-copy="${escapeHtml(a.teksArab + '\n\n' + a.teksIndonesia)}" style="background: transparent; border: 1px solid var(--line); color: var(--text-muted); cursor: pointer; border-radius: var(--radius-sm); padding: 4px 8px; font-size: 0.8rem;">Salin</button>
               </div>
               <div style="font-size: 1.55rem; font-family: 'Amiri', 'Traditional Arabic', serif; line-height: 2.3; text-align: right; color: var(--text-color); margin-bottom: 10px;" dir="rtl">${a.teksArab}</div>
               <div style="font-size: 0.88rem; color: var(--accent); font-style: italic; margin-bottom: 6px; line-height: 1.4;">${a.teksLatin}</div>
@@ -3684,8 +4370,8 @@ function initReligiStudio() {
           btn.addEventListener("click", () => {
             const txt = btn.getAttribute("data-copy");
             navigator.clipboard.writeText(txt);
-            btn.textContent = "✅ Tersalin!";
-            setTimeout(() => { btn.textContent = "📋 Salin"; }, 2000);
+            btn.textContent = "Tersalin!";
+            setTimeout(() => { btn.textContent = "Salin"; }, 2000);
           });
         });
 
@@ -3696,9 +4382,9 @@ function initReligiStudio() {
           }
         }
       } catch (err) {
-        ayatContainer.innerHTML = `<div style="text-align: center; color: var(--rose); padding: 30px;">⚠️ ${escapeHtml(err.message)}</div>`;
+        ayatContainer.innerHTML = `<div style="text-align: center; color: var(--rose); padding: 30px;">${escapeHtml(err.message)}</div>`;
       } finally {
-        readBtn.textContent = "📖 Buka Surat";
+        readBtn.textContent = "Buka Surat";
         readBtn.disabled = false;
       }
     });
@@ -3752,7 +4438,7 @@ function initReligiStudio() {
       alert(`Jadwal Sholat: ${err.message}`);
     } finally {
       if (searchPrayerBtn) {
-        searchPrayerBtn.textContent = "🔍 Cari Jadwal";
+        searchPrayerBtn.innerHTML = `${BTN_SVGS.search} Cari Jadwal`;
         searchPrayerBtn.disabled = false;
       }
     }
@@ -3791,7 +4477,7 @@ function initReligiStudio() {
       bibleContainer.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--line); padding-bottom: 8px;">
           <h3 style="margin: 0; font-size: 1.1rem; color: var(--accent);">${escapeHtml(data.passage || passage)}</h3>
-          <button id="btnCopyAllBible" class="btn-solid" style="padding: 4px 10px; font-size: 0.82rem;">📋 Salin Semua</button>
+          <button id="btnCopyAllBible" class="btn-solid" style="padding: 4px 10px; font-size: 0.82rem;">Salin Semua</button>
         </div>
         <div style="display: flex; flex-direction: column; gap: 10px;">
           ${data.data.map(v => `
@@ -3808,15 +4494,15 @@ function initReligiStudio() {
         copyAllBtn.addEventListener("click", () => {
           const fullText = data.data.map(v => `[${v.ref}] ${v.text}`).join("\n");
           navigator.clipboard.writeText(`${data.passage || passage}\n\n${fullText}`);
-          copyAllBtn.textContent = "✅ Tersalin!";
-          setTimeout(() => { copyAllBtn.textContent = "📋 Salin Semua"; }, 2000);
+          copyAllBtn.textContent = "Tersalin!";
+          setTimeout(() => { copyAllBtn.textContent = "Salin Semua"; }, 2000);
         });
       }
     } catch (err) {
-      bibleContainer.innerHTML = `<div style="text-align: center; color: var(--rose); padding: 20px;">⚠️ ${escapeHtml(err.message)}</div>`;
+      bibleContainer.innerHTML = `<div style="text-align: center; color: var(--rose); padding: 20px;">${escapeHtml(err.message)}</div>`;
     } finally {
       if (searchBibleBtn) {
-        searchBibleBtn.textContent = "🔍 Cari Ayat";
+        searchBibleBtn.innerHTML = `${BTN_SVGS.search} Cari Ayat`;
         searchBibleBtn.disabled = false;
       }
     }
@@ -3886,7 +4572,7 @@ function initEncyclopediaStudio() {
             <h3 style="margin: 0; font-size: 1.25rem; color: var(--accent); text-transform: capitalize;">${escapeHtml(data.word)}</h3>
             <span style="font-size: 0.8rem; background: var(--surface); color: var(--text-muted); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--line);">KBBI Daring</span>
           </div>
-          <button id="btnCopyKbbi" class="btn-solid" style="padding: 4px 10px; font-size: 0.82rem;">📋 Salin Arti</button>
+          <button id="btnCopyKbbi" class="btn-solid" style="padding: 4px 10px; font-size: 0.82rem;">Salin Arti</button>
         </div>
         <p style="font-size: 1rem; line-height: 1.7; color: var(--text-color); margin: 0;">${escapeHtml(data.definition)}</p>
       `;
@@ -3895,15 +4581,15 @@ function initEncyclopediaStudio() {
       if (copyBtn) {
         copyBtn.addEventListener("click", () => {
           navigator.clipboard.writeText(`${data.word}: ${data.definition}`);
-          copyBtn.textContent = "✅ Tersalin!";
-          setTimeout(() => { copyBtn.textContent = "📋 Salin Arti"; }, 2000);
+          copyBtn.textContent = "Tersalin!";
+          setTimeout(() => { copyBtn.textContent = "Salin Arti"; }, 2000);
         });
       }
     } catch (err) {
-      kbbiResultBox.innerHTML = `<div style="color: var(--rose); text-align: center; padding: 20px;">⚠️ ${escapeHtml(err.message)}</div>`;
+      kbbiResultBox.innerHTML = `<div style="color: var(--rose); text-align: center; padding: 20px;">${escapeHtml(err.message)}</div>`;
     } finally {
       if (searchKbbiBtn) {
-        searchKbbiBtn.textContent = "🔍 Cari di KBBI";
+        searchKbbiBtn.innerHTML = `${BTN_SVGS.search} Cari di KBBI`;
         searchKbbiBtn.disabled = false;
       }
     }
@@ -3947,8 +4633,8 @@ function initEncyclopediaStudio() {
             <span style="font-size: 0.8rem; background: var(--surface); color: var(--text-muted); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--line);">Wikipedia Indonesia</span>
           </div>
           <div style="display: flex; gap: 8px;">
-            <button id="btnCopyWiki" class="btn-solid" style="padding: 4px 10px; font-size: 0.82rem;">📋 Salin</button>
-            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding: 4px 10px; font-size: 0.82rem; text-decoration: none;">🔗 Buka Web</a>
+            <button id="btnCopyWiki" class="btn-solid" style="padding: 4px 10px; font-size: 0.82rem;">Salin</button>
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding: 4px 10px; font-size: 0.82rem; text-decoration: none;">Buka Web</a>
           </div>
         </div>
         <p style="font-size: 0.95rem; line-height: 1.7; color: var(--text-color); margin: 0;">${escapeHtml(item.extract || "Ringkasan teks tidak tersedia.")}</p>
@@ -3958,15 +4644,15 @@ function initEncyclopediaStudio() {
       if (copyBtn) {
         copyBtn.addEventListener("click", () => {
           navigator.clipboard.writeText(`${item.title}\n\n${item.extract}\n\nSumber: ${item.url}`);
-          copyBtn.textContent = "✅ Tersalin!";
-          setTimeout(() => { copyBtn.textContent = "📋 Salin"; }, 2000);
+          copyBtn.textContent = "Tersalin!";
+          setTimeout(() => { copyBtn.textContent = "Salin"; }, 2000);
         });
       }
     } catch (err) {
-      wikiResultBox.innerHTML = `<div style="color: var(--rose); text-align: center; padding: 20px;">⚠️ ${escapeHtml(err.message)}</div>`;
+      wikiResultBox.innerHTML = `<div style="color: var(--rose); text-align: center; padding: 20px;">${escapeHtml(err.message)}</div>`;
     } finally {
       if (searchWikiBtn) {
-        searchWikiBtn.textContent = "🔍 Cari di Wikipedia";
+        searchWikiBtn.innerHTML = `${BTN_SVGS.search} Cari di Wikipedia`;
         searchWikiBtn.disabled = false;
       }
     }
@@ -4066,10 +4752,10 @@ function initGeoInfoStudio() {
         </div>
       `;
     } catch (err) {
-      weatherResultBox.innerHTML = `<div style="color: var(--rose); text-align: center; padding: 25px;">⚠️ ${escapeHtml(err.message)}</div>`;
+      weatherResultBox.innerHTML = `<div style="color: var(--rose); text-align: center; padding: 25px;">${escapeHtml(err.message)}</div>`;
     } finally {
       if (searchWeatherBtn) {
-        searchWeatherBtn.textContent = "🔍 Cek Cuaca";
+        searchWeatherBtn.innerHTML = `${BTN_SVGS.search} Cek Cuaca`;
         searchWeatherBtn.disabled = false;
       }
     }
@@ -4114,14 +4800,14 @@ function initGeoInfoStudio() {
             <div style="background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
               <div>
                 <div style="display: flex; align-items: center; gap: 8px;">
-                  <span style="font-size: 1.1rem; font-weight: 800; color: var(--accent); letter-spacing: 0.5px;">📮 ${escapeHtml(item.postalCode || "-")}</span>
+                  <span style="font-size: 1.1rem; font-weight: 800; color: var(--accent); letter-spacing: 0.5px;">${escapeHtml(item.postalCode || "-")}</span>
                   ${item.village ? `<span style="font-weight: 600; color: var(--text-color);">${escapeHtml(item.village)}</span>` : ""}
                 </div>
                 <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 3px;">
                   Kec: ${escapeHtml(item.district || "-")} • Kota/Kab: ${escapeHtml(item.city || "-")} • Prov: ${escapeHtml(item.province || "-")}
                 </div>
               </div>
-              <button class="btn-copy-kodepos" data-code="${escapeHtml(item.postalCode)}" style="background: var(--surface-alt); border: 1px solid var(--line); color: var(--text-color); cursor: pointer; border-radius: var(--radius-sm); padding: 4px 10px; font-size: 0.8rem;">📋 Salin Kode</button>
+              <button class="btn-copy-kodepos" data-code="${escapeHtml(item.postalCode)}" style="background: var(--surface-alt); border: 1px solid var(--line); color: var(--text-color); cursor: pointer; border-radius: var(--radius-sm); padding: 4px 10px; font-size: 0.8rem;">Salin Kode</button>
             </div>
           `).join("")}
         </div>
@@ -4131,15 +4817,15 @@ function initGeoInfoStudio() {
         btn.addEventListener("click", () => {
           const code = btn.getAttribute("data-code");
           navigator.clipboard.writeText(code);
-          btn.textContent = "✅ Tersalin!";
-          setTimeout(() => { btn.textContent = "📋 Salin Kode"; }, 2000);
+          btn.textContent = "Tersalin!";
+          setTimeout(() => { btn.textContent = "Salin Kode"; }, 2000);
         });
       });
     } catch (err) {
-      kodeposResultBox.innerHTML = `<div style="color: var(--rose); text-align: center; padding: 20px;">⚠️ ${escapeHtml(err.message)}</div>`;
+      kodeposResultBox.innerHTML = `<div style="color: var(--rose); text-align: center; padding: 20px;">${escapeHtml(err.message)}</div>`;
     } finally {
       if (searchKodeposBtn) {
-        searchKodeposBtn.textContent = "🔍 Cari Kode Pos";
+        searchKodeposBtn.innerHTML = `${BTN_SVGS.search} Cari Kode Pos`;
         searchKodeposBtn.disabled = false;
       }
     }
@@ -4200,14 +4886,14 @@ function initLyricsStudio() {
         copyBtn.onclick = () => {
           const textToCopy = `${data.title} - ${data.artist}\n\n${data.lyrics}`;
           navigator.clipboard.writeText(textToCopy);
-          copyBtn.textContent = "✅ Tersalin!";
-          setTimeout(() => { copyBtn.textContent = "📋 Salin Lirik"; }, 2000);
+          copyBtn.textContent = "Tersalin!";
+          setTimeout(() => { copyBtn.textContent = "Salin Lirik"; }, 2000);
         };
       }
     } catch (err) {
       alert(`Pencarian Lirik: ${err.message}`);
     } finally {
-      searchBtn.textContent = "🔍 Cari Lirik";
+      searchBtn.innerHTML = `${BTN_SVGS.search} Cari Lirik`;
       searchBtn.disabled = false;
     }
   }

@@ -3,7 +3,7 @@
 # setup-linux.sh : Setup HekaTools 100% di Linux (Ubuntu/Debian/VPS), tanpa Windows.
 #
 # Cara pakai:
-#   cd hekabot
+#   cd HekaTools
 #   chmod +x scripts/setup-linux.sh
 #   ./scripts/setup-linux.sh
 #
@@ -55,11 +55,11 @@ if [ "$DISTRO_ID" = "ubuntu" ]; then
   sudo add-apt-repository multiverse -y
 elif [ "$DISTRO_ID" = "debian" ]; then
   echo "    Terdeteksi Debian (bukan Ubuntu) -- pakai komponen 'contrib non-free', bukan 'multiverse'."
-  sudo cp /etc/apt/sources.list /etc/apt/sources.list.bak-hekabot 2>/dev/null || true
+  sudo cp /etc/apt/sources.list /etc/apt/sources.list.bak-hekatools 2>/dev/null || true
   sudo sed -i -E '/^deb /{/contrib/! s/$/ contrib non-free non-free-firmware/}' /etc/apt/sources.list
   if ! sudo apt update 2>/dev/null; then
     echo "    (\"non-free-firmware\" kemungkinan gak dikenal di versi Debian ini, coba tanpa itu...)"
-    [ -f /etc/apt/sources.list.bak-hekabot ] && sudo cp /etc/apt/sources.list.bak-hekabot /etc/apt/sources.list
+    [ -f /etc/apt/sources.list.bak-hekatools ] && sudo cp /etc/apt/sources.list.bak-hekatools /etc/apt/sources.list
     sudo sed -i -E '/^deb /{/contrib/! s/$/ contrib non-free/}' /etc/apt/sources.list
   fi
 else
@@ -136,10 +136,12 @@ echo "  font Impact/Arial : $(fc-list 2>/dev/null | grep -qi impact && echo 'OK 
 
 echo ""
 echo "=================================================================="
-echo " Setup selesai. Jalankan bot dengan:"
+echo " Setup selesai. Jalankan HekaTools dengan:"
 echo "   npm start"
+echo " Lalu buka di browser: http://localhost:3000"
 echo ""
-echo " Supaya bot jalan TERUS-MENERUS di background (auto-restart kalau"
+echo " Supaya HekaTools jalan TERUS-MENERUS di background (auto-restart kalau"
 echo " crash, auto-start kalau server reboot) tanpa perlu terminal terbuka,"
-echo " pakai systemd service. Lihat: scripts/hekabot.service"
+echo " pakai systemd service. Lihat: scripts/hekatools.service"
+echo " Atau via pm2: pm2 start server.js --name hekatools"
 echo "=================================================================="

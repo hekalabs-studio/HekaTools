@@ -10,8 +10,8 @@
 #   proot-distro login ubuntu     # ATAU: proot-distro login debian
 #
 # Setelah masuk ke dalam Ubuntu (prompt jadi root@localhost di dalam proot),
-# clone/copy folder hekabot ke sana, lalu jalankan script ini DARI DALAM proot:
-#   cd hekabot
+# clone/copy folder HekaTools ke sana, lalu jalankan script ini DARI DALAM proot:
+#   cd HekaTools
 #   chmod +x scripts/setup-termux-proot.sh
 #   ./scripts/setup-termux-proot.sh
 #
@@ -57,11 +57,11 @@ elif [ "$DISTRO_ID" = "debian" ]; then
   # "non-free-firmware" baru ada mulai Debian 12/bookworm -- di Debian versi lebih lama komponen
   # itu gak dikenal apt, makanya dicoba dulu SAMA "non-free-firmware", kalau apt update-nya
   # gagal baru dicoba ulang TANPA "non-free-firmware" (buat Debian 10/11).
-  cp /etc/apt/sources.list /etc/apt/sources.list.bak-hekabot 2>/dev/null || true
+  cp /etc/apt/sources.list /etc/apt/sources.list.bak-hekatools 2>/dev/null || true
   sed -i -E '/^deb /{/contrib/! s/$/ contrib non-free non-free-firmware/}' /etc/apt/sources.list
   if ! apt update 2>/dev/null; then
     echo "    (\"non-free-firmware\" kemungkinan gak dikenal di versi Debian ini, coba tanpa itu...)"
-    [ -f /etc/apt/sources.list.bak-hekabot ] && cp /etc/apt/sources.list.bak-hekabot /etc/apt/sources.list
+    [ -f /etc/apt/sources.list.bak-hekatools ] && cp /etc/apt/sources.list.bak-hekatools /etc/apt/sources.list
     sed -i -E '/^deb /{/contrib/! s/$/ contrib non-free/}' /etc/apt/sources.list
     apt update
   fi

@@ -1,57 +1,124 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-type="software" data-radius="soft">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>HekaTools - Portal Serbaguna & Media Studio</title>
+  <title>HekaTools - Free Online Tools for Media, Audio & AI</title>
   
   <!-- Font Poppins & Inter (Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261121_1">
   
   <!-- KaTeX Engine untuk Render Rumus Matematika & Fisika LaTeX -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232563eb%22 stroke-width=%221.8%22><polygon points=%2213 2 3 14 12 14 11 22 21 10 12 10 13 2%22 fill=%22%233b82f6%22/></svg>">
 </head>
 <body>
+  <!-- Aksesibilitas: Tautan Cepat Langsung ke Konten Utama (WCAG) -->
+  <a href="#popularToolsSection" class="skip-link">Lewati ke konten utama</a>
 
   <!-- =========================================================================
-       Header & Navbar (Satu Baris Bersih & Rapih untuk Setiap Mode)
+       Header & Navbar (Inspirasi Toolifix: Brand, Menu Kategori, Search & Mode)
        ========================================================================= -->
   <header class="site-header">
-    <!-- Navbar 1: Mode Katalog Alat & Studio -->
-    <div class="container header-inner" id="toolsHeaderInner">
+    <!-- Navbar 1: Mode Beranda & Katalog Alat -->
+    <div class="wrap header-inner" id="toolsHeaderInner">
       <div class="brand">
-        <span>⚡ HEKA TOOLS</span>
-        <span class="brand-badge">WEB V1.0</span>
+        <a href="#" class="brand-link" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+          <span class="brand-logo-icon">
+            <svg class="brand-svg-bolt" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="url(#brandBolt)" stroke="#1d4ed8" stroke-width="1.5" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="brandBolt" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#3b82f6"/>
+                  <stop offset="1" stop-color="#1d4ed8"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-name">HekaTools</span>
+        </a>
       </div>
 
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" class="search-input" placeholder="Cari alat (contoh: brat, tiktok, pdf, ocr)..." autocomplete="off">
-      </div>
+      <!-- Menu Kategori di Navbar Tengah ala Toolifix -->
+      <nav class="nav-menu" aria-label="Kategori Alat">
+        <div class="nav-item">
+          <button class="nav-link-btn" data-category="media-suite">
+            <span>Video &amp; Klip</span>
+            <svg class="chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+        </div>
+        <div class="nav-item">
+          <button class="nav-link-btn" data-category="ai-suite">
+            <span>AI &amp; Kreatif</span>
+            <svg class="chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+        </div>
+        <div class="nav-item">
+          <button class="nav-link-btn" data-category="converter">
+            <span>Konverter</span>
+            <svg class="chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+        </div>
+        <div class="nav-item">
+          <button class="nav-link-btn" data-category="sticker">
+            <span>Stiker WA</span>
+            <svg class="chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+        </div>
+        <div class="nav-item">
+          <button class="nav-link-btn" data-category="utilities-suite">
+            <span>Utilitas</span>
+            <svg class="chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+        </div>
+        <div class="nav-item">
+          <button class="nav-link-btn nav-link-ai" id="navBtnSwitchAi" title="Buka Mode Asisten AI Cerdas">
+            <svg class="sparkle-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="url(#aiNavGrad)"/><defs><linearGradient id="aiNavGrad" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs></svg>
+            <span>Mode AI Google</span>
+          </button>
+        </div>
+      </nav>
 
-      <div class="header-actions">
+      <!-- Sisi Kanan: Mobile AI Switch, Search Input Pill & Tombol Tema -->
+      <div class="header-right">
+        <button class="mobile-ai-pill-btn" id="mobileBtnSwitchAi" title="Buka Mode AI Google" aria-label="Buka Mode AI Google">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="url(#aiMobileGrad)"/><defs><linearGradient id="aiMobileGrad" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs></svg>
+          <span>Mode AI</span>
+        </button>
+
+        <div class="header-search-wrap">
+          <span class="header-search-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input type="text" id="searchInput" class="header-search-input" placeholder="Cari 22 alat..." autocomplete="off" aria-label="Cari alat serbaguna">
+        </div>
+
         <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Ganti Mode Gelap/Terang" title="Mode Gelap / Terang">
-          <span id="themeIcon">🌙</span>
+          <span id="themeIcon">
+            <svg class="theme-svg theme-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </span>
         </button>
       </div>
     </div>
 
     <!-- Navbar 2: Mode AI Google (Satu Baris Rapi, Tanpa Bertumpuk) -->
-    <div class="container header-inner" id="aiHeaderInner" style="display: none;">
+    <div class="wrap header-inner" id="aiHeaderInner" style="display: none;">
       <div class="ai-header-left">
         <button id="btnBackToTools" class="btn-back-tools" title="Kembali ke Katalog Alat">
-          <span class="btn-back-arrow">←</span>
+          <svg class="btn-back-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
           <span class="btn-back-text">Alat</span>
         </button>
         <div class="ai-header-title">
-          <span class="google-sparkle-icon">✨</span>
+          <svg class="google-sparkle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="url(#aiTitleSparkle)"/><defs><linearGradient id="aiTitleSparkle" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#38bdf8"/><stop offset="0.5" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs></svg>
           <span class="ai-title-text">Mode AI Google</span>
           <span class="serba-tahu-chip">Serba Tahu</span>
         </div>
@@ -60,27 +127,29 @@
       <div class="ai-header-right">
         <div class="export-dropdown-wrapper" style="position: relative;">
           <button id="btnExportChatToggle" class="btn-clear-chat" title="Ekspor Catatan Obrolan" aria-label="Ekspor Percakapan">
-            <span>📥</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             <span class="btn-clear-label">Ekspor</span>
           </button>
           <div id="exportChatDropdown" class="export-chat-dropdown" style="display: none;">
             <button type="button" class="export-option-btn" data-export-type="pdf">
-              <span>📄</span> Cetak / Simpan PDF
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> Cetak / Simpan PDF
             </button>
             <button type="button" class="export-option-btn" data-export-type="markdown">
-              <span>📝</span> Unduh Markdown (.md)
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg> Unduh Markdown (.md)
             </button>
             <button type="button" class="export-option-btn" data-export-type="txt">
-              <span>📃</span> Unduh Teks (.txt)
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg> Unduh Teks (.txt)
             </button>
           </div>
         </div>
         <button id="btnClearAiChat" class="btn-clear-chat" title="Bersihkan Obrolan" aria-label="Bersihkan Obrolan">
-          <span>🗑️</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
           <span class="btn-clear-label">Hapus</span>
         </button>
         <button id="themeToggleBtnAi" class="theme-toggle-btn" aria-label="Ganti Mode Gelap/Terang" title="Mode Gelap / Terang">
-          <span id="themeIconAi">🌙</span>
+          <span id="themeIconAi">
+            <svg class="theme-svg theme-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </span>
         </button>
       </div>
     </div>
@@ -89,79 +158,386 @@
   <!-- =========================================================================
        Main Content (Dual-View: Tools Studio & Mode AI Google)
        ========================================================================= -->
-  <main>
+  <main id="mainContent">
     <!-- View 1: Katalog Alat & Studio -->
     <div id="toolsViewContainer" class="main-view active-view">
-      <section class="hero-section">
-        <div class="container">
-          <h1 class="hero-title">Semua Alat Digital dalam <span>Satu Tempat</span></h1>
-          <p class="hero-desc">Unduh video, ubah dokumen, buat stiker brat, tanya AI, hingga scan OCR gambar dengan tampilan flat solid yang bersih dan cepat.</p>
+      
+      <!-- Hero Section Bergaya Toolifix -->
+      <section class="hero-section" data-enter>
+        <div class="wrap hero-wrap">
+          <div class="hero-content">
+            <h1 class="hero-title">Alat Digital Online untuk Media, Dokumen &amp; AI</h1>
+            <p class="hero-desc">Akses 22 alat produktivitas online tanpa watermark, tanpa biaya langganan, dan tanpa penyimpanan server permanen. 100% cepat, privat, dan aman.</p>
 
-          <!-- Quick Action Bar -->
-          <div class="quick-bar-wrapper">
-            <input type="text" id="quickUrlInput" class="quick-bar-input" placeholder="Tempel tautan TikTok / YouTube / Instagram di sini...">
-            <button id="quickProcessBtn" class="quick-bar-btn">Proses Cepat</button>
-          </div>
-
-          <!-- Hero Mode Switcher (Di Bawah Kolom Proses Cepat) -->
-          <div class="hero-mode-switcher-wrapper">
-            <div class="hero-mode-switcher" id="mainModeSwitcher" role="tablist" aria-label="Pilih Mode Fitur">
-              <button class="hero-mode-tab active" id="tabBtnTools" role="tab" aria-selected="true" data-mode="tools">
-                <span class="hero-tab-icon">🛠️</span>
-                <span class="hero-tab-text">Alat & Studio</span>
-              </button>
-              <button class="hero-mode-tab" id="tabBtnAi" role="tab" aria-selected="false" data-mode="ai">
-                <span class="hero-tab-icon">✨</span>
-                <span class="hero-tab-text">Mode AI Google</span>
-                <span class="hero-tab-badge">Serba Tahu</span>
-              </button>
+            <div class="hero-cta-row">
+              <a href="#popularToolsSection" class="btn-hero-explore" id="btnExploreTools">
+                <span>Jelajahi Semua Alat</span>
+                <span class="btn-arrow">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </span>
+              </a>
             </div>
           </div>
 
-          <!-- Filter Pills Kategori (Seksi Suite Terpadu) -->
-          <div class="category-pills-wrapper">
-            <div class="category-pills" role="tablist" aria-label="Filter Seksi Alat">
-              <button class="pill-btn active" data-category="all" role="tab" aria-selected="true">
-                <span class="pill-icon">⚡</span>
-                <span class="pill-text">Semua Alat</span>
-                <span class="pill-count">21</span>
-              </button>
-              <button class="pill-btn" data-category="media-suite" role="tab" aria-selected="false">
-                <span class="pill-icon">📥</span>
-                <span class="pill-text">Media & Downloader</span>
-                <span class="pill-count">4</span>
-              </button>
-              <button class="pill-btn" data-category="ai-suite" role="tab" aria-selected="false">
-                <span class="pill-icon">✨</span>
-                <span class="pill-text">AI & Creative</span>
-                <span class="pill-count">8</span>
-              </button>
-              <button class="pill-btn" data-category="utilities-suite" role="tab" aria-selected="false">
-                <span class="pill-icon">🛠️</span>
-                <span class="pill-text">Utilitas & Edukasi</span>
-                <span class="pill-count">9</span>
-              </button>
+          <!-- Komponen Visual Saling Terhubung (Reference Interconnected Cards) -->
+          <div class="hero-interconnected-frame" aria-hidden="true">
+            <!-- Jalur Garis Lengkung Penghubung (SVG Ribbon Tracks) -->
+            <svg class="connector-svg" viewBox="0 0 1000 360" fill="none" preserveAspectRatio="none">
+              <path d="M 120 90 C 180 90, 180 250, 260 250 L 320 250" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 6" class="connector-line-subtle" />
+              <path d="M 680 250 L 740 250 C 820 250, 820 90, 880 90" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 6" class="connector-line-subtle" />
+              <path d="M 280 180 L 720 180" stroke="#93c5fd" stroke-width="3" class="connector-line-active" />
+            </svg>
+
+            <!-- Node 1: Social Media Icons (Kiri Atas) -->
+            <div class="floating-node node-social-icons">
+              <div class="social-icons-grid">
+                <span class="social-pill icon-yt" title="YouTube" aria-label="YouTube">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </span>
+                <span class="social-pill icon-tiktok" title="TikTok" aria-label="TikTok">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="#000000"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.12V9.4a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3.1 15.68a6.34 6.34 0 0 0 10.79 4.54 6.26 6.26 0 0 0 1.9-4.55V8.84a8.28 8.28 0 0 0 4.8 1.52v-3.4c-.34 0-.68-.09-1-.27z"/></svg>
+                </span>
+                <span class="social-pill icon-ig" title="Instagram" aria-label="Instagram">
+                  <svg width="19" height="19" viewBox="0 0 24 24"><defs><linearGradient id="igIconG" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="25%" stop-color="#e6683c"/><stop offset="50%" stop-color="#dc2743"/><stop offset="75%" stop-color="#cc2366"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><path fill="url(#igIconG)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </span>
+                <span class="social-pill icon-wa" title="WhatsApp" aria-label="WhatsApp">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="#25D366"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.54 1.782.814 2.791.815 3.18 0 5.767-2.587 5.768-5.766.001-3.182-2.585-5.769-5.768-5.769zm10.187 5.766c-.004 5.61-4.567 10.174-10.187 10.174-1.78 0-3.486-.464-4.98-1.272l-5.551 1.456 1.481-5.41c-.888-1.554-1.356-3.327-1.356-5.148.004-5.61 4.567-10.174 10.188-10.174 5.619.001 10.182 4.564 10.185 10.174zm-4.783 3.633c-.263-.132-1.554-.767-1.795-.855-.241-.088-.416-.132-.591.132-.175.263-.679.855-.832 1.031-.154.175-.307.197-.57.066-.263-.132-1.111-.409-2.116-1.305-.783-.698-1.312-1.56-1.465-1.823-.153-.263-.016-.405.116-.536.118-.118.263-.307.394-.461.132-.153.175-.263.263-.438.088-.175.044-.329-.022-.461-.066-.132-.591-1.424-.81-1.95-.213-.513-.43-.443-.591-.451l-.504-.009c-.175 0-.46.066-.701.329-.241.263-.92.9-.92 2.193 0 1.294.942 2.544 1.074 2.719.132.175 1.854 2.831 4.492 3.97.628.271 1.118.433 1.5.554.63.201 1.204.172 1.657.105.506-.076 1.554-.635 1.773-1.249.219-.614.219-1.14.153-1.249-.065-.11-.24-.176-.503-.308z"/></svg>
+                </span>
+                <span class="social-pill icon-fb" title="Facebook" aria-label="Facebook">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </span>
+                <span class="social-pill icon-pin" title="Pinterest" aria-label="Pinterest">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="#E60023"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/></svg>
+                </span>
+                <span class="social-pill icon-x" title="X / Twitter" aria-label="X">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </span>
+                <span class="social-pill icon-mail" title="Email" aria-label="Email">
+                  <svg width="19" height="19" viewBox="0 0 24 24"><path fill="#4285F4" d="M1.5 5.5v13a2 2 0 0 0 2 2h3.5V11l-5.5-5.5z"/><path fill="#EA4335" d="M22.5 5.5l-10.5 8-10.5-8A2 2 0 0 1 3.5 3.5h17a2 2 0 0 1 2 2z"/><path fill="#34A853" d="M22.5 5.5V18.5a2 2 0 0 1-2 2H17V11l5.5-5.5z"/><path fill="#FBBC05" d="M7 11v9.5h10V11l-5 4-5-4z"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Node 2: 100% Guaranteed Safe (Kiri Bawah) -->
+            <div class="floating-node node-guarantee">
+              <div class="node-badge-head">
+                <span class="node-badge-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="node-badge-title">100% Cepat &amp; Aman</span>
+              </div>
+              <p class="node-badge-desc">Berkas diproses lokal tanpa log atau penyimpanan cloud jangka panjang.</p>
+            </div>
+
+            <!-- Node 3: Center Dominant Engine Card (Tengah: Royal Blue Solid) -->
+            <div class="floating-node node-center-engine">
+              <div class="engine-badge-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#ffffff" stroke-width="2"/><circle cx="9" cy="9" r="1.5" fill="#ffffff"/><circle cx="15" cy="9" r="1.5" fill="#ffffff"/><circle cx="12" cy="14" r="2" fill="#ffffff"/><path d="M9 1V4M15 1V4M9 20V23M15 20V23M1 9H4M1 15H4M20 9H23M20 15H23" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <h3 class="engine-card-title">Smart Secure Processing Engine</h3>
+              <p class="engine-card-desc">Platform pemrosesan video 1080p, pemotongan klip YouTube, dan model AI lokal berkecepatan tinggi dengan privasi penuh.</p>
+              <div class="engine-status-pill">
+                <span class="engine-dot-pulse"></span>
+                <span>Siap Memproses Berkas</span>
+              </div>
+            </div>
+
+            <!-- Node 4: Rp 0 Always Free (Kanan Atas) -->
+            <div class="floating-node node-pricing">
+              <div class="node-pricing-value">Rp 0</div>
+              <div class="node-pricing-label">AKSES PENUH BEBAS BIAYA UNTUK SEMUA PENGGUNA</div>
+            </div>
+
+            <!-- Node 5: 22 Tools Tested & Ready (Kanan Bawah) -->
+            <div class="floating-node node-stats">
+              <div class="node-stats-title">22 ALAT DIGITAL AKTIF</div>
+              <div class="node-stats-avatars">
+                <span class="avatar-tag">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  yt-dlp
+                </span>
+                <span class="avatar-tag">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 2 18 12 6 22 6 2"/></svg>
+                  FFmpeg 8
+                </span>
+                <span class="avatar-tag">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#38bdf8"/></svg>
+                  Gemini AI
+                </span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Tools Section (3 Seksi Suite Bertingkat) -->
-      <section class="tools-section">
-        <div class="container" id="toolsContainer">
-          <!-- 3 Seksi Suite & Kartu Alat di-render dinamis lewat app.js -->
+      <!-- Seksi 1: Browse Tools / Jelajahi Kategori Alat (5 Banner Kategori Berwarna) -->
+      <section class="browse-tools-section" id="browseToolsSection">
+        <div class="wrap">
+          <div class="section-header-row">
+            <div class="section-title-wrap">
+              <span class="section-kicker">KATEGORI UTAMA</span>
+              <h2 class="section-title">Jelajahi Kategori Alat</h2>
+            </div>
+            <div class="section-header-actions">
+              <button class="link-all-tools" id="btnBrowseAllTools">
+                <span>Lihat Semua 22 Alat</span>
+                <span class="link-arrow">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </span>
+              </button>
+              <div class="carousel-nav-arrows">
+                <button class="carousel-nav-btn" id="btnPrevCategory" aria-label="Geser kategori ke kiri">←</button>
+                <button class="carousel-nav-btn" id="btnNextCategory" aria-label="Geser kategori ke kanan">→</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Kartu Kategori Horizontal ala Toolifix -->
+          <div class="category-cards-carousel" id="categoryCardsTrack">
+            <!-- Card 1: Utilitas & Edukasi (Amber / Emas) -->
+            <div class="category-banner-card card-amber" data-suite="utilities-suite">
+              <div class="card-banner-top">
+                <span class="banner-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </span>
+                <span class="banner-pill">9+ ALAT</span>
+              </div>
+              <h3 class="banner-title">Utilitas &amp; Edukasi</h3>
+              <p class="banner-sub">Solusi cepat kebutuhan harian</p>
+              <div class="banner-action-circle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+              <div class="banner-footer">
+                <span class="banner-footer-label">UNGGULAN:</span>
+                <span class="banner-footer-val">Scan OCR Teks</span>
+              </div>
+            </div>
+
+            <!-- Card 2: AI & Creative (Royal Blue / Indigo) -->
+            <div class="category-banner-card card-blue" data-suite="ai-suite">
+              <div class="card-banner-top">
+                <span class="banner-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg>
+                </span>
+                <span class="banner-pill">8+ ALAT</span>
+              </div>
+              <h3 class="banner-title">AI &amp; Kreatif</h3>
+              <p class="banner-sub">Model cerdas &amp; olah gambar</p>
+              <div class="banner-action-circle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+              <div class="banner-footer">
+                <span class="banner-footer-label">UNGGULAN:</span>
+                <span class="banner-footer-val">Google AI Chat</span>
+              </div>
+            </div>
+
+            <!-- Card 3: Konverter Berkas (Cyan / Teal) -->
+            <div class="category-banner-card card-cyan" data-category="converter">
+              <div class="card-banner-top">
+                <span class="banner-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                </span>
+                <span class="banner-pill">2+ ALAT</span>
+              </div>
+              <h3 class="banner-title">Konverter Berkas</h3>
+              <p class="banner-sub">Ubah audio &amp; dokumen instan</p>
+              <div class="banner-action-circle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+              <div class="banner-footer">
+                <span class="banner-footer-label">UNGGULAN:</span>
+                <span class="banner-footer-val">Voice Note WA</span>
+              </div>
+            </div>
+
+            <!-- Card 4: Video & Klip (Rose / Pink) -->
+            <div class="category-banner-card card-rose" data-suite="media-suite">
+              <div class="card-banner-top">
+                <span class="banner-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
+                </span>
+                <span class="banner-pill">2+ ALAT</span>
+              </div>
+              <h3 class="banner-title">Video &amp; Klip</h3>
+              <p class="banner-sub">Potong segmen &amp; unduh HD</p>
+              <div class="banner-action-circle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+              <div class="banner-footer">
+                <span class="banner-footer-label">UNGGULAN:</span>
+                <span class="banner-footer-val">YouTube Clipper</span>
+              </div>
+            </div>
+
+            <!-- Card 5: Stiker WhatsApp (Emerald Green) -->
+            <div class="category-banner-card card-mint" data-category="sticker">
+              <div class="card-banner-top">
+                <span class="banner-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                </span>
+                <span class="banner-pill">4+ ALAT</span>
+              </div>
+              <h3 class="banner-title">Stiker WhatsApp</h3>
+              <p class="banner-sub">Brat maker &amp; stiker WebP</p>
+              <div class="banner-action-circle"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+              <div class="banner-footer">
+                <span class="banner-footer-label">UNGGULAN:</span>
+                <span class="banner-footer-val">Brat Generator</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
-      <!-- Footer Khusus Katalog Alat & Studio -->
+
+      <!-- Bar Metrik / Statistik Faktual ala Toolifix -->
+      <section class="stats-bar-section">
+        <div class="wrap">
+          <div class="stats-bar-card">
+            <div class="stat-col">
+              <div class="stat-num">22+</div>
+              <div class="stat-label">ALAT AKTIF SIAP PAKAI</div>
+            </div>
+            <div class="stat-col">
+              <div class="stat-num">1080P</div>
+              <div class="stat-label">KUALITAS FULL HD TERTINGGI</div>
+            </div>
+            <div class="stat-col">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">BEBAS BIAYA LANGGANAN</div>
+            </div>
+            <div class="stat-col">
+              <div class="stat-num">0 LOG</div>
+              <div class="stat-label">PRIVASI DATA TERLINDUNGI</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seksi 2: Popular Tools / Katalog Alat Terpopuler (Filter Pill & Grid Bersih) -->
+      <section class="popular-tools-section" id="popularToolsSection">
+        <div class="wrap">
+          <div class="section-header-center">
+            <span class="section-kicker">PALING SERING DIGUNAKAN</span>
+            <h2 class="section-title">Katalog Alat Terpopuler</h2>
+          </div>
+
+          <!-- Deretan Filter Pill Kategori ala Toolifix -->
+          <div class="popular-filter-pills-row" role="tablist" aria-label="Filter Kategori Alat">
+            <button class="popular-tab-pill active" data-category="all" role="tab" aria-selected="true">
+              <span class="tab-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              </span>
+              <span class="tab-text">Semua Alat (22)</span>
+            </button>
+            <button class="popular-tab-pill" data-category="media-suite" role="tab" aria-selected="false">
+              <span class="tab-icon icon-rose">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+              </span>
+              <span class="tab-text">Video &amp; Medsos (5)</span>
+            </button>
+            <button class="popular-tab-pill" data-category="ai-suite" role="tab" aria-selected="false">
+              <span class="tab-icon icon-blue">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg>
+              </span>
+              <span class="tab-text">AI &amp; Kreatif (8)</span>
+            </button>
+            <button class="popular-tab-pill" data-category="converter" role="tab" aria-selected="false">
+              <span class="tab-icon icon-cyan">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+              </span>
+              <span class="tab-text">Konverter (2)</span>
+            </button>
+            <button class="popular-tab-pill" data-category="sticker" role="tab" aria-selected="false">
+              <span class="tab-icon icon-mint">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+              </span>
+              <span class="tab-text">Stiker (4)</span>
+            </button>
+            <button class="popular-tab-pill" data-category="utilities-suite" role="tab" aria-selected="false">
+              <span class="tab-icon icon-amber">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              </span>
+              <span class="tab-text">Utilitas (9)</span>
+            </button>
+          </div>
+
+          <!-- Kontainer Grid Kartu Alat Populer (Diisi secara dinamis oleh app.js) -->
+          <div class="popular-tools-grid" id="toolsContainer"></div>
+
+          <!-- Tombol CTA Bawah -->
+          <div class="popular-tools-footer-action">
+            <button class="btn-solid-dark-wide" id="btnViewAllFooter">
+              <span>Buka Katalog Semua 22 Alat</span>
+              <span class="btn-arrow">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer 4 Kolom Profesional ala Toolifix -->
       <footer id="siteFooter" class="site-footer">
-        <div class="container footer-inner">
-          <div>
-            <strong>HekaTools</strong> &copy; 2026 Novemas Heka Alfarizi. Ditenagai oleh HekaBot engine.
+        <div class="wrap footer-wrap">
+          <div class="footer-grid">
+            <!-- Kolom 1: Brand & Status -->
+            <div class="footer-col brand-col">
+              <div class="footer-brand">
+                <span class="footer-brand-icon">
+                  <svg class="brand-svg-bolt" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="url(#footerBolt)" stroke="#1d4ed8" stroke-width="1.5" stroke-linejoin="round"/>
+                    <defs>
+                      <linearGradient id="footerBolt" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#3b82f6"/>
+                        <stop offset="1" stop-color="#1d4ed8"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </span>
+                <span class="footer-brand-name">HekaTools</span>
+              </div>
+              <p class="footer-tagline">Portal alat produktivitas digital online serbaguna tanpa watermark, tanpa biaya, dan dengan kecepatan engine lokal.</p>
+              <div class="footer-server-status">
+                <span class="status-indicator-dot"></span>
+                <span class="status-indicator-text">Semua Studio Aktif Online</span>
+              </div>
+            </div>
+
+            <!-- Kolom 2: Media & Video -->
+            <div class="footer-col">
+              <h4 class="footer-col-title">Media &amp; Video</h4>
+              <ul class="footer-links-list">
+                <li><a href="#" onclick="openClipperModal(); return false;">YouTube Clipper</a></li>
+                <li><a href="#" onclick="openDownloaderModal(); return false;">Video Downloader</a></li>
+                <li><a href="#" onclick="openConverterModal(); return false;">Voice Note WhatsApp</a></li>
+                <li><a href="#" onclick="openConverterFileModal(); return false;">Konverter Dokumen</a></li>
+              </ul>
+            </div>
+
+            <!-- Kolom 3: AI & Kreatif -->
+            <div class="footer-col">
+              <h4 class="footer-col-title">AI &amp; Kreatif</h4>
+              <ul class="footer-links-list">
+                <li><a href="#" onclick="openAiModal(); return false;">Google AI Smart Chat</a></li>
+                <li><a href="#" onclick="openBratModal(); return false;">Brat Sticker Studio</a></li>
+                <li><a href="#" onclick="openImageGenModal(); return false;">AI Image Generator</a></li>
+                <li><a href="#" onclick="openRemoveBgModal(); return false;">Hapus Background</a></li>
+              </ul>
+            </div>
+
+            <!-- Kolom 4: Utilitas & Info -->
+            <div class="footer-col">
+              <h4 class="footer-col-title">Utilitas &amp; Edukasi</h4>
+              <ul class="footer-links-list">
+                <li><a href="#" onclick="openOcrModal(); return false;">Scan Teks OCR</a></li>
+                <li><a href="#" onclick="openQrStudioModal(); return false;">QR Code Studio</a></li>
+                <li><a href="#" onclick="openPlnModal(); return false;">Tagihan Listrik PLN</a></li>
+                <li><a href="#" onclick="openReligiModal(); return false;">Portal Religi &amp; Jadwal</a></li>
+              </ul>
+            </div>
           </div>
-          <div class="footer-links">
-            <a href="https://hekaportfolio.web.app" target="_blank" rel="noopener">Portfolio</a>
-            <a href="https://www.instagram.com/novemash3kaa" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://hekaapedia.web.app" target="_blank" rel="noopener">HekaStore</a>
+
+          <!-- Baris Bawah: Hak Cipta & Kredit Lisensi Terpusat (Sesuai Aturan 01 Baris 14) -->
+          <div class="footer-bottom-row">
+            <div class="footer-copyright">
+              HekaTools &copy; 2026 Novemas Heka Alfarizi. Ditenagai oleh HekaBot engine.
+            </div>
+            <div class="footer-license-credit">
+              Kredit lisensi: Tesseract OCR, FFmpeg, yt-dlp, dan KaTeX berlisensi open-source.
+            </div>
           </div>
         </div>
       </footer>
@@ -175,37 +551,47 @@
 
           <!-- Welcome Box saat belum ada chat -->
           <div id="googleAiWelcome" class="google-ai-welcome-box">
-            <div class="google-sparkle-hero">✨</div>
+            <div class="google-sparkle-hero">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#aiHeroSparkle)"/><defs><linearGradient id="aiHeroSparkle" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#38bdf8"/><stop offset="0.5" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs></svg>
+            </div>
             <h2 class="welcome-title">Mode AI Google <span class="highlight-chip">Serba Tahu</span></h2>
             <p class="welcome-desc">Asisten pintar yang siap menjawab segala topik mulai dari riset sains, coding, rangkuman materi, hingga strategi kreatif.</p>
 
             <!-- Quick Prompts Grid -->
             <div class="quick-prompts-grid">
               <button class="quick-prompt-card" data-prompt="Jelaskan bagaimana model bahasa besar (LLM) bekerja secara sederhana untuk pemula">
-                <span class="quick-card-icon">🔬</span>
+                <span class="quick-card-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                </span>
                 <div class="quick-card-info">
-                  <strong>Sains & Teknologi</strong>
-                  <span>Cara kerja LLM & Generative AI secara sederhana</span>
+                  <strong>Sains &amp; Teknologi</strong>
+                  <span>Cara kerja LLM &amp; Generative AI secara sederhana</span>
                 </div>
               </button>
               <button class="quick-prompt-card" data-prompt="Tuliskan contoh kode JavaScript async/await fetch dengan validasi JSON dan error handling rapi">
-                <span class="quick-card-icon">💻</span>
+                <span class="quick-card-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                </span>
                 <div class="quick-card-info">
-                  <strong>Koding & Debugging</strong>
-                  <span>Fetch data API JavaScript dengan try/catch & timeout</span>
+                  <strong>Koding &amp; Debugging</strong>
+                  <span>Fetch data API JavaScript dengan try/catch &amp; timeout</span>
                 </div>
               </button>
               <button class="quick-prompt-card" data-prompt="Buatkan 5 ide judul konten video edukasi teknologi yang memancing rasa penasaran">
-                <span class="quick-card-icon">💡</span>
+                <span class="quick-card-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-7 7c0 2.6 1.4 4.5 2.5 5.5.8.7 1.5 1.5 1.5 2.5h6c0-1 .7-1.8 1.5-2.5 1.1-1 2.5-2.9 2.5-5.5a7 7 0 0 0-7-7z"></path></svg>
+                </span>
                 <div class="quick-card-info">
                   <strong>Ide Konten Kreatif</strong>
                   <span>5 ide konten video edukasi teknologi yang viral</span>
                 </div>
               </button>
               <button class="quick-prompt-card" data-prompt="Rangkumkan perbedaan utama antara SQL vs NoSQL dalam tabel perbandingan ringkas">
-                <span class="quick-card-icon">📝</span>
+                <span class="quick-card-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                </span>
                 <div class="quick-card-info">
-                  <strong>Rangkuman & Perbandingan</strong>
+                  <strong>Rangkuman &amp; Perbandingan</strong>
                   <span>Tabel komparasi SQL vs NoSQL database</span>
                 </div>
               </button>
@@ -235,7 +621,7 @@
           <div id="aiAttachmentPreview" class="ai-attachment-preview" style="display: none;">
             <div class="attachment-thumb-wrap">
               <img id="attachmentThumbImg" class="attachment-thumb-img" src="" alt="Lampiran" style="display: none;">
-              <span id="attachmentThumbIcon" class="attachment-thumb-icon" style="display: none;">📄</span>
+              <span id="attachmentThumbIcon" class="attachment-thumb-icon" style="display: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></span>
             </div>
             <div class="attachment-info">
               <span id="attachmentName" class="attachment-name">foto-soal.jpg</span>
@@ -268,21 +654,21 @@
                   <!-- Grup 1: Unggah Media & AI Solve -->
                   <div class="dock-menu-group">
                     <button type="button" class="dock-menu-item" data-action="upload-image">
-                      <span class="dock-item-icon">🖼️</span>
+                      <span class="dock-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg></span>
                       <div class="dock-item-details">
                         <span class="dock-item-text">Unggah Foto / Soal (AI Solve)</span>
                         <span class="dock-item-sub">Selesaikan soal, matematika, diagram</span>
                       </div>
                     </button>
                     <button type="button" class="dock-menu-item" data-action="camera-image">
-                      <span class="dock-item-icon">📷</span>
+                      <span class="dock-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></span>
                       <div class="dock-item-details">
                         <span class="dock-item-text">Foto Langsung dari Kamera</span>
                         <span class="dock-item-sub">Ambil foto buku/tugas via kamera HP</span>
                       </div>
                     </button>
                     <button type="button" class="dock-menu-item" data-action="upload-doc">
-                      <span class="dock-item-icon">📄</span>
+                      <span class="dock-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></span>
                       <div class="dock-item-details">
                         <span class="dock-item-text">Unggah Dokumen (PDF / Teks / Doc)</span>
                         <span class="dock-item-sub">AI baca & analisis isi dokumen</span>
@@ -295,35 +681,35 @@
                   <!-- Grup 2: Mode Solutif AI Khusus -->
                   <div class="dock-menu-group">
                     <button type="button" class="dock-menu-item" data-action="prompt" data-insert="Selesaikan dan jelaskan langkah demi langkah soal berikut ini:&#10;">
-                      <span class="dock-item-icon">🔬</span>
+                      <span class="dock-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22h12M12 2v6M9 8h6M9 8l-4 9.5a2 2 0 0 0 1.8 2.5h10.4a2 2 0 0 0 1.8-2.5L15 8"></path></svg></span>
                       <div class="dock-item-details">
                         <span class="dock-item-text">Solve Soal & Ujian Pelajaran</span>
                         <span class="dock-item-sub">Matematika, Fisika, Kimia, dll</span>
                       </div>
                     </button>
                     <button type="button" class="dock-menu-item" data-action="prompt" data-insert="Periksa dan berikan solusi perbaikan untuk error / potongan kode berikut:&#10;```&#10;&#10;```">
-                      <span class="dock-item-icon">💻</span>
+                      <span class="dock-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
                       <div class="dock-item-details">
                         <span class="dock-item-text">Analisis Kode & Debug Error</span>
                         <span class="dock-item-sub">Cari bug & beri solusi skrip</span>
                       </div>
                     </button>
                     <button type="button" class="dock-menu-item" data-action="prompt" data-insert="Rangkumkan poin-poin terpenting dan buat kesimpulan dari materi berikut:&#10;">
-                      <span class="dock-item-icon">📝</span>
+                      <span class="dock-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></span>
                       <div class="dock-item-details">
                         <span class="dock-item-text">Rangkum Teks & Dokumen</span>
                         <span class="dock-item-sub">Ekstrak intisari secara ringkas</span>
                       </div>
                     </button>
                     <button type="button" class="dock-menu-item" data-action="prompt" data-insert="Terjemahkan teks berikut ke bahasa Indonesia yang alami dan baku:&#10;">
-                      <span class="dock-item-icon">🌐</span>
+                      <span class="dock-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span>
                       <div class="dock-item-details">
                         <span class="dock-item-text">Terjemahan Teks Multi-Bahasa</span>
                         <span class="dock-item-sub">Terjemah akurat & kontekstual</span>
                       </div>
                     </button>
                     <button type="button" class="dock-menu-item" data-action="prompt" data-insert="Buatkan 5 ide konten kreatif yang viral dan menarik tentang topik:&#10;">
-                      <span class="dock-item-icon">💡</span>
+                      <span class="dock-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M15 11a5 5 0 1 0-6 0c0 2 1.5 3 1.5 4h3c0-1 1.5-2 1.5-4z"></path></svg></span>
                       <div class="dock-item-details">
                         <span class="dock-item-text">Ide Konten & Strategi Kreatif</span>
                         <span class="dock-item-sub">Konsep video, judul, dan hook</span>
@@ -404,9 +790,18 @@
   <!-- 1. Brat Sticker Studio -->
   <div id="bratModal" class="modal-overlay">
     <div class="modal-container">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">🎨 Brat Sticker Studio</h2>
-        <button class="modal-close-btn" data-close="bratModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-mint">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#8ace00"/><text x="12" y="16" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="11" fill="#000000" text-anchor="middle" letter-spacing="-0.5">brat</text></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">Brat Sticker Studio</h2>
+            <p class="modal-subtitle">Buat stiker teks gaya album Brat estetik dengan warna solid kustom</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="bratModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div class="workspace-grid">
@@ -420,18 +815,24 @@
               <div id="bratColorChips" class="color-chips"></div>
             </div>
             <button id="btnGenerateBrat" class="btn-solid" style="width: 100%;">
-              ⚡ Buat Stiker Sekarang
+              <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Buat Stiker Sekarang
             </button>
           </div>
           <div class="workspace-right">
             <label class="form-label">Pratinjau Hasil (Preview):</label>
             <div class="preview-box" id="bratPreviewBox">
-              <span id="bratPreviewPlaceholder" style="color: var(--text-muted); font-size: 0.9rem;">Klik tombol "Buat Stiker" untuk melihat hasil.</span>
+              <div id="bratPreviewPlaceholder" class="preview-empty-card">
+                <div class="tool-icon-box icon-mint" style="width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 12px auto;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#8ace00"/><text x="12" y="16" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="11" fill="#000000" text-anchor="middle" letter-spacing="-0.5">brat</text></svg>
+                </div>
+                <div class="preview-empty-title">Siap Membuat Stiker Brat</div>
+                <p class="preview-empty-desc">Ketik teks stiker di formulir kiri, pilih palet warna solid, lalu buat stiker estetik.</p>
+              </div>
               <img id="bratPreviewImg" src="" alt="Pratinjau Brat" style="display: none;">
             </div>
             <div class="action-buttons">
               <a id="btnDownloadBrat" class="btn-solid" href="#" download="brat_sticker.png" style="display: none; width: 100%; justify-content: center;">
-                📥 Unduh Gambar PNG
+                <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Unduh Gambar PNG
               </a>
             </div>
           </div>
@@ -443,17 +844,19 @@
   <!-- 2. Downloader Video & Media Studio (All-in-One Social Media Downloader) -->
   <div id="downloaderModal" class="modal-overlay">
     <div class="modal-container" style="max-width: 780px;">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <div class="tool-icon-box icon-rose" style="width: 40px; height: 40px; font-size: 1.2rem;">📥</div>
-          <div>
-            <h2 class="modal-title" style="margin: 0; font-size: 1.25rem;">Downloader Video & Media</h2>
-            <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0;">Unduh video & audio dari TikTok, YouTube, Instagram, Facebook, CapCut, dan Pinterest</p>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-rose">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#eff6ff"/><path d="M12 4V14M12 14L8 10M12 14L16 10" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17V18.5C5 19.3 5.7 20 6.5 20H17.5C18.3 20 19 19.3 19 18.5V17" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">Downloader Video & Media</h2>
+            <p class="modal-subtitle">Unduh video & audio dari TikTok, YouTube, Instagram, Facebook, CapCut, dan Pinterest</p>
           </div>
         </div>
-        <button class="modal-close-btn" data-close="downloaderModal">&times;</button>
+        <button class="modal-close-btn" data-close="downloaderModal" aria-label="Tutup">&times;</button>
       </div>
-
       <div class="modal-body">
         <div class="workspace-grid">
           <!-- Kolom Kiri: Pilihan Dropdown & Tautan Input -->
@@ -465,13 +868,13 @@
                 <label class="form-label" for="downloaderPlatform" style="font-size: 0.82rem; font-weight: 700; margin-bottom: 6px;">Pilih Platform :</label>
                 <div class="select-wrapper">
                   <select id="downloaderPlatform" class="form-select converter-select">
-                    <option value="auto" selected>🌐 Deteksi Otomatis</option>
-                    <option value="tiktok">🎵 TikTok (No-WM & MP3)</option>
-                    <option value="youtube">▶️ YouTube (HD & MP3)</option>
-                    <option value="instagram">📸 Instagram (Reels & Foto)</option>
-                    <option value="facebook">👥 Facebook (Video HD/SD)</option>
-                    <option value="capcut">🎬 CapCut (Template Video)</option>
-                    <option value="pinterest">📌 Pinterest (Foto & Video)</option>
+                    <option value="auto" selected>Deteksi Otomatis (Auto)</option>
+                    <option value="tiktok">TikTok (No Watermark)</option>
+                    <option value="youtube">YouTube (Video & Audio)</option>
+                    <option value="instagram">Instagram (Reels & Post)</option>
+                    <option value="facebook">Facebook (HD & SD)</option>
+                    <option value="capcut">CapCut (Template)</option>
+                    <option value="pinterest">Pinterest (Media)</option>
                   </select>
                 </div>
               </div>
@@ -480,8 +883,23 @@
                 <label class="form-label" for="downloaderFormat" style="font-size: 0.82rem; font-weight: 700; margin-bottom: 6px;">Pilihan Format :</label>
                 <div class="select-wrapper">
                   <select id="downloaderFormat" class="form-select converter-select">
-                    <option value="video" selected>🎬 Video (MP4)</option>
-                    <option value="audio">🎵 Audio Saja (MP3)</option>
+                    <option value="video" selected>Video (MP4)</option>
+                    <option value="audio">Audio (MP3)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pilihan Resolusi & Kualitas Video (Otomatis Sembunyi Jika Format Audio) -->
+            <div class="converter-dropdowns-row" id="downloaderResolutionRow" style="margin-top: 10px;">
+              <div class="converter-dropdown-col" style="width: 100%;">
+                <label class="form-label" for="downloaderResolution" style="font-size: 0.82rem; font-weight: 700; margin-bottom: 6px;">Pilihan Kualitas & Resolusi :</label>
+                <div class="select-wrapper">
+                  <select id="downloaderResolution" class="form-select converter-select">
+                    <option value="1080" selected>1080p (Full HD)</option>
+                    <option value="720">720p (HD)</option>
+                    <option value="480">480p (SD)</option>
+                    <option value="360">360p (Hemat)</option>
                   </select>
                 </div>
               </div>
@@ -491,17 +909,17 @@
             <div class="form-group" style="margin-top: 14px; margin-bottom: 14px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                 <label class="form-label" for="downloaderUrlInput" style="font-size: 0.82rem; font-weight: 700; margin-bottom: 0;">Tautan / URL Media :</label>
-                <button type="button" id="btnPasteDownloaderUrl" class="btn-remove-file" style="padding: 3px 8px; font-size: 0.74rem;">📋 Tempel</button>
+                <button type="button" id="btnPasteDownloaderUrl" class="btn-remove-file" style="padding: 3px 8px; font-size: 0.74rem;"><svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg> Tempel</button>
               </div>
               <input type="text" id="downloaderUrlInput" class="form-input" placeholder="Tempel tautan video dari TikTok, YouTube, Instagram, dll...">
               
               <div id="downloaderHintBox" style="margin-top: 8px; font-size: 0.78rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px;">
-                <span>💡</span> <span id="downloaderHintText">Mendukung link TikTok, YouTube, Instagram Reels, Facebook, CapCut, & Pinterest.</span>
+                <span style="color: #2563eb;"><svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-right: 4px; vertical-align: -2px;"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg></span> <span id="downloaderHintText">Mendukung link TikTok, YouTube, Instagram Reels, Facebook, CapCut, & Pinterest.</span>
               </div>
             </div>
 
             <button id="btnProcessDownloader" class="btn-solid" style="width: 100%; justify-content: center; padding: 12px 16px; font-weight: 600; font-size: 0.95rem;">
-              ⚡ Unduh Media Sekarang
+              <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Unduh Media Sekarang
             </button>
           </div>
 
@@ -512,7 +930,7 @@
               
               <!-- State 1: Idle -->
               <div id="downloaderIdleState" style="text-align: center; color: var(--text-muted); max-width: 250px; margin: auto;">
-                <div style="font-size: 2.8rem; margin-bottom: 10px; opacity: 0.85;">📥</div>
+                <div class="tool-icon-box icon-rose" style="width: 54px; height: 54px; border-radius: 14px; margin: 0 auto 12px auto;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></div>
                 <div style="font-weight: 700; color: var(--text-main); font-size: 0.98rem; margin-bottom: 6px;">Siap Mengunduh Media</div>
                 <p style="font-size: 0.82rem; line-height: 1.5;">Pilih platform atau biarkan otomatis, tempel tautan video, lalu klik Mulai Unduh.</p>
               </div>
@@ -520,7 +938,7 @@
               <!-- State 2: Processing -->
               <div id="downloaderProcessingState" style="display: none; text-align: center; width: 100%; max-width: 260px; margin: auto;">
                 <div class="processing-spinner-box" style="width: 48px; height: 48px; font-size: 1.5rem; margin-bottom: 10px;">
-                  <span class="processing-spin-icon">⏳</span>
+                  <svg class="spin-animate" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line></svg>
                 </div>
                 <div style="font-weight: 700; color: var(--text-main); font-size: 0.98rem; margin-bottom: 4px;">Sedang Mengunduh...</div>
                 <div style="font-size: 0.8rem; color: var(--text-muted);">Mengekstrak dan memproses media dari server</div>
@@ -532,15 +950,170 @@
                 
                 <div id="downloaderResultTitle" style="font-weight: 700; color: var(--text-main); font-size: 0.95rem; margin-bottom: 4px; word-break: break-all;">Media Siap Diunduh</div>
                 <div id="downloaderResultBadge" style="margin-bottom: 14px;">
-                  <span class="tool-badge badge-mint" id="downloaderSourceTag">✅ Berhasil Diambil</span>
+                  <span class="tool-badge badge-mint" id="downloaderSourceTag">Berhasil Diambil</span>
                 </div>
 
                 <a id="btnDownloadMedia" class="btn-solid" href="#" download="media" style="display: inline-flex; width: 100%; justify-content: center; padding: 11px; font-weight: 600; font-size: 0.92rem;">
-                  📥 Simpan File ke Perangkat
+                  <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Simpan File ke Perangkat
                 </a>
 
                 <button type="button" id="btnResetDownloader" class="pill-btn" style="width: 100%; margin-top: 8px; font-size: 0.82rem; justify-content: center; padding: 7px;">
-                  🔄 Unduh Tautan Lain
+                  <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg> Unduh Tautan Lain
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2b. YouTube Clipper & Trimmer Studio (Potong segmen video tanpa unduh full) -->
+  <div id="clipperModal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 820px;">
+      <div class="modal-drag-handle"></div>
+      <div class="modal-header">
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-rose">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="18" rx="4" fill="#fee2e2"/><path d="M10 8L15 11.5L10 15V8Z" fill="#ef4444"/><circle cx="7" cy="18" r="2.5" stroke="#dc2626" stroke-width="1.6"/><circle cx="17" cy="18" r="2.5" stroke="#dc2626" stroke-width="1.6"/><path d="M8.8 16.2L15.2 9.8M15.2 16.2L8.8 9.8" stroke="#b91c1c" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">YouTube Clipper Studio</h2>
+            <p class="modal-subtitle">Potong durasi menit tertentu dari video YouTube panjang tanpa mengunduh berkas penuh</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="clipperModal" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="workspace-grid">
+          <!-- Kolom Kiri: Input Tautan, Metadata, & Rentang Waktu -->
+          <div class="workspace-left">
+            <!-- Tautan URL YouTube -->
+            <div class="form-group" style="margin-bottom: 12px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <label class="form-label" for="clipperUrlInput" style="font-size: 0.82rem; font-weight: 700; margin-bottom: 0;">Tautan Video YouTube :</label>
+                <button type="button" id="btnPasteClipperUrl" class="btn-remove-file" style="padding: 3px 8px; font-size: 0.74rem;"><svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg> Tempel Tautan</button>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <input type="text" id="clipperUrlInput" class="form-input" style="flex: 1;" placeholder="https://www.youtube.com/watch?v=... atau youtu.be/...">
+                <button type="button" id="btnCheckClipperMeta" class="btn-solid" style="padding: 0 14px; font-size: 0.82rem; white-space: nowrap; font-weight: 600;">
+                  <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Cek Video
+                </button>
+              </div>
+            </div>
+
+            <!-- Card Info Video (Muncul otomatis setelah cek metadata) -->
+            <div id="clipperMetaCard" style="display: none; background: var(--surface-alt); border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 14px; gap: 12px; align-items: center;">
+              <img id="clipperMetaThumb" src="" alt="Thumbnail Video" style="width: 88px; height: 50px; object-fit: cover; border-radius: 6px; flex-shrink: 0; border: 1px solid var(--line);">
+              <div style="flex: 1; min-width: 0;">
+                <div id="clipperMetaTitle" style="font-size: 0.84rem; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Judul Video</div>
+                <div style="display: flex; gap: 8px; align-items: center; margin-top: 4px; font-size: 0.76rem; color: var(--text-muted);">
+                  <span id="clipperMetaAuthor">Channel</span>
+                  <span>•</span>
+                  <span class="tool-badge badge-blue" id="clipperMetaDurationBadge">Durasi: 00:00</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rentang Waktu Pemotongan (Start & End) -->
+            <div class="converter-dropdowns-row" style="margin-bottom: 10px;">
+              <div class="converter-dropdown-col">
+                <label class="form-label" for="clipperStartTime" style="font-size: 0.82rem; font-weight: 700; margin-bottom: 6px;">Waktu Mulai :</label>
+                <input type="text" id="clipperStartTime" class="form-input" value="00:00:00" placeholder="00:00:00" style="text-align: center; font-weight: 600;">
+              </div>
+              <div class="converter-dropdown-col">
+                <label class="form-label" for="clipperEndTime" style="font-size: 0.82rem; font-weight: 700; margin-bottom: 6px;">Waktu Selesai :</label>
+                <input type="text" id="clipperEndTime" class="form-input" placeholder="00:02:00" style="text-align: center; font-weight: 600;">
+              </div>
+            </div>
+
+            <!-- Tombol Cepat Penambahan Durasi (Preset) -->
+            <div style="margin-bottom: 12px;">
+              <div style="font-size: 0.76rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">Tambah Rentang Cepat dari Waktu Mulai:</div>
+              <div class="clipper-presets-container" style="display: flex; flex-wrap: wrap; gap: 6px;">
+                <button type="button" class="preset-clip-btn pill-btn" data-sec="30" style="padding: 4px 10px; font-size: 0.76rem; font-weight: 600;">+30 Detik</button>
+                <button type="button" class="preset-clip-btn pill-btn" data-sec="60" style="padding: 4px 10px; font-size: 0.76rem; font-weight: 600;">+1 Menit</button>
+                <button type="button" class="preset-clip-btn pill-btn" data-sec="180" style="padding: 4px 10px; font-size: 0.76rem; font-weight: 600;">+3 Menit</button>
+                <button type="button" class="preset-clip-btn pill-btn" data-sec="300" style="padding: 4px 10px; font-size: 0.76rem; font-weight: 600;">+5 Menit</button>
+                <button type="button" class="preset-clip-btn pill-btn" data-sec="600" style="padding: 4px 10px; font-size: 0.76rem; font-weight: 600;">+10 Menit</button>
+              </div>
+            </div>
+
+            <!-- Ringkasan Durasi yang Dipotong -->
+            <div id="clipperDurationSummary" style="margin-bottom: 14px; padding: 8px 12px; background: var(--surface-alt); border-radius: var(--radius-sm); border: 1px solid var(--line); font-size: 0.8rem; color: var(--text-main); display: flex; align-items: center; justify-content: space-between;">
+              <span style="display: flex; align-items: center; gap: 6px;">
+                <span><svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+                <span id="clipperDurationText">Durasi klip: 00:00</span>
+              </span>
+              <span class="tool-badge badge-mint" id="clipperDurationTag">Batas Maks 15 Menit</span>
+            </div>
+
+            <!-- Pilihan Format & Resolusi Potongan Klip -->
+            <div class="converter-dropdowns-row" style="margin-bottom: 16px;">
+              <div class="converter-dropdown-col">
+                <label class="form-label" for="clipperFormat" style="font-size: 0.82rem; font-weight: 700; margin-bottom: 6px;">Format Hasil :</label>
+                <div class="select-wrapper">
+                  <select id="clipperFormat" class="form-select converter-select">
+                    <option value="video" selected>Video (MP4)</option>
+                    <option value="audio">Audio (MP3)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="converter-dropdown-col" id="clipperResolutionCol">
+                <label class="form-label" for="clipperResolution" style="font-size: 0.82rem; font-weight: 700; margin-bottom: 6px;">Pilihan Resolusi :</label>
+                <div class="select-wrapper">
+                  <select id="clipperResolution" class="form-select converter-select">
+                    <option value="1080" selected>1080p (Full HD)</option>
+                    <option value="720">720p (HD)</option>
+                    <option value="480">480p (SD)</option>
+                    <option value="360">360p (Hemat)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <button id="btnProcessClipper" class="btn-solid" style="width: 100%; justify-content: center; padding: 12px 16px; font-weight: 700; font-size: 0.95rem;">
+              <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg> Potong Video Klip
+            </button>
+          </div>
+
+          <!-- Kolom Kanan: Pratinjau Klip & Tombol Unduh -->
+          <div class="workspace-right">
+            <label class="form-label" style="font-size: 0.82rem; font-weight: 700;">Pratinjau & Hasil Klip :</label>
+            <div class="preview-box" id="clipperPreviewBox" style="min-height: 280px; padding: 20px 16px; flex-direction: column; justify-content: center;">
+              
+              <!-- State 1: Idle -->
+              <div id="clipperIdleState" style="text-align: center; color: var(--text-muted); max-width: 260px; margin: auto;">
+                <div class="tool-icon-box icon-rose" style="width: 54px; height: 54px; border-radius: 14px; margin: 0 auto 12px auto;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg></div>
+                <div style="font-weight: 700; color: var(--text-main); font-size: 0.98rem; margin-bottom: 6px;">Siap Memotong Klip Video</div>
+                <p style="font-size: 0.82rem; line-height: 1.5;">Tempel tautan video YouTube (bahkan yang 4 jam), atur menit mulai & selesai, lalu potong tanpa unduh berkas penuh.</p>
+              </div>
+
+              <!-- State 2: Processing -->
+              <div id="clipperProcessingState" style="display: none; text-align: center; width: 100%; max-width: 260px; margin: auto;">
+                <div class="processing-spinner-box" style="width: 48px; height: 48px; font-size: 1.5rem; margin-bottom: 10px;">
+                  <span class="processing-spin-icon">⏳</span>
+                </div>
+                <div style="font-weight: 700; color: var(--text-main); font-size: 0.98rem; margin-bottom: 4px;">Sedang Memotong Klip...</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Mengekstrak segmen waktu langsung dari server tanpa download penuh</div>
+              </div>
+
+              <!-- State 3: Success Result -->
+              <div id="clipperSuccessState" style="display: none; width: 100%; text-align: center; margin: auto;">
+                <div id="clipperMediaContainer" style="width: 100%; margin-bottom: 12px;"></div>
+                
+                <div id="clipperResultTitle" style="font-weight: 700; color: var(--text-main); font-size: 0.95rem; margin-bottom: 4px; word-break: break-all;">Klip Siap Diunduh</div>
+                <div id="clipperResultBadge" style="margin-bottom: 14px;">
+                  <span class="tool-badge badge-mint" id="clipperResultTag">Klip Berhasil Dipotong</span>
+                </div>
+
+                <a id="btnDownloadClip" class="btn-solid" href="#" download="clip" style="display: inline-flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; padding: 12px 18px; font-weight: 700; font-size: 0.96rem; border-radius: 12px; touch-action: manipulation; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35); text-decoration: none; cursor: pointer;">
+                  <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Unduh Klip Video
+                </a>
+
+                <button type="button" id="btnResetClipper" class="pill-btn" style="width: 100%; min-height: 42px; margin-top: 10px; font-size: 0.86rem; font-weight: 600; justify-content: center; padding: 8px 14px; touch-action: manipulation;">
+                  <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg> Potong Bagian Lain
                 </button>
               </div>
 
@@ -554,9 +1127,18 @@
   <!-- 8. Hapus Latar Belakang (Remove BG AI) -->
   <div id="removeBgModal" class="modal-overlay">
     <div class="modal-container">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">✂️ Hapus Latar Belakang (Remove BG AI)</h2>
-        <button class="modal-close-btn" data-close="removeBgModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-rose">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#fff1f2"/><path d="M14.5 4.5L19.5 9.5L7.5 21.5H2.5V16.5L14.5 4.5Z" fill="#f43f5e"/><circle cx="17.5" cy="4.5" r="1" fill="#be123c"/><circle cx="21" cy="7.5" r="0.8" fill="#be123c"/><circle cx="12" cy="2.5" r="0.8" fill="#be123c"/></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">Hapus Latar Belakang (Remove BG AI)</h2>
+            <p class="modal-subtitle">Hapus latar belakang foto secara otomatis dengan model kecerdasan buatan</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="removeBgModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div class="workspace-grid">
@@ -566,21 +1148,27 @@
               <input type="file" id="rbFileInput" accept="image/*" class="form-input">
             </div>
             <div style="background-color: var(--surface-alt); border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 18px; font-size: 0.88rem; color: var(--text-muted);">
-              ⚡ <strong>Didukung AI:</strong> Menghapus latar belakang foto objek, produk, maupun manusia secara otomatis dan presisi.
+              <strong>Didukung AI:</strong> Menghapus latar belakang foto objek, produk, maupun manusia secara otomatis dan presisi.
             </div>
             <button id="btnProcessRb" class="btn-solid" style="width: 100%;">
-              ⚡ Hapus Background Otomatis
+              <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Hapus Background Otomatis
             </button>
           </div>
           <div class="workspace-right">
             <label class="form-label">Pratinjau Hasil Transparan (PNG):</label>
             <div class="preview-box" id="rbPreviewBox" style="background-color: var(--surface-alt);">
-              <span id="rbPlaceholder" style="color: var(--text-muted); font-size: 0.9rem;">Hasil foto tanpa background akan tampil di sini.</span>
+              <div id="rbPlaceholder" class="preview-empty-card">
+                <div class="tool-icon-box icon-rose" style="width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 12px auto;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#fff1f2"/><path d="M14.5 4.5L19.5 9.5L7.5 21.5H2.5V16.5L14.5 4.5Z" fill="#f43f5e"/><circle cx="17.5" cy="4.5" r="1" fill="#be123c"/><circle cx="21" cy="7.5" r="0.8" fill="#be123c"/><circle cx="12" cy="2.5" r="0.8" fill="#be123c"/></svg>
+                </div>
+                <div class="preview-empty-title">Siap Hapus Latar Belakang</div>
+                <p class="preview-empty-desc">Pilih atau seret foto objek, AI akan memisahkan background secara presisi dan transparan.</p>
+              </div>
               <img id="rbResultImg" src="" alt="Hasil Remove BG" style="display: none; max-width: 100%; max-height: 250px; object-fit: contain;">
             </div>
             <div class="action-buttons">
               <a id="btnDownloadRb" class="btn-solid" href="#" download="removebg_transparent.png" style="display: none; width: 100%; justify-content: center;">
-                📥 Unduh PNG Transparan
+                <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Unduh PNG Transparan
               </a>
             </div>
           </div>
@@ -592,9 +1180,18 @@
   <!-- 9. AI Smart Assistant Studio -->
   <div id="aiModal" class="modal-overlay">
     <div class="modal-container">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">🤖 AI Smart Assistant Workspace</h2>
-        <button class="modal-close-btn" data-close="aiModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#f0f9ff"/><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#aiChatGrad)"/><defs><linearGradient id="aiChatGrad" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#38bdf8"/><stop offset="0.5" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">AI Smart Assistant Workspace</h2>
+            <p class="modal-subtitle">Tanya jawab cerdas, problem-solving, analisis sains, dan bantuan coding interaktif</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="aiModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div class="workspace-grid">
@@ -611,23 +1208,29 @@
               <textarea id="chatPromptInput" class="form-textarea" placeholder="Tanya soal coding, hitung-hitungan, rangkuman teks, atau tugas kuliah..."></textarea>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
-              <button class="pill-btn" style="font-size: 0.8rem; padding: 4px 10px;" onclick="document.getElementById('chatPromptInput').value = 'Buatkan ide konten menarik tentang teknologi untuk hari ini';">💡 Ide Konten</button>
-              <button class="pill-btn" style="font-size: 0.8rem; padding: 4px 10px;" onclick="document.getElementById('chatPromptInput').value = 'Jelaskan cara kerja async/await pada JavaScript secara sederhana';">💻 Coding JS</button>
-              <button class="pill-btn" style="font-size: 0.8rem; padding: 4px 10px;" onclick="document.getElementById('chatPromptInput').value = 'Rangkumkan poin-poin penting dari artikel ini: ';">📝 Rangkum</button>
+              <button class="pill-btn" style="font-size: 0.8rem; padding: 4px 10px;" onclick="document.getElementById('chatPromptInput').value = 'Buatkan ide konten menarik tentang teknologi untuk hari ini';">Ide Konten</button>
+              <button class="pill-btn" style="font-size: 0.8rem; padding: 4px 10px;" onclick="document.getElementById('chatPromptInput').value = 'Jelaskan cara kerja async/await pada JavaScript secara sederhana';">Coding JS</button>
+              <button class="pill-btn" style="font-size: 0.8rem; padding: 4px 10px;" onclick="document.getElementById('chatPromptInput').value = 'Rangkumkan poin-poin penting dari artikel ini: ';">Rangkum</button>
             </div>
             <button id="btnSendAi" class="btn-solid" style="width: 100%;">
-              🚀 Kirim ke AI Assistant
+              <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg> Kirim ke AI Assistant
             </button>
           </div>
           <div class="workspace-right">
             <label class="form-label">Jawaban Asisten AI:</label>
             <div class="preview-box" id="aiResponseBox" style="text-align: left; align-items: flex-start; justify-content: flex-start; overflow-y: auto; max-height: 280px; padding: 16px;">
-              <span id="aiPlaceholder" style="color: var(--text-muted); font-size: 0.9rem;">Jawaban cerdas AI akan muncul di sini secara lengkap.</span>
+              <div id="aiPlaceholder" class="preview-empty-card">
+                <div class="tool-icon-box icon-blue" style="width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 12px auto;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#f0f9ff"/><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#aiChatGrad)"/><defs><linearGradient id="aiChatGrad" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#38bdf8"/><stop offset="0.5" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs></svg>
+                </div>
+                <div class="preview-empty-title">Siap Menjawab Pertanyaan</div>
+                <p class="preview-empty-desc">Tanyakan topik sains, rumus matematika, pembuatan kode, atau ringkasan tugas.</p>
+              </div>
               <div id="aiResponseText" style="display: none; font-size: 0.92rem; line-height: 1.6; white-space: pre-wrap; color: var(--text-main);"></div>
             </div>
             <div class="action-buttons">
               <button id="btnCopyAi" class="btn-solid" style="display: none; width: 100%; justify-content: center;">
-                📋 Salin Jawaban AI
+                <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg> Salin Jawaban AI
               </button>
             </div>
           </div>
@@ -637,9 +1240,18 @@
   </div>
   <div id="converterModal" class="modal-overlay">
     <div class="modal-container">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">🎙️ Audio & Voice Note Converter Studio</h2>
-        <button class="modal-close-btn" data-close="converterModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#f0f9ff"/><rect x="9" y="4" width="6" height="10" rx="3" fill="#0284c7"/><path d="M6 11C6 14.3 8.7 17 12 17C15.3 17 18 14.3 18 11" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/><path d="M12 17V20M9 20H15" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">Audio & Voice Note Converter Studio</h2>
+            <p class="modal-subtitle">Ubah audio dan video menjadi format Voice Note resmi WhatsApp (Opus 64k)</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="converterModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div class="workspace-grid">
@@ -660,21 +1272,27 @@
               </div>
             </div>
             <div style="background-color: var(--surface-alt); border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 18px; font-size: 0.85rem; color: var(--text-muted);">
-              ⚡ <strong>Fitur:</strong> Voice Note otomatis diproses dengan codec resmi WhatsApp (libopus 64k VoIP) agar langsung bisa diputar di WA.
+              <strong>Fitur:</strong> Voice Note otomatis diproses dengan codec resmi WhatsApp (libopus 64k VoIP) agar langsung bisa diputar di WA.
             </div>
             <button id="btnProcessConv" class="btn-solid" style="width: 100%;">
-              ⚡ Konversi Media Sekarang
+              <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Konversi Media Sekarang
             </button>
           </div>
           <div class="workspace-right">
             <label class="form-label">Pratinjau Hasil Audio:</label>
             <div class="preview-box" id="convPreviewBox">
-              <span id="convPlaceholder" style="color: var(--text-muted); font-size: 0.9rem;">Pratinjau pemutar audio hasil konversi akan muncul di sini.</span>
+              <div id="convPlaceholder" class="preview-empty-card">
+                <div class="tool-icon-box icon-blue" style="width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 12px auto;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#f0f9ff"/><rect x="9" y="4" width="6" height="10" rx="3" fill="#0284c7"/><path d="M6 11C6 14.3 8.7 17 12 17C15.3 17 18 14.3 18 11" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/><path d="M12 17V20M9 20H15" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <div class="preview-empty-title">Siap Konversi Voice Note</div>
+                <p class="preview-empty-desc">Pilih file audio atau video, sistem akan mengubahnya menjadi VN resmi WhatsApp (Opus).</p>
+              </div>
               <audio id="convAudioPlayer" controls style="display: none; width: 100%;"></audio>
             </div>
             <div class="action-buttons">
               <a id="btnDownloadConv" class="btn-solid" href="#" download="converted_audio" style="display: none; width: 100%; justify-content: center;">
-                💾 Simpan Hasil Audio
+                <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Simpan Hasil Audio
               </a>
             </div>
           </div>
@@ -686,9 +1304,18 @@
   <!-- 11. OCR Scanner Studio -->
   <div id="ocrModal" class="modal-overlay">
     <div class="modal-container">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">🔍 OCR Scanner Studio (Gambar ke Teks)</h2>
-        <button class="modal-close-btn" data-close="ocrModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#ecfeff"/><path d="M4 8V5C4 4.4 4.4 4 5 4H8M16 4H19C19.6 4 20 4.4 20 5V8M20 16V19C20 19.6 19.6 20 19 20H16M8 20H5C4.4 20 4 19.6 4 19V16" stroke="#0891b2" stroke-width="2" stroke-linecap="round"/><line x1="4" y1="12" x2="20" y2="12" stroke="#06b6d4" stroke-width="2"/><text x="12" y="16" font-family="monospace" font-weight="bold" font-size="6" fill="#0e7490" text-anchor="middle">OCR</text></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">OCR Scanner Studio (Gambar ke Teks)</h2>
+            <p class="modal-subtitle">Ekstrak dan salin teks langsung dari foto, hasil scan, atau tangkapan layar</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="ocrModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div class="workspace-grid">
@@ -698,10 +1325,10 @@
               <input type="file" id="ocrFileInput" accept="image/*" class="form-input">
             </div>
             <div style="background-color: var(--surface-alt); border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 18px; font-size: 0.88rem; color: var(--text-muted);">
-              ⚡ <strong>Dual Engine Tesseract:</strong> Mengenali bahasa Indonesia dan Inggris sekaligus secara lokal dan cepat.
+              <strong>Dual Engine Tesseract:</strong> Mengenali bahasa Indonesia dan Inggris sekaligus secara lokal dan cepat.
             </div>
             <button id="btnProcessOcr" class="btn-solid" style="width: 100%;">
-              🔍 Ekstrak Teks Sekarang
+              <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Ekstrak Teks Sekarang
             </button>
           </div>
           <div class="workspace-right">
@@ -711,7 +1338,7 @@
             </div>
             <div class="action-buttons">
               <button id="btnCopyOcr" class="btn-solid" style="width: 100%; justify-content: center;">
-                📋 Salin Semua Teks
+                <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg> Salin Semua Teks
               </button>
             </div>
           </div>
@@ -723,9 +1350,18 @@
   <!-- 12. Cek Tagihan Listrik PLN Studio -->
   <div id="plnModal" class="modal-overlay">
     <div class="modal-container">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">⚡ Cek Tagihan Listrik PLN Studio</h2>
-        <button class="modal-close-btn" data-close="plnModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-amber">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#fef9c3"/><rect x="5" y="4" width="14" height="16" rx="2" stroke="#0284c7" stroke-width="2"/><path d="M13 7L8 14H13L11 18L16 11H11L13 7Z" fill="#eab308" stroke="#ca8a04" stroke-width="1"/></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">Cek Tagihan Listrik PLN Studio</h2>
+            <p class="modal-subtitle">Periksa rincian data pelanggan, pemakaian kWh, dan total tagihan listrik pascabayar</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="plnModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div class="workspace-grid">
@@ -735,16 +1371,22 @@
               <input type="text" id="plnNopelInput" class="form-input" placeholder="Contoh: 512345678901">
             </div>
             <div style="background-color: var(--surface-alt); border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 18px; font-size: 0.88rem; color: var(--text-muted);">
-              ⚡ <strong>Data Resmi PLN:</strong> Memeriksa nama pelanggan, tarif daya, rincian meter, dan total tagihan bulanan langsung secara online.
+              <strong>Data Resmi PLN:</strong> Memeriksa nama pelanggan, tarif daya, rincian meter, dan total tagihan bulanan langsung secara online.
             </div>
             <button id="btnCheckPln" class="btn-solid" style="width: 100%;">
-              🔍 Periksa Tagihan Sekarang
+              <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Periksa Tagihan Sekarang
             </button>
           </div>
           <div class="workspace-right">
             <label class="form-label">Rincian Struk Tagihan PLN:</label>
             <div class="preview-box" id="plnPreviewBox" style="padding: 16px; align-items: stretch; justify-content: flex-start;">
-              <div id="plnPlaceholder" style="color: var(--text-muted); font-size: 0.9rem; text-align: center; margin: auto;">Masukkan nomor meteran dan klik "Periksa Tagihan".</div>
+              <div id="plnPlaceholder" class="preview-empty-card">
+                <div class="tool-icon-box icon-amber" style="width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 12px auto;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#fef9c3"/><rect x="5" y="4" width="14" height="16" rx="2" stroke="#0284c7" stroke-width="2"/><path d="M13 7L8 14H13L11 18L16 11H11L13 7Z" fill="#eab308" stroke="#ca8a04" stroke-width="1"/></svg>
+                </div>
+                <div class="preview-empty-title">Siap Memeriksa Tagihan PLN</div>
+                <p class="preview-empty-desc">Ketik 11-12 digit ID Pelanggan atau Nomor Meteran PLN Anda di sebelah kiri.</p>
+              </div>
               <table id="plnTable" style="display: none; width: 100%; border-collapse: collapse; font-size: 0.88rem;">
                 <tbody>
                   <tr style="border-bottom: 1px solid var(--line);"><td style="padding: 6px 0; color: var(--text-muted);">Nama:</td><td id="plnNama" style="padding: 6px 0; font-weight: 600; text-align: right;"></td></tr>
@@ -758,7 +1400,7 @@
             </div>
             <div class="action-buttons">
               <button id="btnCopyPln" class="btn-solid" style="display: none; width: 100%; justify-content: center;">
-                📋 Salin Rincian Tagihan
+                <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg> Salin Rincian Tagihan
               </button>
             </div>
           </div>
@@ -770,17 +1412,19 @@
   <!-- 13. Converter File Studio -->
   <div id="pdfModal" class="modal-overlay">
     <div class="modal-container" style="max-width: 780px;">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <div class="tool-icon-box icon-violet" style="width: 40px; height: 40px; font-size: 1.2rem;">📑</div>
-          <div>
-            <h2 class="modal-title" style="margin: 0; font-size: 1.25rem;">Converter File</h2>
-            <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0;">Konversi dokumen & berkas antar format: PDF, Word, Excel, PPTX, dan Gambar</p>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-violet">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#f5f3ff"/><path d="M6 3H14L18 7V19C18 20.1 17.1 21 16 21H6C4.9 21 4 20.1 4 19V5C4 3.9 4.9 3 6 3Z" stroke="#7c3aed" stroke-width="1.8"/><path d="M9 12H15M15 12L12.5 9.5M15 12L12.5 14.5" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">Konverter Berkas & Dokumen</h2>
+            <p class="modal-subtitle">Konversi berkas antar format: PDF, Word, Excel, PowerPoint, dan Gambar instan</p>
           </div>
         </div>
-        <button class="modal-close-btn" data-close="pdfModal">&times;</button>
+        <button class="modal-close-btn" data-close="pdfModal" aria-label="Tutup">&times;</button>
       </div>
-
       <div class="modal-body">
         <div class="workspace-grid">
           <!-- Kolom Kiri: Pilihan Dropdown & Unggah Berkas -->
@@ -792,11 +1436,11 @@
                 <label class="form-label" for="convertFromFile" style="font-size: 0.82rem; font-weight: 700; margin-bottom: 6px;">Dari file :</label>
                 <div class="select-wrapper">
                   <select id="convertFromFile" class="form-select converter-select">
-                    <option value="word" selected>📘 Word (.docx, .doc)</option>
-                    <option value="pdf">📕 PDF (.pdf)</option>
-                    <option value="excel">📗 Excel (.xlsx, .xls)</option>
-                    <option value="pptx">📙 PPTX (.pptx, .ppt)</option>
-                    <option value="gambar">🖼️ Gambar (png, jpeg, jpg, dll)</option>
+                    <option value="word" selected>Word (.docx, .doc)</option>
+                    <option value="pdf">PDF (.pdf)</option>
+                    <option value="excel">Excel (.xlsx, .xls)</option>
+                    <option value="pptx">PowerPoint (.pptx, .ppt)</option>
+                    <option value="gambar">Gambar (PNG, JPEG, WebP)</option>
                   </select>
                 </div>
               </div>
@@ -811,11 +1455,11 @@
                 <label class="form-label" for="convertToFile" style="font-size: 0.82rem; font-weight: 700; margin-bottom: 6px;">Ke file :</label>
                 <div class="select-wrapper">
                   <select id="convertToFile" class="form-select converter-select">
-                    <option value="pdf" selected>📕 PDF (.pdf)</option>
-                    <option value="word">📘 Word (.docx, .doc)</option>
-                    <option value="excel">📗 Excel (.xlsx, .xls)</option>
-                    <option value="pptx">📙 PPTX (.pptx, .ppt)</option>
-                    <option value="gambar">🖼️ Gambar (png, jpeg, jpg, dll)</option>
+                    <option value="pdf" selected>PDF (.pdf)</option>
+                    <option value="word">Word (.docx, .doc)</option>
+                    <option value="excel">Excel (.xlsx, .xls)</option>
+                    <option value="pptx">PowerPoint (.pptx, .ppt)</option>
+                    <option value="gambar">Gambar (PNG, JPEG, WebP)</option>
                   </select>
                 </div>
               </div>
@@ -826,7 +1470,7 @@
               <label class="form-label" id="docFileLabel" style="font-size: 0.82rem; font-weight: 700;">Unggah Berkas Anda :</label>
               
               <div id="dropzoneBox" class="file-dropzone" style="padding: 22px 14px;">
-                <div class="dropzone-circle-icon" id="dropzoneIcon" style="width: 44px; height: 44px; font-size: 1.3rem; margin-bottom: 8px;">📂</div>
+                <div class="dropzone-circle-icon" id="dropzoneIcon" style="width: 44px; height: 44px; margin-bottom: 8px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></div>
                 <div class="dropzone-title" id="dropzoneTitle" style="font-size: 0.9rem;">Tarik file ke sini atau <span class="dropzone-browse-link">klik untuk memilih</span></div>
                 <div class="dropzone-accepted-badge" id="dropzoneExtBadge" style="margin-top: 8px; font-size: 0.72rem;">Menerima: .docx, .doc</div>
                 <input type="file" id="docFileInput" style="display: none;" accept=".docx,.doc,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
@@ -835,18 +1479,18 @@
               <!-- Kartu File Terpilih -->
               <div id="selectedFileCard" class="selected-file-display" style="display: none;">
                 <div class="file-info-left">
-                  <div class="file-icon-square" id="selectedFileIcon">📘</div>
+                  <div class="file-icon-square" id="selectedFileIcon" style="display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.74rem; background: #eff6ff; color: #2563eb; border-radius: 6px;">DOC</div>
                   <div style="min-width: 0;">
                     <div class="file-meta-name" id="selectedFileName">document.docx</div>
                     <div class="file-meta-size" id="selectedFileSize">0 KB</div>
                   </div>
                 </div>
-                <button type="button" id="btnRemoveFile" class="btn-remove-file" title="Ganti Berkas">✕ Ganti</button>
+                <button type="button" id="btnRemoveFile" class="btn-remove-file" title="Ganti Berkas">Ganti</button>
               </div>
             </div>
 
             <button id="btnProcessDoc" class="btn-solid" style="width: 100%; justify-content: center; padding: 12px 16px; font-weight: 600; font-size: 0.95rem;">
-              ⚡ Mulai Konversi Sekarang
+              <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Mulai Konversi Sekarang
             </button>
           </div>
 
@@ -857,7 +1501,7 @@
               
               <!-- State 1: Idle -->
               <div id="docIdleState" style="text-align: center; color: var(--text-muted); max-width: 250px; margin: auto;">
-                <div style="font-size: 2.8rem; margin-bottom: 10px; opacity: 0.85;">📑</div>
+                <div class="tool-icon-box icon-violet" style="width: 54px; height: 54px; border-radius: 14px; margin: 0 auto 12px auto;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></div>
                 <div style="font-weight: 700; color: var(--text-main); font-size: 0.98rem; margin-bottom: 6px;">Siap Mengonversi File</div>
                 <p style="font-size: 0.82rem; line-height: 1.5;">Pilih opsi dari dropdown di sebelah kiri, unggah berkas, lalu tekan tombol konversi.</p>
               </div>
@@ -873,22 +1517,22 @@
 
               <!-- State 3: Success Card -->
               <div id="docSuccessCard" style="display: none; width: 100%; text-align: center; margin: auto;">
-                <div class="success-icon-badge" id="docResultIcon" style="font-size: 3.2rem;">📄</div>
+                <div class="success-icon-badge" id="docResultIcon" style="width: 56px; height: 56px; border-radius: 14px; margin: 0 auto 12px auto; display: flex; align-items: center; justify-content: center; background: #ecfdf5; color: #059669;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><polyline points="9 15 11 17 15 13"></polyline></svg></div>
                 <div id="docResultName" class="success-file-title" style="font-size: 1rem;">dokumen_converted.pdf</div>
                 <div id="docResultMeta" class="success-file-meta" style="font-size: 0.82rem; margin-bottom: 12px;">Format: PDF | Ukuran: 14.5 KB</div>
                 
                 <div style="margin-bottom: 14px;">
                   <span class="tool-badge badge-mint" style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; font-size: 0.8rem; font-weight: 600;">
-                    ✅ Konversi Berhasil
+                    Konversi Berhasil
                   </span>
                 </div>
 
                 <a id="btnDownloadDoc" class="btn-solid" href="#" download="" style="display: inline-flex; width: 100%; justify-content: center; padding: 11px; font-weight: 600; font-size: 0.92rem;">
-                  📥 Unduh File Hasil Konversi
+                  <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Unduh File Hasil Konversi
                 </a>
 
                 <button type="button" id="btnResetConverter" class="pill-btn" style="width: 100%; margin-top: 8px; font-size: 0.82rem; justify-content: center; padding: 7px;">
-                  🔄 Konversi Berkas Lain
+                  <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg> Konversi Berkas Lain
                 </button>
               </div>
 
@@ -902,9 +1546,18 @@
   <!-- 14. Brat Video Studio (Animasi MP4) -->
   <div id="bratVideoModal" class="modal-overlay">
     <div class="modal-container">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">🎬 Brat Video Studio (Animasi MP4)</h2>
-        <button class="modal-close-btn" data-close="bratVideoModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="3" fill="#0f172a"/><rect x="4" y="6" width="16" height="5" fill="#8ace00"/><polygon points="10,13 15,16 10,19" fill="#ffffff"/></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">Brat Video Studio (Animasi MP4)</h2>
+            <p class="modal-subtitle">Hasilkan video animasi teks bertahap gaya Brat dengan format video MP4 looping</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="bratVideoModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div class="workspace-grid">
@@ -918,21 +1571,27 @@
               <div id="bratVidColorChips" class="color-chips"></div>
             </div>
             <div style="background-color: var(--surface-alt); border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 18px; font-size: 0.85rem; color: var(--text-muted);">
-              ⚡ <strong>Fitur:</strong> Animasi teks muncul bertahap dan berkedip dalam format video MP4 looping.
+              <strong>Fitur:</strong> Animasi teks muncul bertahap dan berkedip dalam format video MP4 looping.
             </div>
             <button id="btnProcessBratVid" class="btn-solid" style="width: 100%;">
-              ⚡ Buat Video Brat (MP4)
+              <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Buat Video Brat (MP4)
             </button>
           </div>
           <div class="workspace-right">
             <label class="form-label">Pratinjau Hasil Video:</label>
             <div class="preview-box" id="bratVidPreviewBox">
-              <span id="bratVidPlaceholder" style="color: var(--text-muted); font-size: 0.9rem;">Pratinjau video Brat akan tampil dan dapat diputar di sini.</span>
+              <div id="bratVidPlaceholder" class="preview-empty-card">
+                <div class="tool-icon-box icon-blue" style="width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 12px auto;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="3" fill="#0f172a"/><rect x="4" y="6" width="16" height="5" fill="#8ace00"/><polygon points="10,13 15,16 10,19" fill="#ffffff"/></svg>
+                </div>
+                <div class="preview-empty-title">Siap Buat Video Brat MP4</div>
+                <p class="preview-empty-desc">Ketik kata bertingkat, atur delay animasi, lalu hasilkan klip video looping MP4.</p>
+              </div>
               <video id="bratVidPlayer" controls style="display: none; max-width: 100%; max-height: 250px; border-radius: 8px;"></video>
             </div>
             <div class="action-buttons">
               <a id="btnDownloadBratVid" class="btn-solid" href="#" download="brat_animation.mp4" style="display: none; width: 100%; justify-content: center;">
-                📥 Unduh Video MP4
+                <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Unduh Video MP4
               </a>
             </div>
           </div>
@@ -944,9 +1603,18 @@
   <!-- 15. Quote Chat Maker (QC Studio) -->
   <div id="quoteChatModal" class="modal-overlay">
     <div class="modal-container">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">💬 Quote Chat Maker (QC Studio)</h2>
-        <button class="modal-close-btn" data-close="quoteChatModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#ecfdf5"/><path d="M4 6C4 4.9 4.9 4 6 4H18C19.1 4 20 4.9 20 6V14C20 15.1 19.1 16 18 16H8L4 20V6Z" fill="#10b981"/><text x="12" y="13" font-family="Georgia, serif" font-weight="bold" font-size="14" fill="#ffffff" text-anchor="middle">“ ”</text></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">Quote Chat Maker (QC Studio)</h2>
+            <p class="modal-subtitle">Bikin gambar kutipan percakapan WhatsApp estetik beresolusi tinggi dengan avatar</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="quoteChatModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div class="workspace-grid">
@@ -957,25 +1625,31 @@
             </div>
             <div class="form-group">
               <label class="form-label" for="qcTextInput">Isi Pesan Quote Chat:</label>
-              <textarea id="qcTextInput" class="form-textarea" placeholder="Tulis kutipan kata-kata chat di sini...">Belajar setiap hari, bertumbuh setiap detik. 🚀</textarea>
+              <textarea id="qcTextInput" class="form-textarea" placeholder="Tulis kutipan kata-kata chat di sini...">Belajar setiap hari, bertumbuh setiap detik.</textarea>
             </div>
             <div class="form-group">
               <label class="form-label" for="qcAvatarInput">Foto Profil Avatar (Opsional):</label>
               <input type="file" id="qcAvatarInput" accept="image/*" class="form-input">
             </div>
             <button id="btnProcessQc" class="btn-solid" style="width: 100%;">
-              ⚡ Buat Quote Chat
+              <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Buat Quote Chat
             </button>
           </div>
           <div class="workspace-right">
             <label class="form-label">Pratinjau Quote Chat Gelembung:</label>
             <div class="preview-box" id="qcPreviewBox" style="background-color: #0b111a; padding: 16px;">
-              <span id="qcPlaceholder" style="color: var(--text-muted); font-size: 0.9rem;">Pratinjau gelembung chat quote akan tampil di sini.</span>
+              <div id="qcPlaceholder" class="preview-empty-card">
+                <div class="tool-icon-box icon-blue" style="width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 12px auto;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#ecfdf5"/><path d="M4 6C4 4.9 4.9 4 6 4H18C19.1 4 20 4.9 20 6V14C20 15.1 19.1 16 18 16H8L4 20V6Z" fill="#10b981"/><text x="12" y="13" font-family="Georgia, serif" font-weight="bold" font-size="14" fill="#ffffff" text-anchor="middle">“ ”</text></svg>
+                </div>
+                <div class="preview-empty-title">Siap Buat Quote Chat</div>
+                <p class="preview-empty-desc">Isi nama, pesan kutipan chat, dan pilih warna gelembung estetik di kolom kiri.</p>
+              </div>
               <img id="qcResultImg" src="" alt="Pratinjau Quote Chat" style="display: none; max-width: 100%; max-height: 250px; object-fit: contain;">
             </div>
             <div class="action-buttons">
               <a id="btnDownloadQc" class="btn-solid" href="#" download="quote_chat.png" style="display: none; width: 100%; justify-content: center;">
-                📥 Unduh Gambar Quote
+                <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Unduh Gambar Quote
               </a>
             </div>
           </div>
@@ -987,9 +1661,18 @@
   <!-- 16. Penjernih Foto AI (HDR & Upscale) -->
   <div id="hdrModal" class="modal-overlay">
     <div class="modal-container">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">✨ Penjernih Foto AI (HDR & Upscale)</h2>
-        <button class="modal-close-btn" data-close="hdrModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-amber">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#eff6ff"/><circle cx="12" cy="12" r="7" stroke="#2563eb" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#3b82f6"/><path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">Penjernih Foto AI (HDR & Upscale)</h2>
+            <p class="modal-subtitle">Perjelas dan tingkatkan ketajaman resolusi foto buram hingga 2x-4x lipat</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="hdrModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div class="workspace-grid">
@@ -1010,21 +1693,27 @@
               </div>
             </div>
             <div style="background-color: var(--surface-alt); border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 18px; font-size: 0.85rem; color: var(--text-muted);">
-              ⚡ <strong>Real-ESRGAN AI:</strong> Menghilangkan noise/blur pada foto resolusi rendah dan meningkatkan detail secara signifikan.
+              <strong>Real-ESRGAN AI:</strong> Menghilangkan noise/blur pada foto resolusi rendah dan meningkatkan detail secara signifikan.
             </div>
             <button id="btnProcessHdr" class="btn-solid" style="width: 100%;">
-              ⚡ Tingkatkan Resolusi Foto
+              <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-right: 4px; vertical-align: -2px;"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> Tingkatkan Resolusi Foto
             </button>
           </div>
           <div class="workspace-right">
             <label class="form-label">Hasil Foto Super Jernih (HD):</label>
             <div class="preview-box" id="hdrPreviewBox">
-              <span id="hdrPlaceholder" style="color: var(--text-muted); font-size: 0.9rem;">Hasil foto yang telah di-upscale akan tampil di sini.</span>
+              <div id="hdrPlaceholder" class="preview-empty-card">
+                <div class="tool-icon-box icon-amber" style="width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 12px auto;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#eff6ff"/><circle cx="12" cy="12" r="7" stroke="#2563eb" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#3b82f6"/><path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <div class="preview-empty-title">Siap Tingkatkan Resolusi Foto</div>
+                <p class="preview-empty-desc">Unggah foto yang buram atau beresolusi rendah untuk dipertajam detailnya dengan HDR AI.</p>
+              </div>
               <img id="hdrResultImg" src="" alt="Hasil HDR" style="display: none; max-width: 100%; max-height: 250px; object-fit: contain;">
             </div>
             <div class="action-buttons">
               <a id="btnDownloadHdr" class="btn-solid" href="#" download="hdr_upscaled.png" style="display: none; width: 100%; justify-content: center;">
-                📥 Unduh Foto HD
+                <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Unduh Foto HD
               </a>
             </div>
           </div>
@@ -1036,9 +1725,18 @@
   <!-- 17. Pewarna Foto Otomatis (Recolor AI) -->
   <div id="recolorModal" class="modal-overlay">
     <div class="modal-container">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">🎨 Pewarna Foto Otomatis (Recolor AI)</h2>
-        <button class="modal-close-btn" data-close="recolorModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-amber">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#fef3c7"/><path d="M12 3C7 3 3 7 3 12C3 16.5 6.5 20 11 20C12 20 12.8 19.2 12.8 18.2C12.8 17.7 12.6 17.3 12.3 17C12 16.7 11.8 16.3 11.8 15.8C11.8 14.8 12.6 14 13.6 14H15C18.3 14 21 11.3 21 8C21 5.2 17 3 12 3Z" fill="#f59e0b"/><circle cx="7" cy="9" r="1.5" fill="#ef4444"/><circle cx="11" cy="7" r="1.5" fill="#3b82f6"/><circle cx="16" cy="8" r="1.5" fill="#10b981"/></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">Pewarna Foto Otomatis (Recolor AI)</h2>
+            <p class="modal-subtitle">Beri warna realistis pada foto hitam-putih lawas secara otomatis dengan AI</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="recolorModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div class="workspace-grid">
@@ -1048,21 +1746,27 @@
               <input type="file" id="recolorFileInput" accept="image/*" class="form-input">
             </div>
             <div style="background-color: var(--surface-alt); border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 18px; font-size: 0.85rem; color: var(--text-muted);">
-              ⚡ <strong>AI Colorization:</strong> Menganalisis elemen foto grayscale dan memberi warna realistis secara otomatis.
+              <strong>AI Colorization:</strong> Menganalisis elemen foto grayscale dan memberi warna realistis secara otomatis.
             </div>
             <button id="btnProcessRecolor" class="btn-solid" style="width: 100%;">
-              ⚡ Beri Warna Gambar Sekarang
+              <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-right: 4px; vertical-align: -2px;"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> Beri Warna Gambar Sekarang
             </button>
           </div>
           <div class="workspace-right">
             <label class="form-label">Hasil Foto Berwarna Alami:</label>
             <div class="preview-box" id="recolorPreviewBox">
-              <span id="recolorPlaceholder" style="color: var(--text-muted); font-size: 0.9rem;">Pratinjau foto berwarna akan muncul di sini.</span>
+              <div id="recolorPlaceholder" class="preview-empty-card">
+                <div class="tool-icon-box icon-amber" style="width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 12px auto;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#fef3c7"/><path d="M12 3C7 3 3 7 3 12C3 16.5 6.5 20 11 20C12 20 12.8 19.2 12.8 18.2C12.8 17.7 12.6 17.3 12.3 17C12 16.7 11.8 16.3 11.8 15.8C11.8 14.8 12.6 14 13.6 14H15C18.3 14 21 11.3 21 8C21 5.2 17 3 12 3Z" fill="#f59e0b"/><circle cx="7" cy="9" r="1.5" fill="#ef4444"/><circle cx="11" cy="7" r="1.5" fill="#3b82f6"/><circle cx="16" cy="8" r="1.5" fill="#10b981"/></svg>
+                </div>
+                <div class="preview-empty-title">Siap Mewarnai Foto Lawas</div>
+                <p class="preview-empty-desc">Unggah foto hitam-putih kenangan lama, AI akan memberikan warna alami secara otomatis.</p>
+              </div>
               <img id="recolorResultImg" src="" alt="Hasil Recolor" style="display: none; max-width: 100%; max-height: 250px; object-fit: contain;">
             </div>
             <div class="action-buttons">
               <a id="btnDownloadRecolor" class="btn-solid" href="#" download="recolor_photo.png" style="display: none; width: 100%; justify-content: center;">
-                📥 Unduh Foto Berwarna
+                <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Unduh Foto Berwarna
               </a>
             </div>
           </div>
@@ -1074,9 +1778,18 @@
   <!-- 18. WhatsApp Sticker Maker (SWM Studio) -->
   <div id="stickerMakerModal" class="modal-overlay">
     <div class="modal-container">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">🏷️ WhatsApp Sticker Maker (SWM)</h2>
-        <button class="modal-close-btn" data-close="stickerMakerModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-mint">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#ecfdf5"/><path d="M5 3H14L20 9V19C20 20.1 19.1 21 18 21H5C3.9 21 3 20.1 3 19V5C3 3.9 3.9 3 5 3Z" fill="#10b981"/><path d="M14 3V8C14 8.6 14.4 9 15 9H20" fill="#059669"/><circle cx="10" cy="14" r="2" fill="#ffffff"/></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">WhatsApp Sticker Maker (SWM)</h2>
+            <p class="modal-subtitle">Ubah foto apa pun menjadi stiker WhatsApp WebP transparan siap pakai</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="stickerMakerModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div class="workspace-grid">
@@ -1094,18 +1807,24 @@
               <input type="text" id="smAuthorInput" class="form-input" value="Novemas Heka" placeholder="Nama Anda">
             </div>
             <button id="btnProcessSticker" class="btn-solid" style="width: 100%;">
-              ⚡ Buat Stiker WebP Sekarang
+              <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Buat Stiker WebP Sekarang
             </button>
           </div>
           <div class="workspace-right">
             <label class="form-label">Pratinjau Stiker WebP:</label>
             <div class="preview-box" id="stickerPreviewBox" style="background-color: var(--surface-alt);">
-              <span id="stickerPlaceholder" style="color: var(--text-muted); font-size: 0.9rem;">Stiker WebP dengan metadata EXIF akan muncul di sini.</span>
+              <div id="stickerPlaceholder" class="preview-empty-card">
+                <div class="tool-icon-box icon-mint" style="width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 12px auto;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#ecfdf5"/><path d="M5 3H14L20 9V19C20 20.1 19.1 21 18 21H5C3.9 21 3 20.1 3 19V5C3 3.9 3.9 3 5 3Z" fill="#10b981"/><path d="M14 3V8C14 8.6 14.4 9 15 9H20" fill="#059669"/><circle cx="10" cy="14" r="2" fill="#ffffff"/></svg>
+                </div>
+                <div class="preview-empty-title">Siap Bikin Stiker WhatsApp</div>
+                <p class="preview-empty-desc">Pilih foto, atur nama pembuat dan paket stiker, lalu unduh berkas .webp siap kirim.</p>
+              </div>
               <img id="stickerResultImg" src="" alt="Pratinjau Stiker WebP" style="display: none; max-width: 100%; max-height: 250px; object-fit: contain;">
             </div>
             <div class="action-buttons">
               <a id="btnDownloadSticker" class="btn-solid" href="#" download="custom_sticker.webp" style="display: none; width: 100%; justify-content: center;">
-                📥 Unduh Stiker (.webp)
+                <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Unduh Stiker (.webp)
               </a>
             </div>
           </div>
@@ -1118,9 +1837,18 @@
   <!-- 19. AI Image Generator Studio (Text-to-Image FLUX) -->
   <div id="imageGenModal" class="modal-overlay">
     <div class="modal-container">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">🎨 AI Image Generator (Text-to-Image)</h2>
-        <button class="modal-close-btn" data-close="imageGenModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-violet">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#faf5ff"/><rect x="4" y="4" width="16" height="12" rx="2" stroke="#9333ea" stroke-width="1.8"/><circle cx="8" cy="8" r="1.5" fill="#a855f7"/><path d="M4 14L8 10L14 16M12 13L15 10L20 14" stroke="#7e22ce" stroke-width="1.8" stroke-linecap="round"/><path d="M7 19L5 22M17 19L19 22M12 16V22" stroke="#6b21a8" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">AI Image Generator (Text-to-Image)</h2>
+            <p class="modal-subtitle">Hasilkan gambar AI fotorealistis, konsep 3D, atau anime dari deskripsi teks</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="imageGenModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div class="workspace-grid">
@@ -1132,13 +1860,13 @@
             <div class="form-group">
               <label class="form-label" for="imgGenStyle">Gaya Visual (Style):</label>
               <select id="imgGenStyle" class="form-input">
-                <option value="photorealistic">📸 Fotorealistis (Photorealistic)</option>
-                <option value="anime">🌸 Anime / Manga Visual</option>
-                <option value="digital art 3d">🔮 Digital Art 3D Render</option>
-                <option value="cyberpunk">🌃 Cyberpunk & Sci-Fi</option>
-                <option value="cinematic fantasy">🏰 Cinematic Fantasy</option>
-                <option value="oil painting">🎨 Lukisan Cat Minyak (Oil Painting)</option>
-                <option value="none">✨ Bebas / Sesuai Prompt Teks</option>
+                <option value="photorealistic">Fotorealistis (HD)</option>
+                <option value="anime">Anime & Manga</option>
+                <option value="digital art 3d">Digital Art 3D</option>
+                <option value="cyberpunk">Cyberpunk & Sci-Fi</option>
+                <option value="cinematic fantasy">Cinematic Fantasy</option>
+                <option value="oil painting">Lukisan Cat Minyak</option>
+                <option value="none">Bebas / Sesuai Prompt</option>
               </select>
             </div>
             <div class="form-group">
@@ -1150,18 +1878,24 @@
               </select>
             </div>
             <button id="btnGenerateImage" class="btn-solid" style="width: 100%;">
-              ⚡ Generate Gambar AI Sekarang
+              <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-right: 4px; vertical-align: -2px;"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> Generate Gambar AI Sekarang
             </button>
           </div>
           <div class="workspace-right">
             <label class="form-label">Hasil Karya Gambar AI:</label>
             <div class="preview-box" id="imgGenPreviewBox" style="background-color: var(--surface-alt); min-height: 280px;">
-              <span id="imgGenPlaceholder" style="color: var(--text-muted); font-size: 0.9rem;">Gambar karya AI resolusi tinggi akan muncul di sini.</span>
+              <div id="imgGenPlaceholder" class="preview-empty-card">
+                <div class="tool-icon-box icon-violet" style="width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 12px auto;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#faf5ff"/><rect x="4" y="4" width="16" height="12" rx="2" stroke="#9333ea" stroke-width="1.8"/><circle cx="8" cy="8" r="1.5" fill="#a855f7"/><path d="M4 14L8 10L14 16M12 13L15 10L20 14" stroke="#7e22ce" stroke-width="1.8" stroke-linecap="round"/><path d="M7 19L5 22M17 19L19 22M12 16V22" stroke="#6b21a8" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <div class="preview-empty-title">Siap Membuat Gambar AI</div>
+                <p class="preview-empty-desc">Ketik prompt deskripsi visual yang Anda inginkan, pilih gaya estetika, lalu generate.</p>
+              </div>
               <img id="imgGenResultImg" src="" alt="Hasil Gambar AI" style="display: none; max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 8px;">
             </div>
             <div class="action-buttons">
               <a id="btnDownloadImgGen" class="btn-solid" href="#" download="ai_generated_image.jpg" style="display: none; width: 100%; justify-content: center;">
-                📥 Unduh Gambar HD (.jpg)
+                <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Unduh Gambar HD (.jpg)
               </a>
             </div>
           </div>
@@ -1173,14 +1907,23 @@
   <!-- 20. QR Code Studio (Generator & Scanner) -->
   <div id="qrStudioModal" class="modal-overlay">
     <div class="modal-container">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">📱 QR Code Studio (Generator & Scanner)</h2>
-        <button class="modal-close-btn" data-close="qrStudioModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-mint">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#f8fafc"/><rect x="4" y="4" width="6" height="6" fill="#0f172a"/><rect x="5" y="5" width="4" height="4" fill="#ffffff"/><rect x="6" y="6" width="2" height="2" fill="#0f172a"/><rect x="14" y="4" width="6" height="6" fill="#0f172a"/><rect x="15" y="5" width="4" height="4" fill="#ffffff"/><rect x="16" y="6" width="2" height="2" fill="#0f172a"/><rect x="4" y="14" width="6" height="6" fill="#0f172a"/><rect x="5" y="15" width="4" height="4" fill="#ffffff"/><rect x="6" y="16" width="2" height="2" fill="#0f172a"/><rect x="14" y="14" width="2" height="2" fill="#0f172a"/><rect x="18" y="14" width="2" height="2" fill="#0f172a"/><rect x="14" y="18" width="2" height="2" fill="#0f172a"/><rect x="18" y="18" width="2" height="2" fill="#0f172a"/><rect x="16" y="16" width="2" height="2" fill="#0f172a"/></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">QR Code Studio (Generator & Scanner)</h2>
+            <p class="modal-subtitle">Buat kode QR kustom (URL, teks, WiFi) dan pindai isi kode QR dari kamera/gambar</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="qrStudioModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div class="studio-tabs" style="display: flex; gap: 8px; margin-bottom: 16px;">
-          <button id="tabQrGen" class="filter-chip active" type="button">✨ Buat QR Code</button>
-          <button id="tabQrScan" class="filter-chip" type="button">📷 Scan QR Code</button>
+          <button id="tabQrGen" class="filter-chip active" type="button">Buat QR Code</button>
+          <button id="tabQrScan" class="filter-chip" type="button">Scan QR Code</button>
         </div>
 
         <!-- Tab 1: QR Generator -->
@@ -1189,10 +1932,10 @@
             <div class="form-group">
               <label class="form-label" for="qrTypeSelect">Tipe Konten QR:</label>
               <select id="qrTypeSelect" class="form-input">
-                <option value="url">🔗 Tautan URL / Website</option>
-                <option value="text">📝 Teks Bebas</option>
-                <option value="whatsapp">💬 Chat WhatsApp Langsung</option>
-                <option value="wifi">📶 Akses WiFi Otomatis</option>
+                <option value="url">Tautan URL / Website</option>
+                <option value="text">Teks Bebas</option>
+                <option value="whatsapp">Chat WhatsApp</option>
+                <option value="wifi">Akses WiFi</option>
               </select>
             </div>
             <div class="form-group" id="qrInputWrapper">
@@ -1210,18 +1953,24 @@
               </div>
             </div>
             <button id="btnCreateQr" class="btn-solid" style="width: 100%;">
-              ⚡ Buat QR Code
+              <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Buat QR Code
             </button>
           </div>
           <div class="workspace-right">
             <label class="form-label">Pratinjau QR Code:</label>
             <div class="preview-box" id="qrPreviewBox" style="background-color: var(--surface-alt); min-height: 240px;">
-              <span id="qrPlaceholder" style="color: var(--text-muted); font-size: 0.9rem;">QR Code siap scan akan muncul di sini.</span>
+              <div id="qrPlaceholder" class="preview-empty-card">
+                <div class="tool-icon-box icon-mint" style="width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 12px auto;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#f8fafc"/><rect x="4" y="4" width="6" height="6" fill="#0f172a"/><rect x="5" y="5" width="4" height="4" fill="#ffffff"/><rect x="6" y="6" width="2" height="2" fill="#0f172a"/><rect x="14" y="4" width="6" height="6" fill="#0f172a"/><rect x="15" y="5" width="4" height="4" fill="#ffffff"/><rect x="16" y="6" width="2" height="2" fill="#0f172a"/><rect x="4" y="14" width="6" height="6" fill="#0f172a"/><rect x="5" y="15" width="4" height="4" fill="#ffffff"/><rect x="6" y="16" width="2" height="2" fill="#0f172a"/><rect x="14" y="14" width="2" height="2" fill="#0f172a"/><rect x="18" y="14" width="2" height="2" fill="#0f172a"/><rect x="14" y="18" width="2" height="2" fill="#0f172a"/><rect x="18" y="18" width="2" height="2" fill="#0f172a"/><rect x="16" y="16" width="2" height="2" fill="#0f172a"/></svg>
+                </div>
+                <div class="preview-empty-title">Siap Membuat Kode QR</div>
+                <p class="preview-empty-desc">Ketik tautan link, teks, atau akses WiFi untuk menghasilkan QR Code beresolusi tinggi.</p>
+              </div>
               <img id="qrResultImg" src="" alt="Pratinjau QR Code" style="display: none; max-width: 220px; max-height: 220px; object-fit: contain;">
             </div>
             <div class="action-buttons">
               <a id="btnDownloadQr" class="btn-solid" href="#" download="qrcode.png" style="display: none; width: 100%; justify-content: center;">
-                📥 Unduh QR Code (.png)
+                <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Unduh QR Code (.png)
               </a>
             </div>
           </div>
@@ -1235,7 +1984,7 @@
               <input type="file" id="qrScanFileInput" accept="image/*" class="form-input">
             </div>
             <button id="btnScanQr" class="btn-solid" style="width: 100%;">
-              🔍 Pindai & Baca Isi QR Code
+              <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Pindai & Baca Isi QR Code
             </button>
           </div>
           <div class="workspace-right">
@@ -1246,8 +1995,8 @@
               </div>
             </div>
             <div class="action-buttons" id="qrScanActions" style="display: none; gap: 8px; margin-top: 10px;">
-              <button id="btnCopyQrResult" class="btn-solid" style="flex: 1; justify-content: center;">📋 Salin Teks</button>
-              <a id="btnOpenQrUrl" class="btn-solid" href="#" target="_blank" rel="noopener noreferrer" style="flex: 1; justify-content: center; display: none;">🔗 Buka Tautan</a>
+              <button id="btnCopyQrResult" class="btn-solid" style="flex: 1; justify-content: center;"><svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg> Salin Teks</button>
+              <a id="btnOpenQrUrl" class="btn-solid" href="#" target="_blank" rel="noopener noreferrer" style="flex: 1; justify-content: center; display: none;"><svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> Buka Tautan</a>
             </div>
           </div>
         </div>
@@ -1258,9 +2007,18 @@
   <!-- 21. Text-to-Speech Studio (Voice MP3) -->
   <div id="ttsStudioModal" class="modal-overlay">
     <div class="modal-container">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">🗣️ Text-to-Speech Studio (Voice Generator)</h2>
-        <button class="modal-close-btn" data-close="ttsStudioModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-violet">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#f0fdf4"/><polygon points="4,9 8,9 13,5 13,19 8,15 4,15" fill="#16a34a"/><path d="M16 9C17 10 17.5 11 17.5 12C17.5 13 17 14 16 15M18.5 7C20.5 8.5 21.5 10.2 21.5 12C21.5 13.8 20.5 15.5 18.5 17" stroke="#15803d" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">Text-to-Speech Studio (Voice Generator)</h2>
+            <p class="modal-subtitle">Ubah teks tulisan menjadi suara ucapan MP3 alami dengan berbagai pilihan bahasa</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="ttsStudioModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div class="workspace-grid">
@@ -1272,11 +2030,11 @@
             <div class="form-group">
               <label class="form-label" for="ttsLangSelect">Pilihan Bahasa / Logat:</label>
               <select id="ttsLangSelect" class="form-input">
-                <option value="id">🇮🇩 Bahasa Indonesia (Natural)</option>
-                <option value="en">🇺🇸 English (United States)</option>
-                <option value="en-gb">🇬🇧 English (United Kingdom)</option>
-                <option value="ja">🇯🇵 Japanese (日本語)</option>
-                <option value="ar">🇸🇦 Arabic (العربية)</option>
+                <option value="id">Bahasa Indonesia</option>
+                <option value="en">English (US)</option>
+                <option value="en-gb">English (UK)</option>
+                <option value="ja">Japanese (日本語)</option>
+                <option value="ar">Arabic (العربية)</option>
               </select>
             </div>
             <div style="display: flex; gap: 10px;">
@@ -1291,12 +2049,18 @@
           <div class="workspace-right">
             <label class="form-label">Pemutar Audio & File MP3:</label>
             <div class="preview-box" id="ttsPreviewBox" style="background-color: var(--surface-alt); min-height: 180px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px;">
-              <span id="ttsPlaceholder" style="color: var(--text-muted); font-size: 0.9rem;">Audio player MP3 akan muncul di sini.</span>
+              <div id="ttsPlaceholder" class="preview-empty-card">
+                <div class="tool-icon-box icon-violet" style="width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 12px auto;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#f0fdf4"/><polygon points="4,9 8,9 13,5 13,19 8,15 4,15" fill="#16a34a"/><path d="M16 9C17 10 17.5 11 17.5 12C17.5 13 17 14 16 15M18.5 7C20.5 8.5 21.5 10.2 21.5 12C21.5 13.8 20.5 15.5 18.5 17" stroke="#15803d" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <div class="preview-empty-title">Siap Buat Suara Ucapan (TTS)</div>
+                <p class="preview-empty-desc">Ketik teks yang ingin diucapkan, pilih bahasa narasi, lalu putar atau simpan berkas audio MP3.</p>
+              </div>
               <audio id="ttsAudioPlayer" controls style="display: none; width: 100%; max-width: 320px;"></audio>
             </div>
             <div class="action-buttons">
               <a id="btnDownloadTts" class="btn-solid" href="#" download="suara_tts.mp3" style="display: none; width: 100%; justify-content: center;">
-                📥 Unduh Audio (.mp3)
+                <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Unduh Audio (.mp3)
               </a>
             </div>
           </div>
@@ -1308,9 +2072,18 @@
   <!-- 22. Shortlink URL Generator Studio -->
   <div id="shortlinkModal" class="modal-overlay">
     <div class="modal-container">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">🔗 Shortlink URL Generator</h2>
-        <button class="modal-close-btn" data-close="shortlinkModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#eff6ff"/><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">Shortlink URL Generator</h2>
+            <p class="modal-subtitle">Perpendek alamat URL panjang menjadi tautan ringkas, aman, dan mudah dibagikan</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="shortlinkModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div class="workspace-grid">
@@ -1320,18 +2093,24 @@
               <input type="url" id="shortlinkLongUrl" class="form-input" placeholder="https://contoh-tautan-panjang.com/halaman/artikel-sangat-panjang">
             </div>
             <button id="btnProcessShortlink" class="btn-solid" style="width: 100%;">
-              ⚡ Pendekkan URL Sekarang
+              <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Pendekkan URL Sekarang
             </button>
           </div>
           <div class="workspace-right">
             <label class="form-label">Hasil Tautan Ringkas:</label>
             <div class="preview-box" id="shortlinkPreviewBox" style="background-color: var(--surface-alt); min-height: 180px; padding: 16px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px;">
-              <span id="shortlinkPlaceholder" style="color: var(--text-muted); font-size: 0.9rem;">Tautan pendek akan siap disalin di sini.</span>
+              <div id="shortlinkPlaceholder" class="preview-empty-card">
+                <div class="tool-icon-box icon-blue" style="width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 12px auto;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#eff6ff"/><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/></svg>
+                </div>
+                <div class="preview-empty-title">Siap Memendekkan Tautan</div>
+                <p class="preview-empty-desc">Tempel alamat URL panjang di kolom sebelah kiri untuk membuat tautan singkat dan rapi.</p>
+              </div>
               <div id="shortlinkResultCard" style="display: none; width: 100%; text-align: center;">
                 <input type="text" id="shortlinkResultInput" class="form-input" readonly style="text-align: center; font-weight: 600; color: var(--accent); margin-bottom: 10px;">
                 <div style="display: flex; gap: 8px; justify-content: center;">
-                  <button id="btnCopyShortlink" class="btn-solid" type="button" style="padding: 8px 16px;">📋 Salin</button>
-                  <a id="btnVisitShortlink" class="btn-outline" href="#" target="_blank" rel="noopener noreferrer" style="padding: 8px 16px;">🔗 Kunjungi</a>
+                  <button id="btnCopyShortlink" class="btn-solid" type="button" style="padding: 8px 16px;"><svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg> Salin</button>
+                  <a id="btnVisitShortlink" class="btn-outline" href="#" target="_blank" rel="noopener noreferrer" style="padding: 8px 16px;"><svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> Kunjungi</a>
                 </div>
               </div>
             </div>
@@ -1344,15 +2123,24 @@
   <!-- 23. Portal Religi & Ibadah (Al-Qur'an, Jadwal Sholat, Alkitab) -->
   <div id="religiModal" class="modal-overlay">
     <div class="modal-container modal-lg" style="max-width: 850px;">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">🕌 Portal Religi & Ibadah</h2>
-        <button class="modal-close-btn" data-close="religiModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-mint">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#ecfdf5"/><path d="M12 3C8 6 6 9 6 12V20H18V12C18 9 16 6 12 3Z" fill="#10b981"/><path d="M10 20V15C10 13.9 10.9 13 12 13C13.1 13 14 13.9 14 15V20" fill="#047857"/><circle cx="12" cy="2" r="1.2" fill="#eab308"/></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">Portal Religi & Ibadah</h2>
+            <p class="modal-subtitle">Al-Qur'an 114 surat digital lengkap, jadwal sholat kota Indonesia, dan Alkitab</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="religiModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div class="studio-tabs" style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
-          <button id="tabQuran" class="filter-chip active" type="button">📖 Al-Qur'an Digital</button>
+          <button id="tabQuran" class="filter-chip active" type="button">Al-Qur'an Digital</button>
           <button id="tabPrayer" class="filter-chip" type="button">⏰ Jadwal Sholat Kota</button>
-          <button id="tabBible" class="filter-chip" type="button">✝️ Alkitab Digital</button>
+          <button id="tabBible" class="filter-chip" type="button">Alkitab Digital</button>
         </div>
 
         <!-- Panel 1: Al-Qur'an Digital -->
@@ -1363,7 +2151,7 @@
             </select>
             <input type="number" id="quranAyatInput" class="form-input" placeholder="Ayat (opsional)" min="1">
             <button id="btnReadQuran" class="btn-solid" type="button">
-              📖 Buka Surat
+              Buka Surat
             </button>
           </div>
 
@@ -1389,7 +2177,7 @@
           <div style="display: flex; gap: 10px; margin-bottom: 16px;">
             <input type="text" id="prayerCityInput" class="form-input" value="Jakarta" placeholder="Ketik nama kota (contoh: Jakarta, Bandung, Surabaya, Medan)...">
             <button id="btnSearchPrayer" class="btn-solid" type="button" style="white-space: nowrap;">
-              🔍 Cari Jadwal
+              <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Cari Jadwal
             </button>
           </div>
 
@@ -1440,7 +2228,7 @@
           <div style="display: flex; gap: 10px; margin-bottom: 16px;">
             <input type="text" id="biblePassageInput" class="form-input" placeholder="Contoh: Yohanes 3:16, Kejadian 1:1, Mazmur 23">
             <button id="btnSearchBible" class="btn-solid" type="button" style="white-space: nowrap;">
-              🔍 Cari Ayat
+              <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Cari Ayat
             </button>
           </div>
           <div id="bibleVerseContainer" style="max-height: 400px; overflow-y: auto; background: var(--surface-alt); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--line);">
@@ -1456,14 +2244,23 @@
   <!-- 24. Kamus KBBI & Ensiklopedia Wikipedia Studio -->
   <div id="encyclopediaModal" class="modal-overlay">
     <div class="modal-container modal-lg" style="max-width: 800px;">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">📚 Kamus KBBI & Ensiklopedia Wikipedia</h2>
-        <button class="modal-close-btn" data-close="encyclopediaModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#eff6ff"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="#2563eb" stroke-width="2"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" fill="#3b82f6"/><line x1="8" y1="6" x2="16" y2="6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/><line x1="8" y1="10" x2="16" y2="10" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">Kamus KBBI & Ensiklopedia Wikipedia</h2>
+            <p class="modal-subtitle">Pencarian definisi kosakata resmi KBBI V dan artikel ensiklopedia Wikipedia Indonesia</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="encyclopediaModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div class="studio-tabs" style="display: flex; gap: 8px; margin-bottom: 16px;">
-          <button id="tabKbbi" class="filter-chip active" type="button">📖 Kamus KBBI</button>
-          <button id="tabWiki" class="filter-chip" type="button">🌐 Wikipedia Indonesia</button>
+          <button id="tabKbbi" class="filter-chip active" type="button">Kamus KBBI</button>
+          <button id="tabWiki" class="filter-chip" type="button">Wikipedia Indonesia</button>
         </div>
 
         <!-- Panel 1: KBBI -->
@@ -1471,7 +2268,7 @@
           <div style="display: flex; gap: 10px; margin-bottom: 16px;">
             <input type="text" id="kbbiInput" class="form-input" placeholder="Masukkan kata baku (contoh: cendekia, abadi, teknologi)...">
             <button id="btnSearchKbbi" class="btn-solid" type="button" style="white-space: nowrap;">
-              🔍 Cari di KBBI
+              <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Cari di KBBI
             </button>
           </div>
           <div id="kbbiResultBox" style="background: var(--surface-alt); padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--line); min-height: 140px;">
@@ -1486,7 +2283,7 @@
           <div style="display: flex; gap: 10px; margin-bottom: 16px;">
             <input type="text" id="wikiInput" class="form-input" placeholder="Masukkan topik ensiklopedia (contoh: Indonesia, Gravitasi, Komputer)...">
             <button id="btnSearchWiki" class="btn-solid" type="button" style="white-space: nowrap;">
-              🔍 Cari di Wikipedia
+              <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Cari di Wikipedia
             </button>
           </div>
           <div id="wikiResultBox" style="background: var(--surface-alt); padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--line); min-height: 140px;">
@@ -1502,14 +2299,23 @@
   <!-- 25. Cuaca & Kode Pos Indonesia Studio -->
   <div id="geoInfoModal" class="modal-overlay">
     <div class="modal-container modal-lg" style="max-width: 800px;">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">⛅ Cuaca & Kode Pos Indonesia</h2>
-        <button class="modal-close-btn" data-close="geoInfoModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-amber">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#fef3c7"/><circle cx="16" cy="8" r="4" fill="#f59e0b"/><path d="M6 16C4.3 16 3 14.7 3 13C3 11.4 4.2 10.1 5.8 10C6.3 8.3 7.9 7 9.8 7C11.8 7 13.4 8.2 14 9.9C14.3 9.9 14.7 9.9 15 10C16.7 10.4 18 11.9 18 13.7C18 15.6 16.5 17.1 14.6 17.1H6" fill="#94a3b8"/><line x1="7" y1="18" x2="6" y2="21" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round"/><line x1="11" y1="18" x2="10" y2="21" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">Cuaca & Kode Pos Indonesia</h2>
+            <p class="modal-subtitle">Informasi prakiraan cuaca kota BMKG dan pencarian kode pos daerah seluruh Indonesia</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="geoInfoModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div class="studio-tabs" style="display: flex; gap: 8px; margin-bottom: 16px;">
-          <button id="tabWeather" class="filter-chip active" type="button">🌤️ Prakiraan Cuaca Kota</button>
-          <button id="tabKodepos" class="filter-chip" type="button">📮 Pencarian Kode Pos</button>
+          <button id="tabWeather" class="filter-chip active" type="button">Prakiraan Cuaca Kota</button>
+          <button id="tabKodepos" class="filter-chip" type="button">Pencarian Kode Pos</button>
         </div>
 
         <!-- Panel 1: Cuaca -->
@@ -1517,7 +2323,7 @@
           <div style="display: flex; gap: 10px; margin-bottom: 16px;">
             <input type="text" id="weatherCityInput" class="form-input" value="Jakarta" placeholder="Nama kota (contoh: Bandung, Surabaya, Medan, Makassar)...">
             <button id="btnSearchWeather" class="btn-solid" type="button" style="white-space: nowrap;">
-              🔍 Cek Cuaca
+              <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Cek Cuaca
             </button>
           </div>
           <div id="weatherResultBox" style="background: var(--surface-alt); padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--line); min-height: 150px;">
@@ -1532,7 +2338,7 @@
           <div style="display: flex; gap: 10px; margin-bottom: 16px;">
             <input type="text" id="kodeposQueryInput" class="form-input" placeholder="Nama kelurahan, desa, kecamatan, kota, atau kode pos 5 digit...">
             <button id="btnSearchKodepos" class="btn-solid" type="button" style="white-space: nowrap;">
-              🔍 Cari Kode Pos
+              <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Cari Kode Pos
             </button>
           </div>
           <div id="kodeposResultBox" style="max-height: 380px; overflow-y: auto; background: var(--surface-alt); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--line);">
@@ -1548,16 +2354,25 @@
   <!-- 26. Pencari Lirik Lagu Studio -->
   <div id="lyricsModal" class="modal-overlay">
     <div class="modal-container modal-lg" style="max-width: 750px;">
+      <div class="modal-drag-handle"></div>
       <div class="modal-header">
-        <h2 class="modal-title">🎵 Pencari Lirik Lagu</h2>
-        <button class="modal-close-btn" data-close="lyricsModal">&times;</button>
+        <div class="modal-header-info">
+          <div class="tool-icon-box icon-rose">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="#fff1f2"/><path d="M9 18V5L20 3V16" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="#f43f5e"/><circle cx="17" cy="16" r="3" fill="#f43f5e"/></svg>
+          </div>
+          <div class="modal-header-text">
+            <h2 class="modal-title">Pencari Lirik Lagu</h2>
+            <p class="modal-subtitle">Cari lirik lagu Indonesia dan mancanegara lengkap dengan nama musisi dan judul</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close="lyricsModal" aria-label="Tutup">&times;</button>
       </div>
       <div class="modal-body">
         <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; margin-bottom: 16px;">
           <input type="text" id="lyricsArtistInput" class="form-input" placeholder="Nama Penyanyi / Artis (contoh: Coldplay, Sheila on 7)">
           <input type="text" id="lyricsTitleInput" class="form-input" placeholder="Judul Lagu (contoh: Yellow, Dan)">
           <button id="btnSearchLyrics" class="btn-solid" type="button" style="white-space: nowrap;">
-            🔍 Cari Lirik
+            <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> Cari Lirik
           </button>
         </div>
         <div id="lyricsResultCard" style="display: none; background: var(--surface-alt); padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--line);">
@@ -1566,7 +2381,7 @@
               <h3 id="lyricsDisplayTitle" style="margin: 0; font-size: 1.15rem; color: var(--accent);">Judul Lagu</h3>
               <span id="lyricsDisplayArtist" style="font-size: 0.88rem; color: var(--text-muted);">Nama Artis</span>
             </div>
-            <button id="btnCopyLyrics" class="btn-solid" type="button" style="padding: 6px 12px; font-size: 0.85rem;">📋 Salin Lirik</button>
+            <button id="btnCopyLyrics" class="btn-solid" type="button" style="padding: 6px 12px; font-size: 0.85rem;"><svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg> Salin Lirik</button>
           </div>
           <pre id="lyricsContentText" style="white-space: pre-wrap; font-family: inherit; font-size: 0.95rem; line-height: 1.7; color: var(--text-color); max-height: 380px; overflow-y: auto; margin: 0;"></pre>
         </div>
@@ -1577,6 +2392,6 @@
     </div>
   </div>
 
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=20261121_1"></script>
 </body>
 </html>
